@@ -1,7 +1,7 @@
 /* 꿈의 정원 마을 — 아이소메트릭 그림 그리기 (SVG) */
 (function () {
   const A = {};
-  const INK = '#3a3024';
+  const INK = '#4a3326';
   const HW = 32, HH = 16; // 타일 반너비/반높이
   const N = 10;           // 정원 한 변 타일 수
   A.N = N;
@@ -22,37 +22,55 @@
   A.lp = lp;
   const P = (x, y, z) => { const q = lp(x, y, z); return f1(q[0]) + ',' + f1(q[1]); };
   const pts = a => a.map(p => P(p[0], p[1], p[2] || 0)).join(' ');
-  const SW = 'stroke="' + INK + '" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"';
-  const pg = (a, f, o = '') => `<polygon points="${pts(a)}" fill="${f}" ${SW} ${o}/>`;
+  const SW = 'stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"';
+  const pg = (a, f, o = '') => `<polygon points="${pts(a)}" fill="${f}" ${o} ${SW}/>`;
   const pgn = (a, f, o = '') => `<polygon points="${pts(a)}" fill="${f}" ${o}/>`;
-  const sp = (a, f, o = '') => `<polygon points="${a.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${f}" ${SW} ${o}/>`;
-  const C = (x, y, r, f, o = '') => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${f}" ${SW} ${o}/>`;
+  const sp = (a, f, o = '') => `<polygon points="${a.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${f}" ${o} ${SW}/>`;
+  const C = (x, y, r, f, o = '') => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${f}" ${o} ${SW}/>`;
   const Cn = (x, y, r, f, o = '') => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${f}" ${o}/>`;
-  const E = (x, y, rx, ry, f, o = '') => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${f}" ${SW} ${o}/>`;
+  const E = (x, y, rx, ry, f, o = '') => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${f}" ${o} ${SW}/>`;
   const En = (x, y, rx, ry, f, o = '') => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${f}" ${o}/>`;
-  const R = (x, y, w, h, f, rx = 0, o = '') => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${rx}" fill="${f}" ${SW} ${o}/>`;
+  const R = (x, y, w, h, f, rx = 0, o = '') => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${rx}" fill="${f}" ${o} ${SW}/>`;
   const Ln = (x1, y1, x2, y2, c = INK, w = 1.5) => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-  const Pa = (d, f = 'none', o = '') => `<path d="${d}" fill="${f}" ${SW} ${o}/>`;
+  const Pa = (d, f = 'none', o = '') => `<path d="${d}" fill="${f}" ${o} ${SW}/>`;
+  const Ps = (d, c, w = 1.5, o = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
   const G = (x, y, s, inner, o = '') => `<g transform="translate(${f1(x)},${f1(y)})${s && s !== 1 ? ' scale(' + s + ')' : ''}" ${o}>${inner}</g>`;
-  const shadow = (rx = 14, ry = 7) => `<ellipse cx="0" cy="1" rx="${rx}" ry="${ry}" fill="#24361a" opacity=".22"/>`;
+  const shadow = (rx = 14, ry = 7) => `<ellipse cx="${f1(rx * .22)}" cy="2" rx="${f1(rx * 1.35)}" ry="${f1(ry * 1.45)}" fill="url(#dgShadow)"/><ellipse cx="${f1(rx * .1)}" cy="1" rx="${f1(rx * .7)}" ry="${f1(ry * .7)}" fill="#1e3312" opacity=".16"/>`;
+  // 면 위에 빛/그림자 덧칠
+  const lit = (a, f, g) => pgn(a, f) + pg(a, `url(#${g})`);
   function bx(x, y, z, w, d, h, c, o = {}) {
     const top = o.top || sh(c, .16), L = o.left || c, Rr = o.right || sh(c, -.16);
-    return pg([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], L) +
-      pg([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], Rr) +
-      (o.noTop ? '' : pg([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], top));
+    return lit([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], L, 'dgL') +
+      lit([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], Rr, 'dgR') +
+      (o.noTop ? '' : lit([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], top, 'dgT'));
   }
   // 동그라미 여러 개를 하나의 덩어리처럼 (외곽선 한 번)
   function blob(cs, fill, hl) {
     let o = '', f = '', h = '';
-    for (const c of cs) { o += Cn(c[0], c[1], c[2] + 1.5, INK); f += Cn(c[0], c[1], c[2], fill); }
+    for (const c of cs) o += Cn(c[0], c[1], c[2] + 1.7, INK);
+    // 아래쪽 어두운 덩어리 → 위쪽 밝은 덩어리 순서로 그려서 동글동글한 입체감
+    const ord = cs.slice().sort((a, b) => b[1] - a[1]);
+    for (const c of ord) f += Cn(c[0], c[1], c[2], fill) + (hl === false ? '' : Cn(c[0], c[1], c[2], 'url(#dgS)'));
     if (hl !== false) {
       const top = cs.slice().sort((a, b) => a[1] - b[1]).slice(0, 2);
-      for (const c of top) h += Cn(c[0] - c[2] * .3, c[1] - c[2] * .3, c[2] * .42, sh(fill, .28), 'opacity=".8"');
-      const bot = cs.slice().sort((a, b) => b[1] - a[1])[0];
-      h += Cn(bot[0] + bot[2] * .25, bot[1] + bot[2] * .2, bot[2] * .55, sh(fill, -.14), 'opacity=".55"');
+      for (const c of top) h += En(c[0] - c[2] * .3, c[1] - c[2] * .42, c[2] * .4, c[2] * .22, '#fff', 'opacity=".5" transform="rotate(-20 ' + f1(c[0] - c[2] * .3) + ' ' + f1(c[1] - c[2] * .42) + ')"');
     }
     return o + f + h;
   }
+  A.defs = `<defs>
+<radialGradient id="dgS" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#14260a" stop-opacity=".1"/><stop offset="1" stop-color="#14260a" stop-opacity=".34"/></radialGradient>
+<linearGradient id="dgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#2a1a0a" stop-opacity=".1"/></linearGradient>
+<linearGradient id="dgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a0a" stop-opacity=".12"/><stop offset="1" stop-color="#2a1a0a" stop-opacity=".32"/></linearGradient>
+<linearGradient id="dgT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="dgSoilL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87d52"/><stop offset=".55" stop-color="#8a6240"/><stop offset="1" stop-color="#5e3f28"/></linearGradient>
+<linearGradient id="dgSoilR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83603e"/><stop offset=".55" stop-color="#694829"/><stop offset="1" stop-color="#44301d"/></linearGradient>
+<linearGradient id="dgWater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6e9fb"/><stop offset="1" stop-color="#3f9fd6"/></linearGradient>
+<radialGradient id="dgGrass" cx=".5" cy=".2" r=".95"><stop offset="0" stop-color="#fffbe0" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1e3312" stop-opacity=".2"/></radialGradient>
+<radialGradient id="dgGlow"><stop offset="0" stop-color="#fff4b8" stop-opacity=".95"/><stop offset="1" stop-color="#fff4b8" stop-opacity="0"/></radialGradient>
+<linearGradient id="dgWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7d6"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient>
+<radialGradient id="dgShadow"><stop offset="0" stop-color="#1e3312" stop-opacity=".34"/><stop offset=".6" stop-color="#1e3312" stop-opacity=".14"/><stop offset="1" stop-color="#1e3312" stop-opacity="0"/></radialGradient>
+<radialGradient id="dgIsle"><stop offset="0" stop-color="#14260a" stop-opacity=".38"/><stop offset="1" stop-color="#14260a" stop-opacity="0"/></radialGradient>
+</defs>`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   A.esc = esc;
 
@@ -98,27 +116,40 @@
   const emblem = (x, y, sym, r = 13, ring = '#fff8e6') => G(x, y, 1, C(0, 0, r, ring) + Cn(0, 0, r - 3, 'none', `stroke="${INK}" stroke-width=".8" stroke-dasharray="2 2"`) + A.sym(sym, r / 12.5));
 
   /* ---------- 나무 ---------- */
-  const TRUNK = '#8a5a35';
-  function trunk(h = 20, w = 6) { return Pa(`M${-w / 2},0 L${-w / 2 + 1},${-h} L${w / 2 - 1},${-h} L${w / 2},0z`, TRUNK); }
+  const TRUNK = '#8f5d37';
+  function trunk(h = 20, w = 6) {
+    return Pa(`M${-w / 2 - 3},0 q3,-1 3,-6 L${-w / 2 + .8},${-h} L${w / 2 - .8},${-h} L${w / 2},-6 q0,5 3,6z`, TRUNK) +
+      Ps(`M${w / 2 - 1.6},${-h + 2} L${w / 2 - .4},-5`, '#5e3b20', 2, 'opacity=".55"') + Ps(`M${-w / 2 + 2},${-h * .6} l1,4`, '#c08a5a', 1.2, 'opacity=".8"');
+  }
+  const leafMarks = (pts2, c) => pts2.map(([x, y]) => Ps(`M${x - 2.5},${y} q2.5,2.5 5,0`, sh(c, -.28), 1.3, 'opacity=".75"')).join('');
   const TREES = {
-    round: c => trunk(20) + blob([[0, -36, 15], [-12, -27, 11], [12, -28, 11], [-6, -45, 10], [7, -44, 10]], c),
-    pine: c => trunk(12, 5) + [[-62, 12], [-48, 16], [-33, 19]].map(([y, w]) => `<path d="M0,${y - 14} L${w},${y + 6} L0,${y + 9} z" fill="${sh(c, -.12)}" ${SW}/><path d="M0,${y - 14} L${-w},${y + 6} L0,${y + 9} z" fill="${c}" ${SW}/>`).join(''),
-    blossom: c => trunk(18) + blob([[0, -34, 13], [-13, -28, 10], [13, -28, 10], [-8, -43, 10], [8, -43, 10], [0, -48, 8]], c) + [[-8, -36], [6, -30], [2, -44], [-12, -27], [11, -38]].map(([x, y]) => Cn(x, y, 1.8, '#fff')).join(''),
-    mushroom: c => R(-5, -26, 10, 26, '#f3e8d0', 4) + Pa('M-22,-22 C-22,-46 22,-46 22,-22 C14,-18 -14,-18 -22,-22z', c) + Cn(-9, -31, 3.5, '#fff') + Cn(4, -37, 4.2, '#fff') + Cn(12, -27, 2.6, '#fff'),
-    maple: c => trunk(20) + blob([[0, -38, 13], [-13, -30, 10], [13, -31, 10], [-7, -47, 9], [8, -47, 9], [0, -24, 9]], c) + [[-6, -36], [5, -28], [6, -44], [-11, -27]].map(([x, y]) => `<path d="M${x},${y} l2,-3 l2,3 l-2,2z" fill="${sh(c, -.25)}"/>`).join(''),
-    topiary: c => Ln(0, 0, 0, -40, TRUNK, 3) + R(-7, -6, 14, 7, '#c57b4f', 2) + blob([[0, -16, 9]], c) + blob([[0, -33, 7.5]], c) + blob([[0, -46, 5.5]], c),
-    lollipop: c => Ln(0, 0, 0, -26, '#f6f3ea', 4) + C(0, -40, 15, c) + Pa('M0,-40 m-1,0 a2,2 0 1 1 3,0 a5,5 0 1 1 -8,0 a8,8 0 1 1 13,0 a11,11 0 1 1 -16,2', 'none', 'stroke="#fff" stroke-width="2.4" opacity=".85"'),
-    wisteria: c => trunk(22) + blob([[0, -38, 14], [-12, -31, 10], [12, -31, 10]], '#8cbf6a') + [-13, -7, -1, 6, 12].map((x, i) => R(x - 2.5, -30 + (i % 2) * 3, 5, 14 + (i % 3) * 4, c, 2.5)).join(''),
-    swirl: c => trunk(20) + blob([[0, -36, 14], [-12, -28, 10], [12, -28, 10], [0, -48, 9]], c) + Pa('M0,-36 m-1,0 a2,2 0 1 1 3,0 a5,5 0 1 1 -8,0 a8,8 0 1 1 13,1', 'none', 'stroke="#fff" stroke-width="2" opacity=".8"'),
-    tall: c => trunk(12, 5) + E(0, -42, 11, 30, c) + En(-4, -52, 3.5, 12, sh(c, .25), 'opacity=".8"'),
-    willow: c => trunk(24) + blob([[0, -40, 15], [-13, -32, 10], [13, -32, 10]], c) + [-15, -9, -3, 3, 9, 15].map(x => Pa(`M${x},-34 q${x > 0 ? 3 : -3},12 ${x > 0 ? 1 : -1},22`, 'none', `stroke="${sh(c, -.2)}" stroke-width="2"`)).join(''),
+    round: c => trunk(22) + blob([[0, -28, 12], [-13, -27, 10], [13, -28, 10], [-8, -40, 11], [8, -41, 11], [0, -50, 9]], c) + leafMarks([[-9, -30], [7, -26], [2, -40], [-4, -48]], c),
+    pine: c => trunk(12, 5) + [[-66, 11], [-51, 15], [-35, 19]].map(([y, w]) => {
+      const tri = `M0,${y - 16} C${w * .4},${y - 6} ${w},${y + 4} ${w},${y + 6} Q0,${y + 13} ${-w},${y + 6} C${-w},${y + 4} ${-w * .4},${y - 6} 0,${y - 16}z`;
+      return `<path d="${tri}" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M0,${y - 15} C${w * .4},${y - 6} ${w},${y + 4} ${w},${y + 6} Q${w * .5},${y + 10} 0,${y + 11}z" fill="#14260a" opacity=".2"/><path d="M-2,${y - 11} C${-w * .4},${y - 4} ${-w * .7},${y + 1} ${-w * .75},${y + 3}" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>`;
+    }).join(''),
+    blossom: c => trunk(20) + blob([[0, -32, 12], [-13, -28, 10], [13, -28, 10], [-8, -42, 10], [8, -43, 10], [0, -50, 8]], c) + [[-8, -36, '#fff'], [6, -30, '#fff'], [2, -44, sh(c, -.2)], [-12, -27, sh(c, -.2)], [11, -38, '#fff'], [-3, -27, '#fff'], [9, -47, sh(c, -.2)]].map(([x, y, k]) => Cn(x, y, 2, k) + Cn(x, y, .8, '#ffd23f')).join(''),
+    mushroom: c => R(-5.5, -26, 11, 26, '#f6ecd6', 5) + R(-5.5, -26, 11, 26, 'url(#dgL)', 5) +
+      Pa('M-23,-22 C-23,-49 23,-49 23,-22 C14,-16 -14,-16 -23,-22z', c) + Pa('M-23,-22 C-23,-49 23,-49 23,-22 C14,-16 -14,-16 -23,-22z', 'url(#dgS)') +
+      E(-9, -33, 4, 3, '#fff') + E(5, -39, 4.6, 3.4, '#fff') + E(13, -28, 2.8, 2.2, '#fff') + E(-15, -25, 2.4, 1.8, '#fff') + En(-8, -41, 6, 2.5, '#fff', 'opacity=".4"'),
+    maple: c => trunk(20) + blob([[0, -36, 12], [-13, -29, 10], [13, -30, 10], [-7, -46, 9], [8, -46, 9], [0, -24, 9]], c) + [[-6, -36], [5, -28], [6, -44], [-11, -27], [0, -50]].map(([x, y]) => `<path d="M${x},${y} l2.4,-3.2 l2.4,3.2 l-2.4,2.4z" fill="${sh(c, -.28)}" opacity=".8"/>`).join(''),
+    topiary: c => Ln(0, 0, 0, -44, '#8f5d37', 3.2) + Pa('M-9,-9 h18 l-2.5,9 h-13z', '#d0814f') + Pa('M-9,-9 h18 l-2.5,9 h-13z', 'url(#dgR)') + blob([[0, -19, 9.5]], c) + blob([[0, -35, 8]], c) + blob([[0, -48, 6]], c),
+    lollipop: c => Ln(0, 0, 0, -26, '#f6f3ea', 4.5) + C(0, -40, 15.5, c) + Cn(0, -40, 15.5, 'url(#dgS)') + Ps('M0,-40 m-1,0 a2,2 0 1 1 3,0 a5,5 0 1 1 -8,0 a8,8 0 1 1 13,0 a11,11 0 1 1 -16,2', '#fff', 2.6, 'opacity=".85"'),
+    wisteria: c => trunk(22) + blob([[0, -38, 14], [-12, -31, 10], [12, -31, 10]], '#8cbf6a') + [-13, -7, -1, 6, 12].map((x, i) => { const y = -30 + (i % 2) * 3, h = 14 + (i % 3) * 4; return R(x - 3, y, 6, h, c, 3) + R(x - 3, y, 6, h, 'url(#dgS)', 3) + Cn(x - 1, y + 3, 1.2, '#fff', 'opacity=".7"'); }).join(''),
+    swirl: c => trunk(20) + blob([[0, -36, 14], [-12, -28, 10], [12, -28, 10], [0, -48, 9]], c) + Ps('M0,-36 m-1,0 a2,2 0 1 1 3,0 a5,5 0 1 1 -8,0 a8,8 0 1 1 13,1', '#fff', 2.2, 'opacity=".8"'),
+    tall: c => trunk(12, 5) + E(0, -42, 11.5, 30, c) + En(0, -42, 11.5, 30, 'url(#dgS)') + En(-4, -54, 3.5, 11, '#fff', 'opacity=".35"') + leafMarks([[2, -34], [-3, -44], [3, -56]], c),
+    willow: c => trunk(24) + blob([[0, -40, 15], [-13, -32, 10], [13, -32, 10]], c) + [-15, -9, -3, 3, 9, 15].map(x => Ps(`M${x},-34 q${x > 0 ? 3 : -3},12 ${x > 0 ? 1 : -1},22`, sh(c, -.22), 2.4)).join(''),
   };
   function tree(shape, color, s = 1) { return shadow(16 * s, 7 * s) + `<g transform="scale(${s})">${(TREES[shape] || TREES.round)(color)}</g>`; }
   A.tree = tree;
-  const bush = (c, s = 1) => shadow(12 * s, 5 * s) + `<g transform="scale(${s})">${blob([[0, -9, 8], [-8, -5, 6.5], [8, -5, 6.5]], c)}</g>`;
-  const flowerAt = (x, y, c) => Ln(x, y, x, y - 5, '#4f7a2e', 1.2) + [0, 90, 180, 270].map(a => Cn(x + Math.cos(a * Math.PI / 180) * 2.2, y - 7 + Math.sin(a * Math.PI / 180) * 2.2, 2.1, c, `stroke="${INK}" stroke-width=".6"`)).join('') + Cn(x, y - 7, 1.3, '#ffd23f');
-  const tuft = (x, y, c) => `<path d="M${x - 4},${y} l1.5,-5 l1.5,5 l1.5,-6 l1.5,6 l1.5,-4" fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const rock = (s = 1) => `<g transform="scale(${s})">${Pa('M-9,0 C-10,-7 -4,-10 1,-9 C7,-8 10,-4 9,0z', '#a6a69a')}${Pa('M-5,-6 C-2,-8 2,-8 4,-6', 'none', 'stroke="#fff" opacity=".6"')}</g>`;
+  const bush = (c, s = 1) => shadow(12 * s, 5 * s) + `<g transform="scale(${s})">${blob([[0, -10, 8.5], [-8, -5.5, 6.5], [8, -5.5, 6.5]], c)}${Cn(-3, -7, 1.6, '#fff', 'opacity=".55"')}</g>`;
+  const flowerAt = (x, y, c, k = 0) => {
+    const stem = Ps(`M${f1(x)},${f1(y)} q-1,-4 0,-7`, '#4f8a35', 1.4) + `<path d="M${f1(x)},${f1(y - 2)} q-5,-1 -5,-4 q4,0 5,4z" fill="#6fae4c"/>`;
+    if (k % 3 === 2) return stem + Pa(`M${f1(x - 3)},${f1(y - 7)} q0,-6 3,-7 q3,1 3,7 q-3,2 -6,0z`, c, 'stroke-width=".8"');
+    return stem + [0, 72, 144, 216, 288].map(a => Cn(x + Math.cos(a * Math.PI / 180) * 2.4, y - 8 + Math.sin(a * Math.PI / 180) * 2.4, 2.1, c, `stroke="${INK}" stroke-width=".55"`)).join('') + Cn(x, y - 8, 1.4, '#ffd23f') + Cn(x - .8, y - 9, .7, '#fff');
+  };
+  const tuft = (x, y, c) => `<path d="M${f1(x - 5)},${f1(y)} q1,-5 -1,-8 q3,3 3,8 q0,-6 2,-10 q1,5 0,10 q2,-4 4,-6 q-1,4 -2,6z" fill="${c}"/><path d="M${f1(x - 1)},${f1(y - 1)} q0,-5 2,-9" stroke="${sh(c, .35)}" stroke-width="1" fill="none" opacity=".8"/>`;
+  const rock = (s = 1) => `<g transform="scale(${s})">${shadow(10, 4)}${Pa('M-10,0 C-11,-8 -4,-12 2,-11 C8,-10 11,-5 10,0 C5,2 -5,2 -10,0z', '#b4b1a2')}${Pa('M-10,0 C-11,-8 -4,-12 2,-11 C8,-10 11,-5 10,0 C5,2 -5,2 -10,0z', 'url(#dgS)', 'stroke="none"')}${Ps('M-5,-8 C-2,-10 2,-10 4,-8', '#fff', 1.6, 'opacity=".7"')}</g>`;
 
   /* ---------- 소품 (직업 · 좋아하는 것 · 물건) ---------- */
   function car(body, opts = {}) {
@@ -230,34 +261,83 @@
   A.hasProp = k => !!SP[k];
 
   /* ---------- 집 ---------- */
-  function door(Y, xm, w, h, col) { return pg([[xm - w / 2, Y, 0], [xm + w / 2, Y, 0], [xm + w / 2, Y, h], [xm - w / 2, Y, h]], col) + (() => { const q = lp(xm + w / 2 - 0.07, Y, h * 0.45); return Cn(q[0], q[1], 1.5, '#f0c43a'); })(); }
-  function winY(Y, x1, x2, z1, z2, glass = '#bfe3ef') { const xm = (x1 + x2) / 2, zm = (z1 + z2) / 2; return pg([[x1, Y, z1], [x2, Y, z1], [x2, Y, z2], [x1, Y, z2]], glass) + pgn([[xm, Y, z1], [xm, Y, z2], [xm, Y, z2], [xm, Y, z1]], 'none', `stroke="${INK}" stroke-width="1"`) + `<line ${seg([x1, Y, zm], [x2, Y, zm])} stroke="${INK}" stroke-width="1"/>` + `<line ${seg([xm, Y, z1], [xm, Y, z2])} stroke="${INK}" stroke-width="1"/>`; }
-  function winX(X, y1, y2, z1, z2, glass = '#bfe3ef') { const ym = (y1 + y2) / 2, zm = (z1 + z2) / 2; return pg([[X, y1, z1], [X, y2, z1], [X, y2, z2], [X, y1, z2]], glass) + `<line ${seg([X, y1, zm], [X, y2, zm])} stroke="${INK}" stroke-width="1"/>` + `<line ${seg([X, ym, z1], [X, ym, z2])} stroke="${INK}" stroke-width="1"/>`; }
+  // 둥근 문 + 문턱 돌계단
+  function door(Y, xm, w, h, col) {
+    const arch = (pad, z0) => { const a = [[xm - w / 2 - pad, Y, z0], [xm + w / 2 + pad, Y, z0], [xm + w / 2 + pad, Y, h * .7]]; for (let k = 1; k < 10; k++) { const t = k / 10 * Math.PI; a.push([xm + Math.cos(t) * (w / 2 + pad), Y, h * .7 + Math.sin(t) * (h * .3 + pad * 20)]); } a.push([xm - w / 2 - pad, Y, h * .7]); return a; };
+    let s = pg(arch(0.06, 0), '#fff4dc');
+    s += lit(arch(0, 0), col, 'dgL');
+    const pl = lp(xm - w * .18, Y, h * .62); s += Cn(pl[0], pl[1], 2.6, '#ffe9a8', `stroke="${INK}" stroke-width=".9"`);
+    s += `<line ${seg([xm, Y, 2], [xm, Y, h * .55])} stroke="${sh(col, -.25)}" stroke-width="1"/>`;
+    const q = lp(xm + w / 2 - 0.08, Y, h * 0.42); s += Cn(q[0], q[1], 1.7, '#f0c43a', `stroke="${INK}" stroke-width=".7"`);
+    s += bx(xm - w / 2 - 0.1, Y, 0, w + 0.2, 0.22, 3.5, '#d9cfb8');
+    return s;
+  }
+  // 따뜻한 불빛 창문 (창틀, 창턱, 커튼)
+  function winY(Y, x1, x2, z1, z2) {
+    const xm = (x1 + x2) / 2, zm = (z1 + z2) / 2;
+    return pg([[x1 - .06, Y, z1 - 2.5], [x2 + .06, Y, z1 - 2.5], [x2 + .06, Y, z2 + 2.5], [x1 - .06, Y, z2 + 2.5]], '#fff8ea') +
+      pg([[x1, Y, z1], [x2, Y, z1], [x2, Y, z2], [x1, Y, z2]], 'url(#dgWin)') +
+      pgn([[x1, Y, z2], [x1 + (x2 - x1) * .3, Y, z2], [x1, Y, z1 + (z2 - z1) * .3]], '#f29fb6', 'opacity=".75"') + pgn([[x2, Y, z2], [x2 - (x2 - x1) * .3, Y, z2], [x2, Y, z1 + (z2 - z1) * .3]], '#f29fb6', 'opacity=".75"') +
+      `<line ${seg([x1, Y, zm], [x2, Y, zm])} stroke="${INK}" stroke-width="1"/><line ${seg([xm, Y, z1], [xm, Y, z2])} stroke="${INK}" stroke-width="1"/>` +
+      bx(x1 - .1, Y, z1 - 5, x2 - x1 + .2, .12, 3, '#fff8ea');
+  }
+  function winX(X, y1, y2, z1, z2) {
+    const ym = (y1 + y2) / 2, zm = (z1 + z2) / 2;
+    return pg([[X, y1 - .06, z1 - 2.5], [X, y2 + .06, z1 - 2.5], [X, y2 + .06, z2 + 2.5], [X, y1 - .06, z2 + 2.5]], '#e9e0cc') +
+      pg([[X, y1, z1], [X, y2, z1], [X, y2, z2], [X, y1, z2]], 'url(#dgWin)') + pgn([[X, y1, z1], [X, y2, z1], [X, y2, z2], [X, y1, z2]], '#8a5a20', 'opacity=".12"') +
+      `<line ${seg([X, y1, zm], [X, y2, zm])} stroke="${INK}" stroke-width="1"/><line ${seg([X, ym, z1], [X, ym, z2])} stroke="${INK}" stroke-width="1"/>` +
+      bx(X, y1 - .1, z1 - 5, .12, y2 - y1 + .2, 3, '#e9e0cc');
+  }
   function seg(a, b) { const p = lp(...a), q = lp(...b); return `x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}"`; }
-  function walls(x, y, w, d, h, c) { return pg([[x, y + d, 0], [x + w, y + d, 0], [x + w, y + d, h], [x, y + d, h]], c) + pg([[x + w, y, 0], [x + w, y + d, 0], [x + w, y + d, h], [x + w, y, h]], sh(c, -.14)); }
-  // 박공 지붕: 용마루가 x축 방향
+  // 벽: 빛 + 처마 그림자 + 돌 기초
+  function wallL(x, y, w, d, h, c, top) { const f = top || [[x, y + d, h], [x, y + d, 0], [x + w, y + d, 0], [x + w, y + d, h]]; return lit(f, c, 'dgL'); }
+  function base(x, y, w, d) {
+    let s = lit([[x - .03, y + d + .03, 0], [x + w + .03, y + d + .03, 0], [x + w + .03, y + d + .03, 7], [x - .03, y + d + .03, 7]], '#c9bea6', 'dgL') +
+      lit([[x + w + .03, y - .03, 0], [x + w + .03, y + d + .03, 0], [x + w + .03, y + d + .03, 7], [x + w + .03, y - .03, 7]], '#a99e86', 'dgR');
+    for (let t = .35; t < w; t += .55) s += `<line ${seg([x + t, y + d + .03, 0], [x + t, y + d + .03, 7])} stroke="${INK}" stroke-width=".7" opacity=".5"/>`;
+    for (let t = .35; t < d; t += .55) s += `<line ${seg([x + w + .03, y + t, 0], [x + w + .03, y + t, 7])} stroke="${INK}" stroke-width=".7" opacity=".5"/>`;
+    return s;
+  }
+  const eave = (pts3) => pgn(pts3, '#2a1a0a', 'opacity=".14"');
+  function walls(x, y, w, d, h, c) {
+    return lit([[x, y + d, 0], [x + w, y + d, 0], [x + w, y + d, h], [x, y + d, h]], c, 'dgL') + lit([[x + w, y, 0], [x + w, y + d, 0], [x + w, y + d, h], [x + w, y, h]], sh(c, -.12), 'dgR') + base(x, y, w, d);
+  }
+  // 박공 지붕: 용마루가 x축 방향, 기와 무늬
   function gable(x, y, w, d, h, rh, roof, wall, o = {}) {
-    const ym = y + d / 2, ov = 0.18, X = x + w;
+    const ym = y + d / 2, ov = 0.26, X = x + w;
     let s = '';
-    s += pg([[x - ov, y - ov, h - 4], [X + ov, y - ov, h - 4], [X + ov, ym, h + rh], [x - ov, ym, h + rh]], sh(roof, -.22));
-    if (o.chimney) s += bx(x + 0.5, y + 0.25, h, 0.35, 0.35, rh + 12, '#b5654a');
-    s += pg([[x, y + d, 0], [X, y + d, 0], [X, y + d, h], [x, y + d, h]], wall);
-    s += pg([[X, y, 0], [X, y + d, 0], [X, y + d, h], [X, ym, h + rh], [X, y, h]], sh(wall, -.12));
-    if (o.gableWin) { const q = lp(X, ym, h + rh * 0.42); s += C(q[0], q[1], 7, '#bfe3ef') + Ln(q[0] - 7, q[1], q[0] + 7, q[1], INK, 1); }
-    if (o.emblem) { const q = lp(X, ym, h + rh * 0.45); s += emblem(q[0], q[1], o.emblem, 12); }
-    s += pg([[x - ov, ym, h + rh], [X + ov, ym, h + rh], [X + ov, y + d + ov, h - 4], [x - ov, y + d + ov, h - 4]], roof);
-    // 지붕 줄무늬
-    for (let k = 1; k < 4; k++) { const t = k / 4; s += `<line ${seg([x - ov, ym + (d / 2 + ov) * t, h + rh - (rh + 4) * t], [X + ov, ym + (d / 2 + ov) * t, h + rh - (rh + 4) * t])} stroke="${sh(roof, -.25)}" stroke-width="1"/>`; }
+    s += lit([[x - ov, y - ov, h - 5], [X + ov, y - ov, h - 5], [X + ov, ym, h + rh], [x - ov, ym, h + rh]], sh(roof, -.25), 'dgR');
+    if (o.chimney) s += bx(x + 0.5, y + 0.3, h, 0.38, 0.38, rh + 14, '#c0705a') + bx(x + 0.46, y + 0.26, h + rh + 14, 0.46, 0.46, 4, '#9a5444') + `<g class="smoke-puff">${Cn(lp(x + .7, y + .5, h + rh + 26)[0], lp(x + .7, y + .5, h + rh + 26)[1], 5, '#fff', 'opacity=".75"')}${Cn(lp(x + .7, y + .5, h + rh + 26)[0] + 8, lp(x + .7, y + .5, h + rh + 26)[1] - 9, 7, '#fff', 'opacity=".6"')}</g>`;
+    s += lit([[x, y + d, 0], [X, y + d, 0], [X, y + d, h], [x, y + d, h]], wall, 'dgL');
+    s += lit([[X, y, 0], [X, y + d, 0], [X, y + d, h], [X, ym, h + rh], [X, y, h]], sh(wall, -.1), 'dgR');
+    s += eave([[x, y + d, h], [X, y + d, h], [X, y + d, h - 7], [x, y + d, h - 7]]);
+    s += base(x, y, w, d);
+    // 박공 끝 장식 나무판
+    s += Ps(`M${P(X + .02, y - ov * .6, h - 3)} L${P(X + .02, ym, h + rh + 2)} L${P(X + .02, y + d + ov * .6, h - 3)}`.replace(/(\d),(\-?\d)/g, '$1 $2'), '#fff8ea', 3.2);
+    if (o.gableWin) { const q = lp(X, ym, h + rh * 0.42); s += C(q[0], q[1], 7, 'url(#dgWin)') + Ln(q[0] - 7, q[1], q[0] + 7, q[1], INK, 1); }
+    if (o.emblem) { const q = lp(X, ym, h + rh * 0.42); s += emblem(q[0], q[1], o.emblem, 12.5); }
+    const front = [[x - ov, ym, h + rh], [X + ov, ym, h + rh], [X + ov, y + d + ov, h - 5], [x - ov, y + d + ov, h - 5]];
+    s += lit(front, roof, 'dgT');
+    // 기와 줄 (동글동글 비늘 무늬)
+    const dk = sh(roof, -.28);
+    for (let k = 1; k <= 5; k++) {
+      const t = k / 5.6, yy = ym + (d / 2 + ov) * t, zz = h + rh - (rh + 5) * t, a = lp(x - ov + .05, yy, zz), b = lp(X + ov - .05, yy, zz);
+      s += `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${dk}" stroke-width="1" opacity=".7"/>`;
+      s += `<line x1="${f1(a[0])}" y1="${f1(a[1] - 2.5)}" x2="${f1(b[0])}" y2="${f1(b[1] - 2.5)}" stroke="${dk}" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="0.1 ${k % 2 ? 10 : 10}" stroke-dashoffset="${k % 2 ? 0 : 5}" opacity=".35"/>`;
+    }
+    // 처마 끝선과 용마루
+    s += `<line ${seg([x - ov, y + d + ov, h - 5], [X + ov, y + d + ov, h - 5])} stroke="${sh(roof, -.35)}" stroke-width="3.4" stroke-linecap="round"/>`;
+    s += `<line ${seg([x - ov, ym, h + rh], [X + ov, ym, h + rh])} stroke="${sh(roof, .25)}" stroke-width="4" stroke-linecap="round"/><line ${seg([x - ov, ym, h + rh + 2], [X + ov, ym, h + rh + 2])} stroke="${INK}" stroke-width="1" opacity=".5"/>`;
     return s;
   }
   function flatTop(x, y, w, d, h, wall, trim) {
-    return bx(x - 0.06, y - 0.06, h, w + 0.12, d + 0.12, 6, trim, { top: sh(wall, -.05) }) + pgn([[x + 0.1, y + 0.1, h + 6], [x + w - 0.1, y + 0.1, h + 6], [x + w - 0.1, y + d - 0.1, h + 6], [x + 0.1, y + d - 0.1, h + 6]], sh(wall, -.15));
+    return bx(x - 0.08, y - 0.08, h, w + 0.16, d + 0.16, 7, trim, { top: sh(wall, -.04) }) + pgn([[x + 0.12, y + 0.12, h + 7], [x + w - 0.12, y + 0.12, h + 7], [x + w - 0.12, y + d - 0.12, h + 7], [x + 0.12, y + d - 0.12, h + 7]], sh(wall, -.16)) + eave([[x, y + d, h], [x + w, y + d, h], [x + w, y + d, h - 6], [x, y + d, h - 6]]);
   }
   function cylinder(cx, cy, r, z0, h, col) {
     const c0 = lp(cx, cy, z0), rx = r * HW * 1.414, ry = r * HH * 1.414;
     return `<path d="M${f1(c0[0] - rx)},${f1(c0[1])} v${-h} a${f1(rx)},${f1(ry)} 0 0 1 ${f1(2 * rx)},0 v${h} a${f1(rx)},${f1(ry)} 0 0 1 ${f1(-2 * rx)},0z" fill="${col}" ${SW}/>` +
       `<path d="M${f1(c0[0] + rx * .3)},${f1(c0[1] + ry * .95)} v${-h} a${f1(rx)},${f1(ry)} 0 0 0 ${f1(rx * .7)},${f1(-ry * .95)} v${h}z" fill="${sh(col, -.15)}"/>` +
-      E(c0[0], c0[1] - h, rx, ry, sh(col, .12));
+      E(c0[0], c0[1] - h, rx, ry, sh(col, .12)) + `<path d="M${f1(c0[0] - rx)},${f1(c0[1])} v${-h} a${f1(rx)},${f1(ry)} 0 0 1 ${f1(2 * rx)},0 v${h} a${f1(rx)},${f1(ry)} 0 0 1 ${f1(-2 * rx)},0z" fill="url(#dgL)"/>`;
   }
   const HOUSE = {
     cottage(o) {
@@ -449,9 +529,67 @@
   }
 
   /* ---------- 정원 설계 ---------- */
-  const PATH = [[2, 4], [2, 5], [3, 5], [3, 6], [4, 6], [5, 6], [5, 7], [6, 7], [7, 7], [7, 8], [8, 8], [8, 9], [9, 9]];
-  const BASE_GRASS = '#8fbf5a';
+  // 집이 있는 뒤쪽은 한 층 높은 언덕(2층 땅)
+  const PX = 5, PY = 5, PZ = 26;
+  const zAt = (x, y) => (x < PX && y < PY ? PZ : 0);
+  const PATH = [[2, 4], [2, 5], [2, 6], [3, 6], [4, 6], [4, 7], [5, 7], [6, 7], [6, 8], [7, 8], [8, 8], [8, 9], [9, 9]];
+  const BASE_GRASS = '#8fc25a';
   const DEFAULT_TREES = ['#6aa84f', '#7fb85a', '#5a9a4a'];
+
+  /* ---------- 꼬마 주인공 ---------- */
+  const KID = {
+    vet: { o: '#f7f7f2', acc: 'steth' }, doctor: { o: '#f7f7f2', acc: 'steth' }, nurse: { o: '#fbe3ec', h: 'nurse' }, dentist: { o: '#e6f4fb', acc: 'steth' }, pharmacist: { o: '#f7f7f2', h: 'glasses' },
+    teacher: { h: 'glasses' }, scientist: { o: '#f7f7f2', h: 'goggles' }, astronaut: { o: '#f2f2f2', h: 'helmet' }, pilot: { o: '#2f4a8a', h: 'pilot' },
+    programmer: { h: 'headset' }, gamedev: { h: 'headset' }, engineer: { h: 'hardhat' }, architect: { h: 'hardhat' }, artist: { h: 'beret' }, designer: { h: 'beret' }, webtoon: { h: 'beret' },
+    writer: { h: 'glasses' }, photographer: { h: 'cap' }, youtuber: { h: 'headset' }, singer: { h: 'star' }, musician: { h: 'star' }, dancer: { h: 'band' }, actor: { h: 'star' }, athlete: { h: 'band' },
+    chef: { o: '#fafafa', h: 'chef' }, baker: { o: '#fafafa', h: 'chef' }, barista: { o: '#8a5a3a', h: 'cap' }, florist: { h: 'flower' }, farmer: { o: '#4a7fc1', h: 'straw' },
+    police: { o: '#2f4a8a', h: 'police' }, firefighter: { o: '#e8a33d', h: 'fire' }, lawyer: { o: '#3b3b4a', h: 'glasses' }, zookeeper: { o: '#8a9a5b', h: 'straw' }, marine: { h: 'cap' },
+    archaeologist: { o: '#c9a46a', h: 'explorer' }, hairdresser: { h: 'flower' }, ceo: { o: '#2f4858' },
+  };
+  function kid(k) {
+    const { skin, hair, o, style, fav } = k;
+    let s = shadow(10, 4);
+    s += R(-5, -10, 4.2, 9, '#5a5a6e', 2) + R(0.8, -10, 4.2, 9, '#5a5a6e', 2) + E(-3, -1.2, 3.4, 2.2, '#6b3f2a') + E(3, -1.2, 3.4, 2.2, '#6b3f2a');
+    if (style === 1 || style === 3) s += E(0, -33, 12, 11, hair) + R(-12, -34, 24, 15, hair, 7);
+    s += Pa('M-8.5,-8 C-9.5,-19 -6.5,-24 0,-24 C6.5,-24 9.5,-19 8.5,-8 Q0,-5 -8.5,-8z', o) + Pa('M-8.5,-8 C-9.5,-19 -6.5,-24 0,-24 C6.5,-24 9.5,-19 8.5,-8 Q0,-5 -8.5,-8z', 'url(#dgS)', 'stroke="none"');
+    if (o === '#f7f7f2' || o === '#fafafa' || o === '#f2f2f2') s += Ps('M0,-23 L0,-9 M-3,-23 L0,-18 L3,-23', '#b8c2cc', 1.2);
+    if (o === '#4a7fc1') s += R(-6, -21, 12, 8, '#4a7fc1') + Ln(-5, -21, -6, -24, INK, 1.4) + Ln(5, -21, 6, -24, INK, 1.4);
+    s += E(-9, -16, 2.8, 5.2, o, 'transform="rotate(14 -9 -16)"') + E(9, -16, 2.8, 5.2, o, 'transform="rotate(-14 9 -16)"') + C(-10, -11.2, 2.2, skin) + C(10, -11.2, 2.2, skin);
+    if (k.acc === 'steth') s += Ps('M-4,-23 Q-5,-15 0,-14 Q5,-15 4,-23', '#555', 1.3) + C(0, -13.5, 1.8, '#bbb');
+    s += C(0, -34, 10.5, skin) + Cn(0, -34, 10.5, 'url(#dgS)', 'opacity=".6"');
+    if (style === 3) s += C(-12.5, -30, 4.2, hair) + C(12.5, -30, 4.2, hair);
+    s += Pa('M-11,-32 C-12.5,-48 12.5,-48 11,-32 C8,-38 4,-36.5 2,-40 C-1,-36 -6,-38 -11,-32z', hair) + En(-4, -42, 4, 1.6, '#fff', 'opacity=".35"');
+    if (style === 2) s += C(0, -47, 4.8, hair);
+    s += E(-3.8, -32, 1.55, 2.1, INK, 'stroke-width=".5"') + E(3.8, -32, 1.55, 2.1, INK, 'stroke-width=".5"') + Cn(-3.3, -32.8, .65, '#fff') + Cn(4.3, -32.8, .65, '#fff');
+    s += Cn(-7, -28.5, 2.3, '#ff9eb0', 'opacity=".7"') + Cn(7, -28.5, 2.3, '#ff9eb0', 'opacity=".7"') + Ps('M-1.8,-28.3 q1.8,1.8 3.6,0', INK, 1.2);
+    const H = {
+      chef: () => blob([[-5, -47, 5], [0, -50, 6], [5, -47, 5]], '#fff', false) + R(-7.5, -45, 15, 5, '#fff', 2),
+      fire: () => Pa('M-12,-37 C-12,-51 12,-51 12,-37z', '#d9372b') + E(0, -37.5, 14, 3, '#b82c22') + Cn(0, -44, 2.6, '#f5c842', SW),
+      police: () => Pa('M-10,-39 C-11,-50 11,-50 10,-39z', '#2f4a8a') + R(-12, -41, 24, 3.6, '#1d2c55', 1.5) + sp(star5(0, -45, 3, 1.3), '#f5c842'),
+      pilot: () => Pa('M-10,-39 C-11,-50 11,-50 10,-39z', '#2f4a8a') + R(-12, -41, 24, 3.6, '#1d2c55', 1.5) + Ps('M-5,-45 h10', '#f5c842', 2),
+      nurse: () => R(-7, -48, 14, 7, '#fff', 2) + Ln(0, -46.5, 0, -42.5, '#e5484d', 1.6) + Ln(-2, -44.5, 2, -44.5, '#e5484d', 1.6),
+      helmet: () => `<circle cx="0" cy="-34" r="14.5" fill="#dff3ff" fill-opacity=".3" stroke="${INK}" stroke-width="1.4"/>` + Ps('M-9,-42 a12,12 0 0 1 9,-5', '#fff', 2.4),
+      hardhat: () => Pa('M-11,-38 C-11,-51 11,-51 11,-38z', '#f5c842') + E(0, -38, 13.5, 2.8, '#e0ab20') + Ln(0, -49, 0, -39, '#e0ab20', 1.6),
+      beret: () => E(-1, -43, 11.5, 5, '#e5534b') + Cn(-1, -48.5, 1.7, '#e5534b', SW),
+      straw: () => E(0, -39, 17, 4.5, '#ecc966') + Pa('M-9,-40 C-9,-51 9,-51 9,-40z', '#ecc966') + R(-9, -42.5, 18, 2.6, '#e5534b', 1),
+      explorer: () => E(0, -39, 16, 4.2, '#b89463') + Pa('M-9,-40 C-9,-51 9,-51 9,-40z', '#b89463') + R(-9, -42.5, 18, 2.6, '#6b4a2a', 1),
+      cap: () => Pa('M-10.5,-38 C-11,-50 11,-50 10.5,-38z', fav) + E(9, -38.5, 7, 2.4, sh(fav, -.2)),
+      glasses: () => `<g fill="none" stroke="${INK}" stroke-width="1.2"><circle cx="-4" cy="-32" r="3.4"/><circle cx="4" cy="-32" r="3.4"/><path d="M-0.6,-32h1.2"/></g>`,
+      goggles: () => R(-11, -42, 22, 3, '#555', 1.5) + C(-4, -41, 3.5, '#9fd8f2') + C(4, -41, 3.5, '#9fd8f2'),
+      headset: () => Ps('M-11,-33 C-12,-50 12,-50 11,-33', '#444', 2.2) + R(-13.5, -36, 5, 8, '#444', 2) + R(8.5, -36, 5, 8, '#444', 2) + Ps('M-11,-29 q2,4 7,3', '#444', 1.4),
+      star: () => sp(star5(8, -42, 4.5, 2), '#ffd23f'),
+      band: () => R(-10.8, -41, 21.6, 3.8, fav, 1.5),
+      flower: () => [0, 72, 144, 216, 288].map(a => Cn(8 + Math.cos(a * Math.PI / 180) * 2.4, -41 + Math.sin(a * Math.PI / 180) * 2.4, 2.1, fav, `stroke="${INK}" stroke-width=".6"`)).join('') + Cn(8, -41, 1.3, '#ffd23f'),
+    };
+    s += (H[k.h] || H.flower)();
+    return s;
+  }
+  A.kid = kid;
+  function stairs() {
+    let s = '';
+    for (let k = 0; k < 3; k++) s += bx(2.18, PY + k * 0.27, 0, 0.64, 0.27, PZ * (3 - k) / 3, '#e3d7bd', { top: '#f1e8d3' });
+    return s;
+  }
 
   function plan(ans, seed) {
     ans = ans || {};
@@ -462,19 +600,17 @@
     const fav = favObj ? favObj.hex : '#f28bb6';
     let grass = BASE_GRASS;
     traits.forEach(t => { grass = sh(grass, t.grass); });
-    if (traits.some(t => t.id === 'calm')) grass = '#7fb65e';
+    if (traits.some(t => t.id === 'calm')) grass = '#82ba5e';
     const treeSets = traits.length ? traits.map(t => ({ shape: t.shape, cols: t.trees })) : [{ shape: 'round', cols: DEFAULT_TREES }];
     const flowerCols = traits.length ? [...new Set(traits.flatMap(t => t.flowers).concat([fav]))] : ['#fff', '#ffd23f', fav];
     const job = D.job(ans);
     const occ = Array.from({ length: N }, () => Array(N).fill(0));
-    const items = []; // {x,y,svg,d}
-    const ground = []; // 바닥 위에 깔리는 것
+    const items = [];
     const tileType = {}; // 'path' | 'water' | 'sand'
-    const used = []; // 무엇이 놓였는지 (설명용)
+    const used = [];
     PATH.forEach(([i, j]) => { tileType[i + ',' + j] = 'path'; occ[i][j] = 2; });
-    // 집 자리
     for (let i = 1; i <= 3; i++) for (let j = 1; j <= 3; j++) occ[i][j] = 1;
-    const free = (i, j, w = 1, h = 1) => { for (let a = i; a < i + w; a++) for (let b = j; b < j + h; b++) { if (a < 0 || b < 0 || a >= N || b >= N || occ[a][b]) return false; } return true; };
+    const free = (i, j, w = 1, h = 1) => { for (let a = i; a < i + w; a++) for (let b = j; b < j + h; b++) { if (a < 0 || b < 0 || a >= N || b >= N || occ[a][b]) return false; } return (i < PX && j < PY) === (i + w - 1 < PX && j + h - 1 < PY); };
     const take = (i, j, w = 1, h = 1) => { for (let a = i; a < i + w; a++) for (let b = j; b < j + h; b++) occ[a][b] = 1; };
     function spot(prefs, w = 1, h = 1) {
       for (const [i, j] of prefs) if (free(i, j, w, h)) { take(i, j, w, h); return [i, j]; }
@@ -484,13 +620,18 @@
       if (best) take(best[0], best[1], w, h);
       return best;
     }
-    const ctx = { fav, grass, tree0: treeSets[0].cols[0], roof: job ? job.roof : '#5aa469', sym: job ? job.sym : 'star', flower: flowerCols[0] };
+    const depthOf = (x, y) => x + y - (zAt(x, y) ? 1 : 0);
+    // 아이 생김새 (씨앗으로 정해짐)
+    const kr = rng(seed + '|kid');
+    const kj = (job && KID[job.id]) || {};
+    const kidLook = { skin: ['#ffe2c8', '#f8d2b0', '#efc39c'][Math.floor(kr() * 3)], hair: ['#3b2a20', '#5a3a24', '#2a2626', '#7a4a2a', '#9a5a2e'][Math.floor(kr() * 5)], style: Math.floor(kr() * 4), o: kj.o || (fav === '#f6f3ea' ? '#f6f3ea' : fav), h: kj.h || 'flower', acc: kj.acc, fav };
+    const ctx = { fav, grass, tree0: treeSets[0].cols[0], roof: job ? job.roof : '#5aa469', sym: job ? job.sym : 'star', flower: flowerCols[0], kid: kidLook };
+    function at(cx, cy, scale, inner, dAdj = 0) { const z = zAt(cx, cy), q = lp(cx, cy, z); items.push({ d: depthOf(cx, cy) + dAdj, svg: G(q[0], q[1], scale, inner) }); }
     function put(name, prefs, w = 1, h = 1, scale, label) {
       if (scale == null) scale = (w > 1 || name === 'hill' || name === 'jobsign') ? 1.15 : 1.3;
       if (!SP[name]) return null;
       const s = spot(prefs, w, h); if (!s) return null;
-      const cx = s[0] + w / 2, cy = s[1] + h / 2, q = lp(cx, cy);
-      items.push({ d: cx + cy, svg: G(q[0], q[1], scale, `<g data-k="${name}">${SP[name](ctx)}</g>`) });
+      at(s[0] + w / 2, s[1] + h / 2, scale, `<g data-k="${name}">${SP[name](ctx)}</g>`);
       if (label) used.push(label);
       return s;
     }
@@ -515,120 +656,177 @@
     else if (place === 'school') put('flagpole', [[1, 7], [0, 8]]);
     if (place) used.push(((D.places.find(p => p.id === place) || {}).item) || '');
 
-    // 5. 직업 → 집 + 간판 + 도구
+    // 계단
+    items.push({ d: 7.4, svg: stairs() });
+    // 5. 직업 → 집 + 간판 + 도구 + 주인공
+    const lift = inner => `<g transform="translate(0,${-PZ})">${inner}</g>`;
     if (job) {
-      items.push({ d: 5.2, svg: `<g data-k="house-${job.id}-${fav}">${A.house(job, fav, flowerCols[0])}</g>` });
-      put('jobsign', [[3, 4], [4, 4]]);
+      items.push({ d: 3.9, svg: lift(`<g data-k="house-${job.id}-${fav}">${A.house(job, fav, flowerCols[0])}</g>`) });
+      put('jobsign', [[4, 4], [3, 4]]);
       put('mailbox', [[1, 4], [0, 4]]);
       const jslots = [[4, 1], [4, 3], [0, 5], [5, 1], [4, 0], [1, 5], [6, 4]];
       job.props.forEach((p, k) => put(p, jslots.slice(k).concat(jslots.slice(0, k))));
       used.push(...job.items);
+      at(2.62, 6.35, 1.35, `<g data-k="kid-${job.id}-${fav}">${kid(ctx.kid)}</g>`, 0.3);
     } else {
-      items.push({ d: 5.2, svg: `<g>${construction()}</g>` });
+      items.push({ d: 3.9, svg: lift(construction()) });
     }
 
     // 2. 가치 → 한가운데 상징물
     (ans.values || []).forEach((id, k) => {
       const v = D.values.find(x => x.id === id); if (!v) return;
       const big = ['familytree', 'fountain', 'friendbench', 'recycle'].includes(v.prop);
-      put(v.prop, k === 0 ? [[6, 2], [6, 3], [5, 2]] : [[3, 7], [2, 6], [7, 4]], big ? 2 : 1, big ? 2 : 1, 1, v.item);
+      put(v.prop, k === 0 ? [[6, 2], [6, 3], [5, 2]] : [[3, 7], [2, 7], [7, 4]], big ? 2 : 1, big ? 2 : 1, 1, v.item);
     });
 
     // 1. 좋아하는 것 → 소품
-    const likeSlots = [[8, 2], [7, 5], [5, 4], [8, 5], [6, 8], [4, 8], [9, 3], [8, 0], [5, 9]];
-    (ans.likes || []).forEach((id, k) => { const l = D.likes.find(x => x.id === id); if (l) put(l.prop, likeSlots.slice(k * 2).concat(likeSlots), 1, 1, 1, l.item); });
+    const likeSlots = [[8, 2], [7, 5], [5, 4], [8, 5], [6, 9], [4, 8], [9, 3], [8, 0], [5, 9]];
+    (ans.likes || []).forEach((id, k) => { const l = D.likes.find(x => x.id === id); if (l) put(l.prop, likeSlots.slice(k * 2).concat(likeSlots), 1, 1, 1.3, l.item); });
     // 3-2. 물건 → 소품
-    const thingSlots = [[6, 9], [9, 6], [4, 7], [8, 6], [9, 4], [3, 9]];
-    (ans.things || []).forEach((id, k) => { const t = D.things.find(x => x.id === id); if (t) put(t.prop, thingSlots.slice(k * 2).concat(thingSlots), 1, 1, 1, t.label); });
+    const thingSlots = [[5, 8], [9, 6], [3, 8], [8, 6], [9, 4], [3, 9]];
+    (ans.things || []).forEach((id, k) => { const t = D.things.find(x => x.id === id); if (t) put(t.prop, thingSlots.slice(k * 2).concat(thingSlots), 1, 1, 1.3, t.label); });
 
-    // 4. 성격 → 나무 (뒤쪽 가장자리와 빈 곳)
+    // 4. 성격 → 나무
     const treeSlots = [[0, 0], [0, 2], [2, 0], [0, 4], [4, 0], [6, 0], [0, 6], [9, 0], [0, 9], [8, 1], [7, 0], [5, 0], [1, 0], [0, 1], [0, 3], [3, 0], [9, 1]];
-    let nTrees = 8 + (place === 'forest' ? 6 : 0) + (traits.some(t => t.id === 'calm' || t.id === 'gentle') ? 2 : 0);
+    const nTrees = 8 + (place === 'forest' ? 6 : 0) + (traits.some(t => t.id === 'calm' || t.id === 'gentle') ? 2 : 0);
     let ti = 0;
     for (const [i, j] of treeSlots) {
       if (ti >= nTrees) break;
       if (!free(i, j)) continue;
       take(i, j);
       const set = treeSets[ti % treeSets.length], col = set.cols[Math.floor(r() * set.cols.length)];
-      const q = lp(i + 0.5 + (r() - .5) * .3, j + 0.5 + (r() - .5) * .3);
-      items.push({ d: i + j + 1, svg: G(q[0], q[1], 1.15 + r() * 0.4, `<g data-k="t-${set.shape}-${col}-${i}-${j}">${tree(set.shape, col, 1)}</g>`) });
+      at(i + 0.5 + (r() - .5) * .3, j + 0.5 + (r() - .5) * .3, 1.15 + r() * 0.4, `<g data-k="t-${set.shape}-${col}-${i}-${j}">${tree(set.shape, col, 1)}</g>`, 0.5);
       ti++;
     }
     if (place === 'forest') {
       for (let n = 0; n < 7; n++) {
         const s = spot([[1 + Math.floor(r() * 3), 6 + Math.floor(r() * 4)]]); if (!s) break;
         const set = treeSets[n % treeSets.length], col = set.cols[n % set.cols.length];
-        const q = lp(s[0] + 0.5, s[1] + 0.5); items.push({ d: s[0] + s[1] + 1, svg: G(q[0], q[1], 0.8 + r() * 0.3, tree(n % 2 ? 'pine' : set.shape, n % 2 ? '#3f7d6e' : col, 1)) });
+        at(s[0] + 0.5, s[1] + 0.5, 0.85 + r() * 0.3, tree(n % 2 ? 'pine' : set.shape, n % 2 ? '#3f7d6e' : col, 1), 0.5);
       }
     }
-    // 꼼꼼해요 → 앞쪽 가장자리에 다듬은 울타리
     const neat = traits.some(t => t.id === 'neat');
-    // 덤불, 꽃, 풀
-    const bushCol = sh(grass, -.22);
+    const bushCol = sh(grass, -.2);
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
       if (occ[i][j]) continue;
       const front = i === N - 1 || j === N - 1;
-      const q = lp(i + 0.5, j + 0.5);
       const roll = r();
-      if (front && neat) { items.push({ d: i + j + .5, svg: G(q[0], q[1], 1, shadow(14, 6) + blob([[0, -10, 10]], sh(grass, -.22))) }); continue; }
-      if (roll < 0.16) items.push({ d: i + j + .5, svg: G(q[0], q[1], 0.8 + r() * 0.4, bush(r() < .5 ? bushCol : sh(bushCol, .08))) });
-      else if (roll < 0.62) {
+      if (front && neat) { at(i + .5, j + .5, 1, shadow(14, 6) + blob([[0, -10, 10]], sh(grass, -.2))); continue; }
+      if (roll < 0.16) at(i + .5, j + .5, 0.85 + r() * 0.4, bush(r() < .5 ? bushCol : sh(bushCol, .1)));
+      else if (roll < 0.66) {
         let f = '';
         const n = 3 + Math.floor(r() * 5);
-        for (let k = 0; k < n; k++) f += flowerAt((r() - .5) * 34, (r() - .5) * 14, flowerCols[Math.floor(r() * flowerCols.length)]);
-        items.push({ d: i + j + .4, svg: G(q[0], q[1], 1, f) });
-      } else if (roll < 0.7) items.push({ d: i + j + .4, svg: G(q[0], q[1], 0.7 + r() * .5, rock()) });
+        for (let k = 0; k < n; k++) f += flowerAt((r() - .5) * 34, (r() - .5) * 14, flowerCols[Math.floor(r() * flowerCols.length)], k + Math.floor(r() * 3));
+        at(i + .5, j + .5, 1, f, -.1);
+      } else if (roll < 0.73) at(i + .5, j + .5, 0.7 + r() * .5, rock(), -.1);
     }
-
-    // 분위기 (움직이는 것)
     const amb = traits.map(t => t.ambient);
-    return { items, ground, tileType, grass, fav, flowerCols, amb, used: used.filter(Boolean), job, r };
+    return { items, tileType, grass, fav, flowerCols, amb, used: used.filter(Boolean), job, r };
   }
 
-  /* ---------- 섬(땅) 그리기 ---------- */
-  function island(grass, tileType, r, opts = {}) {
-    const Dp = opts.depth || 34;
+  /* ---------- 땅(섬) 그리기 ---------- */
+  // 두꺼운 흙 절벽 + 박힌 돌 + 늘어진 잔디
+  function slab(x0, y0, x1, y1, zT, zB, grass, r, lite) {
     let s = '';
-    const soil = '#7a5638', soilL = '#8f6845';
-    // 옆면
-    s += pg([[0, N, 0], [N, N, 0], [N, N, -Dp], [0, N, -Dp]], soilL);
-    s += pg([[N, 0, 0], [N, N, 0], [N, N, -Dp], [N, 0, -Dp]], soil);
-    if (!opts.lite) {
-      for (let k = 0; k < 14; k++) { const t = r() * N; const z = -6 - r() * (Dp - 12); const q = k % 2 ? lp(t, N, z) : lp(N, t, z); s += En(q[0], q[1], 3 + r() * 3, 2 + r() * 1.5, '#a58a6a', `stroke="${INK}" stroke-width=".8"`); }
-      s += `<path d="M${P(0, N, -Dp * .55)} ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => 'L' + P(t, N, -Dp * .55 + (t % 2 ? 3 : -2))).join(' ')} ${[9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(t => 'L' + P(N, t, -Dp * .55 + (t % 2 ? 3 : -2))).join(' ')}" fill="none" stroke="${sh(soil, -.25)}" stroke-width="1.2"/>`;
-    }
-    // 잔디 가장자리 물결
-    const lip = sh(grass, -.18);
-    let l = '';
-    for (let t = 0.25; t < N; t += 0.5) { const a = lp(t, N, -2), b = lp(N, t, -2); l += Cn(a[0], a[1], 6.2, lip) + Cn(b[0], b[1], 6.2, lip); }
-    s += `<g stroke="${INK}" stroke-width="1.1">${l}</g>`;
-    // 윗면
-    s += pg([[0, 0, 0], [N, 0, 0], [N, N, 0], [0, N, 0]], grass);
-    let tiles = '';
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-      const tt = tileType[i + ',' + j];
-      const quad = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
-      if (tt === 'path') tiles += pgn(quad.map(([a, b]) => [a + (a > i ? -.04 : .04), b + (b > j ? -.04 : .04)]), '#ead6a6', 'stroke="#c9ae78" stroke-width="1.2"');
-      else if (tt === 'water') tiles += pgn(quad, '#6ec6f0', 'stroke="#55acd6" stroke-width="1"');
-      else if (tt === 'sand') tiles += pgn(quad, '#f3e2b5', 'stroke="#dcc48c" stroke-width="1"');
-      else if (!opts.lite) { const v = r(); if (v < 0.35) tiles += pgn(quad, sh(grass, v < 0.17 ? .07 : -.05)); }
-    }
-    s += tiles;
-    // 바둑판 선
-    let gl = '';
-    for (let k = 1; k < N; k++) gl += `<line ${seg([k, 0, 0], [k, N, 0])}/><line ${seg([0, k, 0], [N, k, 0])}/>`;
-    s += `<g stroke="#2f4a1a" stroke-width="1" opacity=".13">${gl}</g>`;
-    if (!opts.lite) {
-      // 오솔길 위 돌멩이 & 물 물결
-      for (const key in tileType) {
-        const [i, j] = key.split(',').map(Number), q = lp(i + 0.5, j + 0.5);
-        if (tileType[key] === 'path') s += En(q[0] - 6 + r() * 12, q[1] - 2 + r() * 4, 2.5, 1.5, '#d2b98a');
-        if (tileType[key] === 'water') s += `<path class="wave" d="M${f1(q[0] - 10)},${f1(q[1])} q5,-3 10,0 t10,0" fill="none" stroke="#e8f8ff" stroke-width="1.5"/>`;
+    const Lf = [[x0, y1, zT], [x1, y1, zT], [x1, y1, zB], [x0, y1, zB]], Rf = [[x1, y0, zT], [x1, y1, zT], [x1, y1, zB], [x1, y0, zB]];
+    s += pg(Lf, 'url(#dgSoilL)') + pg(Rf, 'url(#dgSoilR)');
+    const H = zT - zB;
+    if (!lite) {
+      // 지층 물결
+      [0.45, 0.75].forEach(f => {
+        const z = zT - H * f;
+        let d = 'M' + P(x0, y1, z); for (let t = x0 + .5; t <= x1 + .01; t += .5) d += ' L' + P(t, y1, z + (Math.round(t * 2) % 2 ? 2.5 : -2));
+        let d2 = 'M' + P(x1, y1, z); for (let t = y1 - .5; t >= y0 - .01; t -= .5) d2 += ' L' + P(x1, t, z + (Math.round(t * 2) % 2 ? 2.5 : -2));
+        s += Ps(d, '#5e3f28', 1.2, 'opacity=".45"') + Ps(d2, '#3a2716', 1.2, 'opacity=".45"');
+      });
+      // 박힌 돌
+      const n = Math.round((x1 - x0 + y1 - y0) * H / 30);
+      for (let k = 0; k < n; k++) {
+        const left = k % 2 === 0, t = left ? x0 + .3 + r() * (x1 - x0 - .6) : y0 + .3 + r() * (y1 - y0 - .6), z = zB + 5 + r() * (H - 16);
+        const q = left ? lp(t, y1, z) : lp(x1, t, z), rx = 3.5 + r() * 4, ry = 2.6 + r() * 2;
+        s += En(q[0] + 1, q[1] + 1.6, rx, ry, '#3a2716', 'opacity=".45"') + E(q[0], q[1], rx, ry, left ? '#c4b49a' : '#a8987e', 'stroke-width=".9"') + En(q[0] - rx * .3, q[1] - ry * .35, rx * .45, ry * .3, '#fff', 'opacity=".55"');
       }
-      for (let k = 0; k < 40; k++) { const i = Math.floor(r() * N), j = Math.floor(r() * N); if (tileType[i + ',' + j]) continue; const q = lp(i + r(), j + r()); s += tuft(q[0], q[1], sh(grass, -.3)); }
-      // 물 가장자리 연잎
-      for (const key in tileType) if (tileType[key] === 'water' && r() < .4) { const [i, j] = key.split(',').map(Number), q = lp(i + 0.3 + r() * .4, j + 0.3 + r() * .4); s += En(q[0], q[1], 5, 2.6, '#7cc26a', `stroke="${INK}" stroke-width=".8"`); }
+      // 뿌리
+      for (let k = 0; k < 4; k++) { const t = x0 + .5 + r() * (x1 - x0 - 1), q = lp(t, y1, zT - 7); s += Ps(`M${f1(q[0])},${f1(q[1])} q${f1(-3 + r() * 6)},8 ${f1(-2 + r() * 4)},${f1(12 + r() * 8)}`, '#5a3b22', 1.4, 'opacity=".7"'); }
     }
+    // 바닥 울퉁불퉁 바위
+    let bot = '';
+    const bc = ['#8a7a66', '#76695a', '#9a8a74'];
+    for (let t = x0 + .25; t < x1; t += .55) { const q = lp(t, y1, zB); bot += E(q[0], q[1] - 1, 8 + r() * 4, 5 + r() * 2, bc[Math.floor(r() * 3)], 'stroke-width="1.1"'); }
+    for (let t = y1 - .25; t > y0; t -= .55) { const q = lp(x1, t, zB); bot += E(q[0], q[1] - 1, 8 + r() * 4, 5 + r() * 2, sh(bc[Math.floor(r() * 3)], -.15), 'stroke-width="1.1"'); }
+    s += bot;
+    // 늘어진 잔디 가장자리
+    const lip = sh(grass, -.16);
+    let o = '', f = '';
+    const drop = (q, rr) => { o += Cn(q[0], q[1], rr + 1.3, INK); f += Cn(q[0], q[1], rr, lip); };
+    for (let t = x0 + .2; t < x1; t += .34) { const rr = 3.5 + r() * 3.5; drop(lp(t, y1, zT - 4 - rr * .6), rr); }
+    for (let t = y0 + .2; t < y1; t += .34) { const rr = 3.5 + r() * 3.5; drop(lp(x1, t, zT - 4 - rr * .6), rr); }
+    const band = (a, b) => pgn([a, b, [b[0], b[1], b[2] - 5], [a[0], a[1], a[2] - 5]], lip);
+    s += o + f + band([x0, y1, zT], [x1, y1, zT]) + band([x1, y0, zT], [x1, y1, zT]);
+    return s;
+  }
+  function grassTop(x0, y0, x1, y1, z, grass, r, lite, skip) {
+    const top = [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
+    let s = pg(top, grass) + pgn(top, 'url(#dgGrass)');
+    if (!lite) {
+      for (let k = 0; k < (x1 - x0) * (y1 - y0) / 6; k++) {
+        const x = x0 + .6 + r() * (x1 - x0 - 1.2), y = y0 + .6 + r() * (y1 - y0 - 1.2); if (skip && skip(x, y)) continue;
+        const q = lp(x, y, z), rx = 14 + r() * 20;
+        s += En(q[0], q[1], rx, rx / 2, r() < .55 ? sh(grass, .13) : sh(grass, -.07), 'opacity=".55"');
+      }
+      // 앞 가장자리 빛 테두리
+      s += Ps(`M${P(x0, y1, z)} L${P(x1, y1, z)} L${P(x1, y0, z)}`, sh(grass, .35), 2, 'opacity=".8"');
+    }
+    return s;
+  }
+  function tiles(tileType, keys, z, grass, r, lite) {
+    let edge = '', fill = '', deco = '';
+    const isT = (i, j, t) => tileType[i + ',' + j] === t;
+    for (const key of keys) {
+      const [i, j] = key.split(',').map(Number), tt = tileType[key];
+      const quad = (pad) => [[i - pad, j - pad, z], [i + 1 + pad, j - pad, z], [i + 1 + pad, j + 1 + pad, z], [i - pad, j + 1 + pad, z]];
+      if (tt === 'path' || tt === 'sand') {
+        edge += pgn(quad(.05), tt === 'path' ? '#cdb47e' : '#dcc48c');
+        fill += pgn(quad(0), tt === 'path' ? '#ecdaae' : '#f6e8c0');
+        if (!lite && tt === 'path') {
+          const st = [[.3, .3], [.7, .35], [.45, .72], [.8, .78]];
+          for (const [a, b] of st) { if (r() < .2) continue; const q = lp(i + a + (r() - .5) * .1, j + b + (r() - .5) * .1, z), rx = 6 + r() * 3, ry = rx * .55; deco += En(q[0] + 1, q[1] + 2.2, rx, ry, '#a8916a') + E(q[0], q[1], rx, ry, ['#f4ecda', '#e9dfc6', '#efe3c8'][Math.floor(r() * 3)], 'stroke-width=".9"') + En(q[0] - rx * .3, q[1] - ry * .35, rx * .4, ry * .3, '#fff', 'opacity=".7"'); }
+        }
+        if (!lite && tt === 'sand') for (let k = 0; k < 3; k++) { const q = lp(i + r(), j + r(), z); deco += Cn(q[0], q[1], 1, '#d8bf86'); }
+      } else if (tt === 'water') {
+        fill += pgn(quad(0), 'url(#dgWater)');
+        // 뒤쪽 둑(흙벽)과 물 그림자 → 움푹 들어간 느낌
+        if (!isT(i - 1, j, 'water')) deco += pgn([[i, j, z], [i, j + 1, z], [i + .12, j + 1, z], [i + .12, j, z]], '#7a5638') + pgn([[i + .12, j, z], [i + .12, j + 1, z], [i + .34, j + 1, z], [i + .34, j, z]], '#1d6a99', 'opacity=".28"');
+        if (!isT(i, j - 1, 'water')) deco += pgn([[i, j, z], [i + 1, j, z], [i + 1, j + .12, z], [i, j + .12, z]], '#8a6240') + pgn([[i, j + .12, z], [i + 1, j + .12, z], [i + 1, j + .34, z], [i, j + .34, z]], '#1d6a99', 'opacity=".28"');
+        if (!isT(i + 1, j, 'water')) deco += Ps(`M${P(i + 1, j, z)} L${P(i + 1, j + 1, z)}`, '#effcff', 2.4);
+        if (!isT(i, j + 1, 'water')) deco += Ps(`M${P(i, j + 1, z)} L${P(i + 1, j + 1, z)}`, '#effcff', 2.4);
+        if (!lite) {
+          const q = lp(i + .55, j + .55, z);
+          deco += `<path class="wave" d="M${f1(q[0] - 10)},${f1(q[1])} q5,-3 10,0 t10,0" fill="none" stroke="#f2fdff" stroke-width="1.6" stroke-linecap="round"/>`;
+          if (r() < .45) { const p2 = lp(i + .3 + r() * .4, j + .3 + r() * .4, z); deco += `<path d="M${f1(p2[0])},${f1(p2[1])} m-6,0 a6,3 0 1 0 12,0 a6,3 0 1 0 -12,0z M${f1(p2[0])},${f1(p2[1])} l5,-2" fill="#7cc26a" stroke="${INK}" stroke-width=".8"/>`; if (r() < .5) deco += Cn(p2[0] - 2, p2[1] - 2, 2, '#ffb3cf', `stroke="${INK}" stroke-width=".6"`); }
+        }
+      }
+    }
+    return edge + fill + deco;
+  }
+  function island(grass, tileType, r, opts = {}) {
+    const Dp = opts.depth || 58, lite = !!opts.lite;
+    let s = '';
+    if (!lite) { const c = lp(N / 2 + .6, N / 2 + .6, -Dp); s += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1] + 6)}" rx="${N * HW * 1.1}" ry="${N * HH * 1.05}" fill="url(#dgIsle)"/>`; }
+    s += slab(0, 0, N, N, 0, -Dp, grass, r, lite);
+    const onPlat = (x, y) => x < PX + .3 && y < PY + .3;
+    s += grassTop(0, 0, N, N, 0, grass, r, lite, onPlat);
+    const keys = Object.keys(tileType);
+    const low = keys.filter(k => { const [i, j] = k.split(',').map(Number); return !(i < PX && j < PY); });
+    const high = keys.filter(k => { const [i, j] = k.split(',').map(Number); return i < PX && j < PY; });
+    s += tiles(tileType, low, 0, grass, r, lite);
+    if (!lite) for (let k = 0; k < 46; k++) { const i = Math.floor(r() * N), j = Math.floor(r() * N); if (tileType[i + ',' + j] || (i < PX && j < PY)) continue; const q = lp(i + r(), j + r()); s += tuft(q[0], q[1], sh(grass, -.24)); }
+    // 2층 언덕
+    const g2 = sh(grass, .05);
+    s += slab(0, 0, PX, PY, PZ, 0, g2, r, lite);
+    s += grassTop(0, 0, PX, PY, PZ, g2, r, lite);
+    s += tiles(tileType, high, PZ, g2, r, lite);
+    if (!lite) for (let k = 0; k < 14; k++) { const x = r() * PX, y = r() * PY; if (x > .8 && x < 4.2 && y > .8 && y < 4.2) continue; const q = lp(x, y, PZ); s += tuft(q[0], q[1], sh(g2, -.24)); }
     return s;
   }
 
@@ -639,12 +837,12 @@
       for (let n = 0; n < 5; n++) {
         const x = -260 + r() * 520, y = -60 + r() * 260, dl = (r() * 6).toFixed(1);
         const at = (cls, inner, dy = 0) => `<g transform="translate(${f1(x)},${f1(y + dy)})"><g class="amb ${cls}" style="animation-delay:-${dl}s">${inner}</g></g>`;
-        if (k === 'butterfly') s += at('fly', `<g class="flap"><path d="M0,0 C-7,-8 -9,2 0,1 C9,2 7,-8 0,0z" fill="${['#ffd23f', '#ff9ec4', '#fff'][n % 3]}" stroke="${INK}" stroke-width=".8"/></g>`);
-        if (k === 'firefly') s += at('glowdot', `<circle r="2.6" fill="#fff59a"/>`);
-        if (k === 'petal') s += at('fall', `<ellipse rx="3" ry="2" fill="#ffc2d6" stroke="${INK}" stroke-width=".5"/>`, -120);
+        if (k === 'butterfly') s += at('fly', `<g class="flap"><path d="M0,0 C-8,-10 -11,3 0,1 C11,3 8,-10 0,0z" fill="${['#ffd23f', '#ff9ec4', '#fff'][n % 3]}" stroke="${INK}" stroke-width=".8"/><circle cx="-4" cy="-3" r="1.2" fill="#fff" opacity=".8"/></g>`);
+        if (k === 'firefly') s += at('glowdot', `<circle r="7" fill="url(#dgGlow)"/><circle r="2.2" fill="#fff59a"/>`);
+        if (k === 'petal') s += at('fall', `<path d="M0,0 q4,-4 7,0 q-3,4 -7,0z" fill="#ffc2d6" stroke="${INK}" stroke-width=".5"/>`, -120);
         if (k === 'leaf') s += at('fall', `<path d="M0,0 q4,-5 8,0 q-4,5 -8,0z" fill="#f2a03d" stroke="${INK}" stroke-width=".5"/>`, -120);
-        if (k === 'sparkle') s += at('twinkle', sp(star5(0, 0, 5, 1.8), '#fff7b0'));
-        if (k === 'bubble') s += at('rise', `<circle r="${f1(3 + r() * 4)}" fill="#e8f8ff" fill-opacity=".5" stroke="#9fd3f0" stroke-width="1"/>`, 60);
+        if (k === 'sparkle') s += at('twinkle', sp(star5(0, 0, 5.5, 2), '#fff7b0'));
+        if (k === 'bubble') s += at('rise', `<circle r="${f1(3 + r() * 4)}" fill="#e8f8ff" fill-opacity=".45" stroke="#9fd3f0" stroke-width="1"/><circle cx="-1.5" cy="-1.5" r="1.2" fill="#fff"/>`, 60);
         if (k === 'bird' && n < 3) s += at('glide', `<path d="M-7,0 q3,-4 7,0 q4,-4 7,0" fill="none" stroke="${INK}" stroke-width="1.6"/>`, -110);
       }
     });
@@ -663,8 +861,8 @@
   };
   A.garden = function (ans, seed, opts = {}) {
     const g = A.gardenGroup(ans, seed, opts);
-    const vb = opts.viewBox || '-336 -118 672 486';
-    return { svg: `<svg class="garden-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(opts.label || '정원')}">${g.svg}</svg>`, plan: g.plan };
+    const vb = opts.viewBox || '-345 -150 690 560';
+    return { svg: `<svg class="garden-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(opts.label || '정원')}">${A.defs}${g.svg}</svg>`, plan: g.plan };
   };
   A.used = function (ans, seed) { return plan(ans, seed).used; };
 
@@ -722,8 +920,8 @@
       const q = lp(ox, oy);
       let inner;
       if (g) {
-        if (g.locked) inner = A.gardenGroup(g.answers, g.id, { lite: true, depth: 18 }).svg;
-        else inner = A.gardenGroup({}, g.id, { lite: true, depth: 18 }).svg;
+        if (g.locked) inner = A.gardenGroup(g.answers, g.id, { lite: true, depth: 22 }).svg;
+        else inner = A.gardenGroup({}, g.id, { lite: true, depth: 22 }).svg;
       } else {
         inner = emptyLot(r);
       }
@@ -744,7 +942,7 @@
     ents.sort((a, b) => a.d - b.d);
     const tl = lp(lo, hi), br = lp(hi, lo), t0 = lp(lo, lo), b0 = lp(hi, hi);
     const vb = { x: tl[0] - 40, y: t0[1] - 140, w: br[0] - tl[0] + 80, h: b0[1] - t0[1] + 200 };
-    const svg = `<svg class="village-svg" xmlns="http://www.w3.org/2000/svg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" width="${vb.w}" height="${vb.h}">${ground}${ents.map(e => e.svg).join('')}</svg>`;
+    const svg = `<svg class="village-svg" xmlns="http://www.w3.org/2000/svg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" width="${vb.w}" height="${vb.h}">${A.defs}${ground}${ents.map(e => e.svg).join('')}</svg>`;
     return { svg, lots, vb, plaza: { x: pq[0], y: pq[1] } };
   };
   function emptyLot(r) {

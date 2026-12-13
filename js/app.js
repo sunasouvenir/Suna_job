@@ -87,6 +87,12 @@
       st.me = { id: g.id, name: g.name, pin: s.pin, locked: g.locked };
       if (g.locked) return village();
       st.ans = g.answers || {}; st.gname = g.gardenName || ''; st.step = firstOpenStep(st.ans);
+      if (!Array.isArray(st.ans.deco)) {
+        // 예전 방식(자동) 정원은 지금 모습 그대로 직접 꾸미기로 옮겨 줌
+        if (st.step === 5) { const ad = A.autoDeco(st.ans, st.me.id); st.ans.deco = ad.deco; st.ans.tiles = ad.tiles; }
+        else st.ans.deco = [];
+      }
+      if (!st.ans.tiles || typeof st.ans.tiles !== 'object') st.ans.tiles = {};
       build();
     } catch (e) { setSession(st.code, null); join(errMsg(e)); }
   }
@@ -165,11 +171,11 @@
     const total = D.steps.length;
     const stepInfo = D.steps[i];
     app.innerHTML = `
-      <main class="build">
+      <main class="build${i === 5 ? ' decor' : ''}">
         <header class="bar">
           <button class="icon-btn" data-act="leave-build" aria-label="마을로">‹</button>
           <b>${esc(st.me.name)}의 정원</b>
-          <ol class="steps" aria-label="진행">${[0, 1, 2, 3, 4, 5].map(k => `<li class="${k < i ? 'done' : k === i ? 'now' : ''}">${k < 5 ? k + 1 : '★'}</li>`).join('')}</ol>
+          <ol class="steps" aria-label="진행">${[0, 1, 2, 3, 4, 5, 6].map(k => `<li class="${k < i ? 'done' : k === i ? 'now' : ''}" ${k === 5 ? 'title="직접 꾸미기"' : ''}>${k < 5 ? k + 1 : k === 5 ? '꾸' : '★'}</li>`).join('')}</ol>
         </header>
         <section class="stage" aria-live="polite">
           <div class="stage-frame" id="stage">${gardenSvg()}</div>
@@ -182,10 +188,10 @@
             <p class="ask">${stepInfo.ask}</p>
             <p class="effect"><svg viewBox="-12 -12 24 24" width="18" height="18" aria-hidden="true">${A.sym('flower', .9)}</svg>${stepInfo.effect} <em>${stepInfo.hint}</em></p>
             <div class="body">${stepBody(i)}</div>
-          ` : finalBody()}
+          ` : i === 5 ? decoBody() : finalBody()}
           <div class="nav">
             ${i > 0 ? `<button class="btn ghost" data-act="prev">이전</button>` : '<span></span>'}
-            ${i < total ? `<button class="btn primary" data-act="next" ${stepReady(i, st.ans) ? '' : 'disabled'}>다음</button>` : ''}
+            ${i < total ? `<button class="btn primary" data-act="next" ${stepReady(i, st.ans) ? '' : 'disabled'}>${i === total - 1 ? '꾸미러 가기' : '다음'}</button>` : i === 5 ? `<button class="btn primary" data-act="next">다 꾸몄어요</button>` : ''}
           </div>
         </section>
       </main>`;
@@ -199,9 +205,9 @@
     stage.querySelectorAll('[data-k]').forEach(e => { if (!oldKeys.has(e.dataset.k)) e.classList.add('popin'); });
     const tag = $('.stage-tag'); if (tag) tag.innerHTML = `${esc(st.gname || st.me.name + '의 정원')}${D.jobTitle(st.ans) ? ` · <b>${esc(D.jobTitle(st.ans))}</b>` : ''}`;
     if (prevUsed) {
-      const now = A.used(st.ans, st.me.id);
+      const now = A.unlocked(st.ans);
       const added = now.filter(x => !prevUsed.includes(x));
-      if (added.length) toast('새로 생겼어요: ' + [...new Set(added)].join(', '), 'leaf');
+      if (added.length) toast('꾸미기 상자에 생겼어요: ' + [...new Set(added)].slice(0, 6).join(', ') + (added.length > 6 ? ' …' : ''), 'leaf');
     }
     const nx = $('[data-act="next"]'); if (nx) nx.disabled = !stepReady(st.step, st.ans);
   }
@@ -210,7 +216,7 @@
     q.addEventListener('click', e => {
       const b = e.target.closest('[data-pick]'); if (!b) return;
       const g = b.dataset.pick, id = b.dataset.id, a = st.ans;
-      const before = A.used(a, st.me.id);
+      const before = A.unlocked(a);
       if (LIMIT[g]) {
         const arr = (a[g] || []).slice(); const k = arr.indexOf(id);
         if (k >= 0) arr.splice(k, 1); else { if (arr.length >= LIMIT[g]) { toast(`최대 ${LIMIT[g]}개까지 고를 수 있어요. 하나를 먼저 빼 주세요.`); return; } arr.push(id); }
@@ -236,7 +242,133 @@
       if (t === 'gname') { st.gname = e.target.value; const tag = $('.stage-tag'); if (tag) tag.firstChild && (tag.innerHTML = `${esc(st.gname || st.me.name + '의 정원')}${D.jobTitle(st.ans) ? ` · <b>${esc(D.jobTitle(st.ans))}</b>` : ''}`); }
       const nx = $('[data-act="next"]'); if (nx) nx.disabled = !stepReady(st.step, st.ans);
     });
-    if (st.step === 5) bindStamp();
+    if (st.step === 5) { bindDeco(); fitThumbs($('#deco')); }
+    if (st.step === 6) bindStamp();
+  }
+
+  /* ---------- 직접 꾸미기 ---------- */
+  const DK = { tab: 'trees', tool: 'T.round', tcolor: '#86bb5a', fcolor: '#f28bb6', undo: [] };
+  const hex6 = c => c.replace('#', '').toLowerCase();
+  function toolId() {
+    const t = DK.tool;
+    if (t.startsWith('T.')) return t + '.' + hex6(DK.tcolor);
+    if (t.startsWith('F.')) return t + '.' + hex6(t === 'F.sunflower' ? '#f5c842' : t === 'F.lavender' ? '#9a6fd6' : DK.fcolor);
+    return t;
+  }
+  function decoBody() {
+    return `
+      <p class="qno">6단계 · 직접 꾸미기</p>
+      <h2>내 손으로 정원 꾸미기</h2>
+      <p class="ask">꾸미기 상자에서 하나 고르고, 위 정원의 땅을 콕 눌러 놓아요. 같은 걸 다시 누르면 빠지고, 다른 걸 고르고 누르면 바뀌어요.</p>
+      <div id="deco">${decoInner()}</div>`;
+  }
+  function decoInner() {
+    const pal = A.palette(st.ans), ctx = A.decoCtx(st.ans, st.me.id);
+    const tabs = [['trees', '나무'], ['flowers', '꽃 · 풀'], ['ground', '땅'], ['job', '내 꿈'], ['story', '나의 이야기'], ['general', '소품']];
+    const item = (id, label, thumbId, extra = '', on = DK.tool === id) => `<button type="button" class="ditem${on ? ' on' : ''}" data-tool="${id}" ${extra} aria-pressed="${on}"><i>${A.thumb(thumbId || id, ctx)}</i><span>${esc(label)}</span></button>`;
+    const swatch = (attr, cur, cols) => `<div class="dswatch" role="group" aria-label="색 고르기">${cols.map(c => `<button type="button" class="sw${cur === c ? ' on' : ''}" data-${attr}="${c}" aria-label="색 ${c}" aria-pressed="${cur === c}"><i style="background:${A.tone(c.length === 4 ? '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c)}"></i></button>`).join('')}</div>`;
+    let body = '';
+    if (DK.tab === 'trees') {
+      body = (pal.mine.length ? `<h4>내 성격에 어울리는 나무</h4><div class="dgrid">${pal.mine.flatMap(m => m.colors.map(c => item('T.' + m.shape, (pal.trees.find(t => t.id === 'T.' + m.shape) || { label: '나무' }).label, 'T.' + m.shape + '.' + hex6(c), `data-color="${c}"`, DK.tool === 'T.' + m.shape && DK.tcolor === c))).join('')}</div>` : '') +
+        `<h4>나무 색</h4>${swatch('tcolor', DK.tcolor, pal.treeColors)}<h4>나무 모양</h4><div class="dgrid">${pal.trees.map(t => item(t.id, t.label, t.id + '.' + hex6(DK.tcolor))).join('')}</div>`;
+    } else if (DK.tab === 'flowers') {
+      body = `<h4>꽃 색</h4>${swatch('fcolor', DK.fcolor, pal.flowerColors)}<h4>꽃</h4><div class="dgrid">${pal.flowers.map(f => item(f.id, f.label, f.id + '.' + hex6(f.id === 'F.sunflower' ? '#f5c842' : f.id === 'F.lavender' ? '#9a6fd6' : DK.fcolor))).join('')}</div>
+        <h4>풀 · 돌</h4><div class="dgrid">${pal.nature.map(n => item(n.id, n.label)).join('')}</div>`;
+    } else if (DK.tab === 'ground') {
+      body = `<p class="sub small">땅을 칠하는 붓이에요. 연못을 만들거나 돌길을 이어 보세요.</p><div class="dgrid">${pal.ground.map(g => item(g.id, g.label)).join('')}</div>`;
+    } else if (DK.tab === 'job') {
+      body = pal.job.length ? `<p class="sub small"><b>${esc(pal.jobName)}</b>의 꿈에서 나온 물건이에요.</p><div class="dgrid">${pal.job.map(x => item(x.id, x.label)).join('')}</div>` : `<p class="sub">꿈 직업을 고르면 여기에 직업 물건이 생겨요.</p>`;
+    } else if (DK.tab === 'story') {
+      body = pal.story.length ? `<p class="sub small">좋아하는 것, 소중한 마음, 닮은 장소와 물건에서 나온 것이에요.</p><div class="dgrid">${pal.story.map(x => item(x.id, x.label)).join('')}</div>` : `<p class="sub">질문에 답하면 여기에 물건이 생겨요.</p>`;
+    } else body = `<div class="dgrid">${pal.general.map(x => item(x.id, x.label)).join('')}</div>`;
+    const n = st.ans.deco.length;
+    return `
+      <div class="dtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" class="chip${DK.tab === k ? ' on' : ''}" data-tab="${k}" aria-selected="${DK.tab === k}">${l}</button>`).join('')}</div>
+      <div class="dtools">
+        <button type="button" class="btn sm${DK.tool === 'X' ? ' leaf' : ''}" data-tool="X" aria-pressed="${DK.tool === 'X'}">지우개</button>
+        <button type="button" class="btn sm" data-dact="undo" ${DK.undo.length ? '' : 'disabled'}>되돌리기</button>
+        <button type="button" class="btn sm" data-dact="auto">추천대로 채우기</button>
+        <button type="button" class="btn sm ghost" data-dact="clear" ${n || Object.keys(st.ans.tiles).length ? '' : 'disabled'}>모두 지우기</button>
+        <span class="dcount">${n} / ${A.MAX_DECO}</span>
+      </div>
+      <div class="dbody">${body}</div>`;
+  }
+  function renderDeco() { const el = $('#deco'); if (el) { el.innerHTML = decoInner(); fitThumbs(el); } }
+  // 작은 그림이 칸에 꽉 차도록 viewBox 맞추기
+  function fitThumbs(root) {
+    root.querySelectorAll('.ditem svg').forEach(svg => {
+      const g = svg.querySelector('.th'); if (!g) return;
+      try {
+        const b = g.getBBox(); if (!b.width || !b.height) return;
+        const pad = 3, w = Math.max(b.width, b.height * 1.1) + pad * 2, h = Math.max(b.height, b.width / 1.1) + pad * 2;
+        svg.setAttribute('viewBox', `${(b.x + b.width / 2 - w / 2).toFixed(1)} ${(b.y + b.height / 2 - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+      } catch (e) { /* 화면에 없을 때 */ }
+    });
+  }
+  function snapshot() { DK.undo.push(JSON.stringify({ deco: st.ans.deco, tiles: st.ans.tiles })); if (DK.undo.length > 40) DK.undo.shift(); }
+  let decoSaveT = 0;
+  function decoChanged() { refreshStage(); renderDeco(); clearTimeout(decoSaveT); decoSaveT = setTimeout(saveDraft, 1500); }
+  function placeAt(i, j) {
+    const a = st.ans, key = i + ',' + j, tool = DK.tool;
+    if (A.reserved(i, j)) return toast('여기는 집과 간판 자리예요.');
+    const onPath = A.isPath(i, j), idx = a.deco.findIndex(e => e[0] === i && e[1] === j);
+    if (tool === 'X') {
+      if (idx < 0 && !a.tiles[key]) return;
+      snapshot();
+      if (idx >= 0) a.deco.splice(idx, 1); else delete a.tiles[key];
+      return decoChanged();
+    }
+    if (tool.startsWith('G.')) {
+      if (onPath) return toast('집으로 가는 길은 그대로 두어요.');
+      const t = tool.slice(2);
+      if ((t === 'g' && !a.tiles[key]) || a.tiles[key] === t) return;
+      snapshot();
+      if (t === 'g') delete a.tiles[key]; else { a.tiles[key] = t; if (t === 'w' && idx >= 0) a.deco.splice(idx, 1); }
+      return decoChanged();
+    }
+    if (onPath) return toast('길 위에는 놓을 수 없어요. 길 옆 땅에 놓아 보세요.');
+    if (a.tiles[key] === 'w') return toast('물 위에는 놓을 수 없어요.');
+    const id = toolId();
+    snapshot();
+    if (idx >= 0 && a.deco[idx][2] === id) a.deco.splice(idx, 1);
+    else if (idx >= 0) a.deco[idx] = [i, j, id];
+    else { if (a.deco.length >= A.MAX_DECO) { DK.undo.pop(); return toast(`정원에는 ${A.MAX_DECO}개까지 놓을 수 있어요. 지우개로 하나를 빼 주세요.`); } a.deco.push([i, j, id]); }
+    decoChanged();
+  }
+  function bindDeco() {
+    const stage = $('#stage');
+    const tileAt = e => {
+      const svg = stage.querySelector('svg'); if (!svg) return null;
+      const m = svg.getScreenCTM(); if (!m) return null;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      return A.pick(p.x, p.y);
+    };
+    stage.addEventListener('click', e => { const t = tileAt(e); if (t) placeAt(t.i, t.j); });
+    stage.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const svg = stage.querySelector('svg'); if (!svg) return;
+      const old = svg.querySelector('.cursor'); if (old) old.remove();
+      const t = tileAt(e); if (!t) return;
+      svg.insertAdjacentHTML('beforeend', A.tileOutline(t.i, t.j, A.reserved(t.i, t.j) || (A.isPath(t.i, t.j) && !DK.tool.startsWith('X'))));
+    });
+    stage.addEventListener('pointerleave', () => { const c = stage.querySelector('.cursor'); if (c) c.remove(); });
+    $('#q').addEventListener('click', e => {
+      const tab = e.target.closest('[data-tab]'); if (tab) { DK.tab = tab.dataset.tab; return renderDeco(); }
+      const tl = e.target.closest('[data-tool]');
+      if (tl) { DK.tool = tl.dataset.tool; if (tl.dataset.color) DK.tcolor = tl.dataset.color; return renderDeco(); }
+      const tc = e.target.closest('[data-tcolor]'); if (tc) { DK.tcolor = tc.dataset.tcolor; if (!DK.tool.startsWith('T.')) DK.tool = 'T.round'; return renderDeco(); }
+      const fc = e.target.closest('[data-fcolor]'); if (fc) { DK.fcolor = fc.dataset.fcolor; if (!DK.tool.startsWith('F.') || DK.tool === 'F.sunflower' || DK.tool === 'F.lavender') DK.tool = 'F.daisy'; return renderDeco(); }
+      const da = e.target.closest('[data-dact]'); if (!da) return;
+      const a = st.ans, act = da.dataset.dact;
+      if (act === 'undo') { const prev = DK.undo.pop(); if (!prev) return; const o = JSON.parse(prev); a.deco = o.deco; a.tiles = o.tiles; return decoChanged(); }
+      if (act === 'auto') {
+        if (a.deco.length && !confirm('지금 꾸민 것 대신 추천 배치로 채울까요? 되돌리기로 돌아올 수 있어요.')) return;
+        snapshot(); const ad = A.autoDeco(a, st.me.id); a.deco = ad.deco; a.tiles = ad.tiles;
+        toast('추천대로 채웠어요. 마음에 안 드는 건 바꾸거나 지워 보세요.', 'leaf');
+        return decoChanged();
+      }
+      if (act === 'clear') { if (!confirm('놓은 것을 모두 지울까요? 되돌리기로 돌아올 수 있어요.')) return; snapshot(); a.deco = []; a.tiles = {}; return decoChanged(); }
+    });
   }
   function saveDraft() { return S.save(st.me.id, st.me.pin, st.gname, st.ans, false).catch(e => toast(errMsg(e), 'bad')); }
 
@@ -614,7 +746,7 @@
     if (act === 'peek') { st.me = null; return village(); }
     if (act === 'start') return join();
     if (act === 'prev') { st.step = Math.max(0, st.step - 1); return build(); }
-    if (act === 'next') { if (!stepReady(st.step, st.ans)) return; st.step++; saveDraft(); build(); window.scrollTo(0, 0); return; }
+    if (act === 'next') { if (!stepReady(st.step, st.ans) || st.step >= 6) return; st.step++; saveDraft(); build(); window.scrollTo(0, 0); return; }
     if (act === 'leave-build') { await saveDraft(); return village(); }
     if (act === 'to-village') return village({ focusMe: !!(st.me && st.me.locked) });
     if (act === 'fit' && vw.data) { const m = $('#map'); const s = Math.min(m.clientWidth / vw.data.vb.w, m.clientHeight / vw.data.vb.h); vw.s = s; vw.tx = (m.clientWidth - vw.data.vb.w * s) / 2; vw.ty = (m.clientHeight - vw.data.vb.h * s) / 2; return applyView(); }

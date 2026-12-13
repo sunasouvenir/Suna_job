@@ -318,3 +318,25 @@ h1,h2,h3,h4{font-family:var(--title);font-weight:400;margin:0;line-height:1.15}
 }
 .panel .dtools .btn{width:auto;margin-top:0}
 @media(max-width:480px){.build .steps{gap:2px}.build .steps li{width:23px;height:23px;font-size:12px}.build .bar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
+
+/* ---------- 입체(3D) 화면 ---------- */
+.g3host{position:relative;overflow:hidden}
+.g3c{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab}
+.g3c:active{cursor:grabbing}
+.stage-frame{position:relative}
+.stage-frame.g3host{height:min(58vh,560px)}
+.hero-art.g3host{aspect-ratio:69/56;width:100%}
+.done-art{position:relative}
+.done-art.g3host{height:min(54vh,460px);border-radius:12px;background:radial-gradient(ellipse at 50% 60%,#e8f4d6 0,#c4e19f 75%)}
+.vart{position:relative}
+.vart.g3host{height:min(56vh,460px)}
+.world.g3w{inset:0;width:100%;height:100%;transform:none!important;background:linear-gradient(#cfe8f2,#e6f2d6 55%,#cfe3ae)}
+.map.g3map{cursor:default;background:#cfe3ae}
+.vtog{position:absolute;right:10px;top:10px;z-index:4;font:inherit;font-size:13px;font-weight:700;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:4px 12px;box-shadow:2px 2px 0 rgba(30,45,20,.3);cursor:pointer}
+.vtog:hover{background:#fff7d6}
+.g3hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;background:rgba(255,253,240,.92);border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap;pointer-events:none;color:var(--ink);transition:opacity .5s;animation:hintOut .6s 7s forwards}
+.g3hint.off{opacity:0}
+@keyframes hintOut{to{opacity:0}}
+@media(min-width:960px){.stage-frame.g3host{height:calc(100vh - 90px)}}
+@media(max-width:959px){.build.decor .stage-frame.g3host{height:42vh}}
+.map .labels{z-index:2;isolation:isolate}

@@ -31,14 +31,42 @@
   }
   const modeBadge = () => S.mode === 'local' ? `<span class="mode">체험 모드 · 이 기기에만 저장돼요</span>` : '';
 
+  /* ---------- 입체(3D) 화면 ---------- */
+  const can3D = () => !!(window.G3 && window.G3.ok());
+  const use3D = () => can3D() && LS.get('dreamgarden.view', '3d') !== '2d';
+  const viewBtn = () => can3D() ? `<button class="vtog" data-act="toggle3d" aria-label="${use3D() ? '그림으로 보기' : '입체로 보기'}">${use3D() ? '그림으로' : '입체 3D'}</button>` : '';
+  // host 안에 정원을 그림: 입체로 볼 수 있으면 3D, 아니면 그림(SVG)
+  function paintGarden(host, ans, seed, opts = {}) {
+    if (!host) return null;
+    if (use3D()) {
+      host.innerHTML = ''; host.classList.add('g3host');
+      try {
+        const h = window.G3.garden(host, ans, seed, opts);
+        if (h) {
+          h.ready.catch(err => console.warn(err));
+          if (opts.hint !== false) {
+            host.insertAdjacentHTML('beforeend', `<span class="g3hint" aria-hidden="true">${opts.hint || '끌어서 빙글 돌려 보세요'}</span>`);
+            h.view.canvas.addEventListener('pointerdown', () => { const t = host.querySelector('.g3hint'); if (t) t.classList.add('off'); }, { once: true });
+          }
+          if (opts.toggle !== false) host.insertAdjacentHTML('beforeend', viewBtn());
+          return h;
+        }
+      } catch (err) { console.warn(err); }
+      host.classList.remove('g3host');
+    }
+    host.innerHTML = A.garden(ans, seed, { label: opts.label }).svg + (opts.toggle !== false ? viewBtn() : '');
+    return null;
+  }
+  const live = h => h && h.view && !h.view.dead;
+
   /* ================= 첫 화면 ================= */
   function home(err) {
-    stopPolling(); st.view = 'home';
+    stopPolling(); st.view = 'home'; st.g3 = null;
     const sample = { likes: ['draw', 'music', 'plant'], values: ['friend'], place: 'river', things: ['dog', 'kite'], traits: ['kind', 'active'], color: 'pink', job: 'vet' };
     app.innerHTML = `
       <main class="home">
         <section class="hero">
-          <div class="hero-art">${A.garden(sample, 'hero', { label: '꿈의 정원 예시' }).svg}</div>
+          <div class="hero-art" id="heroArt"></div>
           <div class="hero-text">
             <h1>우리 반<br>꿈의 정원 마을</h1>
             <p>좋아하는 것, 소중한 마음, 성격, 꿈의 직업을 답하면 나만의 정원이 자라요. 완성하면 반 친구들의 정원이 모여 하나의 마을이 돼요.</p>
@@ -66,6 +94,7 @@
           </div>` : ''}
         </section>
       </main>`;
+    paintGarden($('#heroArt'), sample, 'hero', { label: '꿈의 정원 예시', autoRotate: true, zoom: false, pan: false, hint: false, toggle: false, rotate: false, radius: 6.6 });
     $('#f-code').onsubmit = e => { e.preventDefault(); const c = $('#i-code').value.trim().toUpperCase(); if (c) openClass(c); };
   }
 
@@ -178,7 +207,7 @@
           <ol class="steps" aria-label="진행">${[0, 1, 2, 3, 4, 5, 6].map(k => `<li class="${k < i ? 'done' : k === i ? 'now' : ''}" ${k === 5 ? 'title="직접 꾸미기"' : ''}>${k < 5 ? k + 1 : k === 5 ? '꾸' : '★'}</li>`).join('')}</ol>
         </header>
         <section class="stage" aria-live="polite">
-          <div class="stage-frame" id="stage">${gardenSvg()}</div>
+          <div class="stage-frame" id="stage"></div>
           <div class="stage-tag">${esc(st.gname || st.me.name + '의 정원')}${D.jobTitle(st.ans) ? ` · <b>${esc(D.jobTitle(st.ans))}</b>` : ''}</div>
         </section>
         <section class="panel qpanel" id="q">
@@ -195,14 +224,27 @@
           </div>
         </section>
       </main>`;
+    st.g3 = paintGarden($('#stage'), st.ans, st.me.id, stageOpts());
     bindBuild();
+  }
+  function stageOpts() {
+    const o = { label: st.me.name + '의 정원' };
+    if (st.step === 5) {
+      o.hint = '끌면 빙글 돌고, 톡 누르면 놓여요';
+      o.onTap = (i, j) => placeAt(i, j);
+      o.onHover = (i, j) => A.reserved(i, j) || (A.isPath(i, j) && !DK.tool.startsWith('X'));
+    }
+    return o;
   }
   function gardenSvg() { return A.garden(st.ans, st.me.id, { label: st.me.name + '의 정원' }).svg; }
   function refreshStage(prevUsed) {
     const stage = $('#stage');
-    const oldKeys = new Set([...stage.querySelectorAll('[data-k]')].map(e => e.dataset.k));
-    stage.innerHTML = gardenSvg();
-    stage.querySelectorAll('[data-k]').forEach(e => { if (!oldKeys.has(e.dataset.k)) e.classList.add('popin'); });
+    if (live(st.g3)) st.g3.set(st.ans);
+    else {
+      const oldKeys = new Set([...stage.querySelectorAll('[data-k]')].map(e => e.dataset.k));
+      stage.innerHTML = gardenSvg() + viewBtn();
+      stage.querySelectorAll('[data-k]').forEach(e => { if (!oldKeys.has(e.dataset.k)) e.classList.add('popin'); });
+    }
     const tag = $('.stage-tag'); if (tag) tag.innerHTML = `${esc(st.gname || st.me.name + '의 정원')}${D.jobTitle(st.ans) ? ` · <b>${esc(D.jobTitle(st.ans))}</b>` : ''}`;
     if (prevUsed) {
       const now = A.unlocked(st.ans);
@@ -337,6 +379,10 @@
   }
   function bindDeco() {
     const stage = $('#stage');
+    if (!live(st.g3)) bindDecoSvg(stage);
+    bindDecoPanel();
+  }
+  function bindDecoSvg(stage) {
     const tileAt = e => {
       const svg = stage.querySelector('svg'); if (!svg) return null;
       const m = svg.getScreenCTM(); if (!m) return null;
@@ -352,6 +398,8 @@
       svg.insertAdjacentHTML('beforeend', A.tileOutline(t.i, t.j, A.reserved(t.i, t.j) || (A.isPath(t.i, t.j) && !DK.tool.startsWith('X'))));
     });
     stage.addEventListener('pointerleave', () => { const c = stage.querySelector('.cursor'); if (c) c.remove(); });
+  }
+  function bindDecoPanel() {
     $('#q').addEventListener('click', e => {
       const tab = e.target.closest('[data-tab]'); if (tab) { DK.tab = tab.dataset.tab; return renderDeco(); }
       const tl = e.target.closest('[data-tool]');
@@ -419,10 +467,12 @@
           <div class="seal">약속</div>
           <h2>${esc(st.gname)} 완성!</h2>
           <p class="sub">약속 도장을 찍었어요. 이제 내 정원이 우리 반 마을에 자리를 잡아요.</p>
-          <div class="done-art">${gardenSvg()}</div>
+          <div class="done-art" id="doneArt"></div>
           <button class="btn primary big" data-act="to-village">나가기 · 우리 반 마을 보러 가기</button>
         </section>
       </main>`;
+    st.view = 'finish';
+    paintGarden($('#doneArt'), st.ans, st.me.id, { label: st.me.name + '의 정원', autoRotate: true });
   }
 
   /* ================= 마을 ================= */
@@ -435,7 +485,7 @@
           <div class="ttl"><b>${esc(st.cls.name)}</b><span id="vcount">마을을 불러오는 중…</span></div>
           <button class="icon-btn" data-act="share" aria-label="QR 코드 보기">QR</button>
         </header>
-        <div class="map" id="map"><div class="world" id="world"></div><div class="labels" id="labels"></div><div class="loading" id="vload">마을을 짓는 중…</div></div>
+        <div class="map" id="map"><div class="world" id="world"></div><div class="labels" id="labels"></div><div class="loading" id="vload">마을을 짓는 중…</div>${viewBtn()}</div>
         <nav class="toolbar" aria-label="마을 메뉴">
           <button data-act="fit"><svg viewBox="-12 -12 24 24">${A.sym('flower', .9)}</svg>전체 보기</button>
           ${st.me ? `<button data-act="mine"><svg viewBox="-12 -12 24 24">${A.sym('star', .9)}</svg>${st.me.locked ? '내 정원' : '꾸미기'}</button>` : `<button data-act="start"><svg viewBox="-12 -12 24 24">${A.sym('star', .9)}</svg>내 정원 만들기</button>`}
@@ -461,16 +511,36 @@
       if (st.visit) refreshVisit();
     } catch (e) { /* 다음에 다시 */ }
   }
-  const vw = { s: 1, tx: 0, ty: 0, data: null };
+  const vw = { s: 1, tx: 0, ty: 0, data: null, g3: null };
   function drawVillage(opts = {}) {
     const v = st.village;
+    const done0 = v.gardens.filter(g => g.locked).length;
+    $('#vcount').textContent = `정원 ${done0}곳 완성 · ${v.gardens.length - done0}곳 공사 중`;
+    if (use3D()) {
+      try {
+        if (opts.keep && live(vw.g3)) vw.g3.set(v.gardens, { keep: true }).then(() => drawLabels());
+        else {
+          const w = $('#world'); w.innerHTML = ''; w.className = 'world g3w'; w.style.transform = '';
+          vw.data = null;
+          vw.g3 = window.G3.village(w, v.gardens, { className: v.class.name, seed: v.class.code, focus: opts.focusMe && st.me ? st.me.id : null, onPick: id => openVisit(id) });
+          if (!vw.g3) throw new Error('3D 없음');
+          vw.g3.view.onMove = placeLabels;
+          $('#map').classList.add('g3map');
+          $('#labels').onclick = e => { const t = e.target.closest('[data-id]'); if (t) openVisit(t.dataset.id); };
+          w.insertAdjacentHTML('beforeend', `<span class="g3hint" aria-hidden="true">한 손가락: 빙글 돌리기 · 두 손가락: 확대·이동</span>`);
+          vw.g3.view.canvas.addEventListener('pointerdown', () => { const t = w.querySelector('.g3hint'); if (t) t.classList.add('off'); }, { once: true });
+          vw.g3.ready.then(() => { $('#vload').hidden = true; drawLabels(); if (opts.focusMe) toast('내 정원이 마을에 생겼어요!', 'leaf'); }).catch(err => { $('#vload').textContent = errMsg(err); });
+        }
+        drawLabels();
+        return;
+      } catch (err) { console.warn(err); vw.g3 = null; $('#map').classList.remove('g3map'); $('#world').className = 'world'; }
+    }
+    vw.g3 = null;
     const keep = opts.keep && vw.data;
     const data = A.village(v.gardens, { className: v.class.name, seed: v.class.code });
     vw.data = data;
     $('#world').innerHTML = data.svg;
     $('#vload').hidden = true;
-    const done = v.gardens.filter(g => g.locked).length;
-    $('#vcount').textContent = `정원 ${done}곳 완성 · ${v.gardens.length - done}곳 공사 중`;
     if (!keep) {
       const map = $('#map'), W = map.clientWidth, H = map.clientHeight;
       const fit = Math.min(W / data.vb.w, H / data.vb.h);
@@ -486,7 +556,9 @@
   function applyView() { $('#world').style.transform = `translate(${vw.tx}px,${vw.ty}px) scale(${vw.s})`; placeLabels(); }
   function drawLabels() {
     const v = st.village, byId = Object.fromEntries(v.gardens.map(g => [g.id, g]));
-    $('#labels').innerHTML = vw.data.lots.filter(l => l.id).map(l => {
+    const L = $('#labels'); if (!L) return;
+    const lots = vw.g3 ? v.gardens.map(g => ({ id: g.id, x: 0, y: 0 })) : vw.data ? vw.data.lots.filter(l => l.id) : [];
+    L.innerHTML = lots.map(l => {
       const g = byId[l.id]; if (!g) return '';
       const mine = st.me && st.me.id === g.id;
       const job = g.locked ? D.jobTitle(g.answers) : '';
@@ -499,7 +571,20 @@
     placeLabels();
   }
   function placeLabels() {
-    const L = $('#labels'); if (!L || !vw.data) return;
+    const L = $('#labels'); if (!L) return;
+    if (live(vw.g3)) {
+      const d = vw.g3.zoom();
+      L.className = 'labels' + (d > 150 ? ' tiny' : d > 70 ? ' small' : '');
+      for (const el of L.children) {
+        const p = vw.g3.lotScreen(el.dataset.id);
+        if (!p || !p.on) { el.style.visibility = 'hidden'; continue; }
+        el.style.visibility = '';
+        el.style.zIndex = String(2000 - Math.round(p.d * 4));
+        el.style.transform = `translate(${Math.round(p.x)}px,${Math.round(p.y)}px) translate(-50%,-100%)`;
+      }
+      return;
+    }
+    if (!vw.data) return;
     L.className = 'labels' + (vw.s < 0.11 ? ' tiny' : vw.s < 0.2 ? ' small' : '');
     for (const el of L.children) {
       const x = vw.tx + (+el.dataset.x - vw.data.vb.x) * vw.s, y = vw.ty + (+el.dataset.y - vw.data.vb.y) * vw.s;
@@ -512,6 +597,7 @@
     const clampS = s => Math.max(0.05, Math.min(1.6, s));
     function zoomAt(px, py, ns) { ns = clampS(ns); const k = ns / vw.s; vw.tx = px - (px - vw.tx) * k; vw.ty = py - (py - vw.ty) * k; vw.s = ns; applyView(); }
     map.addEventListener('pointerdown', e => {
+      if (e.target.closest('.vtog')) return;
       map.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pts.size === 1) { moved = 0; downTarget = e.target; }
       $('#world').classList.add('moving'); last = null;
@@ -544,7 +630,7 @@
   /* ---------- 친구 정원 놀러 가기 ---------- */
   function openVisit(id) { st.visit = id; refreshVisit(true); }
   function closeVisit() { st.visit = null; const o = $('#visit'); if (o) o.remove(); }
-  function refreshVisit(first) {
+  function refreshVisit(first, redraw) {
     const list = st.village.gardens;
     const g = list.find(x => x.id === st.visit); if (!g) return closeVisit();
     let o = $('#visit');
@@ -558,8 +644,9 @@
     const counts = {}; g.reactions.forEach(r => { counts[r.face] = (counts[r.face] || 0) + 1; });
     const myFaces = st.me ? g.reactions.filter(r => r.from === st.me.id).map(r => r.face) : [];
     const ready = g.locked;
-    const art = ready ? A.garden(a, g.id, { label: g.name + '의 정원' }).svg : A.garden({}, g.id, { label: '공사 중' }).svg;
     const done = list.filter(x => x.locked);
+    const oldArt = o.querySelector('.vart');
+    const reuse = !redraw && oldArt && oldArt.dataset.id === g.id && oldArt.dataset.lk === String(!!ready) && oldArt.classList.contains('g3host');
     o.innerHTML = `
       <div class="visit-in">
         <header class="vhead">
@@ -569,7 +656,7 @@
           </div>
           <button class="icon-btn close" data-v="close" aria-label="닫기">✕</button>
         </header>
-        <div class="vart">${art}</div>
+        <div class="vart" data-id="${esc(g.id)}" data-lk="${!!ready}"></div>
         ${ready ? `
         <div class="react">
           <button class="heart${hearted ? ' on' : ''}" data-v="heart" ${canReact ? '' : 'disabled'} aria-pressed="${!!hearted}">${A.heart(26, true)}<b>${g.hearts.length}</b></button>
@@ -585,6 +672,9 @@
         </dl>` : ''}
         ${done.length > 1 ? `<div class="vnav"><button class="btn ghost" data-v="prev">‹ 옆집</button><button class="btn ghost" data-v="next">옆집 ›</button></div>` : ''}
       </div>`;
+    const slot = o.querySelector('.vart');
+    if (reuse) slot.replaceWith(oldArt);
+    else paintGarden(slot, ready ? a : {}, g.id, { label: ready ? g.name + '의 정원' : '공사 중' });
     if (first) { o.scrollTop = 0; const c = o.querySelector('.close'); if (c) c.focus(); }
   }
   async function visitClick(e) {
@@ -733,6 +823,16 @@
     });
   }
 
+  // 보기 방식(입체/그림)을 바꾼 뒤 지금 화면을 다시 그림
+  function rerender() {
+    toast(use3D() ? '입체(3D)로 볼게요. 끌어서 빙글 돌려 보세요.' : '그림으로 볼게요.', 'leaf');
+    if (st.visit && $('#visit')) refreshVisit(true, true);
+    if (st.view === 'build') return build();
+    if (st.view === 'village') { vw.g3 = null; vw.data = null; return village(); }
+    if (st.view === 'finish') return celebrate();
+    if (st.view === 'home') return home();
+  }
+
   /* ================= 버튼 ================= */
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
@@ -749,9 +849,12 @@
     if (act === 'next') { if (!stepReady(st.step, st.ans) || st.step >= 6) return; st.step++; saveDraft(); build(); window.scrollTo(0, 0); return; }
     if (act === 'leave-build') { await saveDraft(); return village(); }
     if (act === 'to-village') return village({ focusMe: !!(st.me && st.me.locked) });
+    if (act === 'toggle3d') { LS.set('dreamgarden.view', use3D() ? '2d' : '3d'); return rerender(); }
+    if (act === 'fit' && live(vw.g3)) return vw.g3.fit();
     if (act === 'fit' && vw.data) { const m = $('#map'); const s = Math.min(m.clientWidth / vw.data.vb.w, m.clientHeight / vw.data.vb.h); vw.s = s; vw.tx = (m.clientWidth - vw.data.vb.w * s) / 2; vw.ty = (m.clientHeight - vw.data.vb.h * s) / 2; return applyView(); }
     if (act === 'mine' && st.me) {
       if (!st.me.locked) { const s = mySession(st.code); return s ? resume(s) : join(); }
+      if (live(vw.g3)) vw.g3.focus(st.me.id);
       const l = vw.data && vw.data.lots.find(x => x.id === st.me.id); if (l) { center(l.cx, l.cy, Math.max(vw.s, 0.34)); applyView(); }
       return openVisit(st.me.id);
     }
@@ -769,5 +872,6 @@
     const h = (location.hash || '').match(/^#c-([A-Za-z0-9]{4,6})$/); if (!code && h) code = h[1];
     if (code) openClass(code.toUpperCase()); else home();
   }
-  boot();
+  // 3D 모듈(js/g3.js)은 문서를 다 읽은 뒤 실행되므로 그때 시작
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

@@ -50,7 +50,8 @@
   const Pa = (d, f = 'none', o = '') => `<path d="${d}" fill="${f}" ${o} ${f === 'none' ? SW : SWf(f)}/>`;
   const Ps = (d, c, w = 1.5, o = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
   const G = (x, y, s, inner, o = '') => `<g transform="translate(${f1(x)},${f1(y)})${s && s !== 1 ? ' scale(' + s + ')' : ''}" ${o}>${inner}</g>`;
-  const shadow = (rx = 14, ry = 7) => `<ellipse cx="${f1(rx * .45)}" cy="1.5" rx="${f1(rx * 1.3)}" ry="${f1(ry * 1.2)}" fill="url(#dgShadow)"/><ellipse cx="${f1(rx * .12)}" cy=".6" rx="${f1(rx * .62)}" ry="${f1(ry * .55)}" fill="#3d5a22" opacity=".16"/>`;
+  let NOSH = false, S3 = null;
+  const shadow = (rx = 14, ry = 7) => NOSH ? '' : `<ellipse cx="${f1(rx * .45)}" cy="1.5" rx="${f1(rx * 1.3)}" ry="${f1(ry * 1.2)}" fill="url(#dgShadow)"/><ellipse cx="${f1(rx * .12)}" cy=".6" rx="${f1(rx * .62)}" ry="${f1(ry * .55)}" fill="#3d5a22" opacity=".16"/>`;
   // 면 위에 빛/그림자 덧칠
   const lit = (a, f, g) => pgn(a, f) + pg(a, `url(#${g})`);
   function bx(x, y, z, w, d, h, c, o = {}) {
@@ -769,7 +770,7 @@
     const kj = (job && KID[job.id]) || {};
     const kidLook = { skin: ['#ffe2c8', '#f8d2b0', '#efc39c'][Math.floor(kr() * 3)], hair: ['#3b2a20', '#5a3a24', '#2a2626', '#7a4a2a', '#9a5a2e'][Math.floor(kr() * 5)], style: Math.floor(kr() * 4), o: kj.o || (fav === '#f6f3ea' ? '#f6f3ea' : fav), h: kj.h || 'flower', acc: kj.acc, fav };
     const ctx = { fav, grass, tree0: treeSets[0].cols[0], roof: job ? job.roof : '#5aa469', sym: job ? job.sym : 'star', flower: flowerCols[0], kid: kidLook };
-    function at(cx, cy, scale, inner, dAdj = 0) { const z = zAt(cx, cy), q = lp(cx, cy, z); items.push({ d: depthOf(cx, cy) + dAdj, svg: G(q[0], q[1], scale, inner) }); }
+    function at(cx, cy, scale, inner, dAdj = 0) { const z = zAt(cx, cy), q = lp(cx, cy, z); if (S3) S3.sprites.push({ x: cx, y: cy, z, s: scale, svg: inner }); items.push({ d: depthOf(cx, cy) + dAdj, svg: G(q[0], q[1], scale, inner) }); }
     function put(name, prefs, w = 1, h = 1, scale, label) {
       if (scale == null) scale = (w > 1 || name === 'hill' || name === 'jobsign') ? 1.15 : 1.3;
       if (!SP[name]) return null;
@@ -804,10 +805,12 @@
 
     // 계단
     items.push({ d: 7.4, svg: stairs() });
+    if (S3) S3.stairs = true;
     // 5. 직업 → 집 + 간판 + 도구 + 주인공
     const lift = inner => `<g transform="translate(0,${-PZ})">${inner}</g>`;
     if (job) {
       items.push({ d: 3.9, svg: lift(`<g data-k="house-${job.id}-${fav}">${A.house(job, fav, flowerCols[0])}</g>`) });
+      if (S3) S3.house = { job, fav, flower: flowerCols[0] };
       put('jobsign', manual ? [[4, 4]] : [[4, 4], [3, 4]]);
       if (!manual) {
         put('mailbox', [[1, 4], [0, 4]]);
@@ -818,6 +821,7 @@
       at(2.62, 6.35, 1.35, `<g data-k="kid-${job.id}-${fav}">${kid(ctx.kid)}</g>`, 0.3);
     } else {
       items.push({ d: 3.9, svg: lift(construction()) });
+      if (S3) S3.construction = true;
     }
 
     if (manual) {
@@ -895,8 +899,8 @@
     // 앞쪽 울타리 (길·물가는 비워 둠)
     for (let j = 0; j < N; j++) {
       const a = tileType[(N - 1) + ',' + j], b = tileType[j + ',' + (N - 1)];
-      if (!a) items.push({ d: N + j + .2, svg: fence([N - .08, j], [N - .08, j + 1]) });
-      if (!b) items.push({ d: N + j + .2, svg: fence([j, N - .08], [j + 1, N - .08]) });
+      if (!a) { items.push({ d: N + j + .2, svg: fence([N - .08, j], [N - .08, j + 1]) }); if (S3) S3.fences.push([N - .08, j, N - .08, j + 1, 0]); }
+      if (!b) { items.push({ d: N + j + .2, svg: fence([j, N - .08], [j + 1, N - .08]) }); if (S3) S3.fences.push([j, N - .08, j + 1, N - .08, 0]); }
     }
     const amb = traits.map(t => t.ambient);
     return { items, tileType, grass, fav, flowerCols, amb, used: used.filter(Boolean), job, r, rec, recTiles, ctx };
@@ -1219,6 +1223,28 @@
     return { svg: toned(`<svg class="garden-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(opts.label || '정원')}">${A.defs}${g.svg}</svg>`), plan: g.plan };
   };
   A.used = function (ans, seed) { return plan(ans, seed).used; };
+
+  /* ---------- 3D용 장면 자료 ---------- */
+  // 같은 정원 설계를 3D 화면에서 쓰도록 위치·그림 조각으로 내보냄 (그림자는 3D가 따로 그림)
+  A.scene = function (ans, seed, opts = {}) {
+    let a = ans || {};
+    const keep = LITE; LITE = !!opts.lite;
+    if (!Array.isArray(a.deco) && (a.job || a.jobText || (a.likes || []).length)) a = Object.assign({}, a, A.autoDeco(a, seed));
+    S3 = { sprites: [], fences: [], house: null, construction: false, stairs: false };
+    NOSH = true;
+    let p;
+    try { p = plan(a, seed); } finally { NOSH = false; LITE = keep; }
+    const out = S3; S3 = null;
+    out.fences.push([PX, .1, N - .1, .1, 0], [.1, PY, .1, N - .1, 0], [.1, .1, PX - .1, .1, PZ], [.1, .1, .1, PY - .1, PZ]);
+    out.sprites.forEach(sp => { sp.svg = toned(sp.svg); });
+    if (out.house) out.house.emblem = toned(emblem(0, 0, out.house.job.sym, 13));
+    return Object.assign(out, { tiles: p.tileType, grass: tone(p.grass), fav: p.fav, job: p.job, amb: p.amb, used: p.used, N, PX, PY, PZ });
+  };
+  A.toned = toned;
+  A.sprite3 = (name, ctx) => { NOSH = true; try { return SP[name] ? toned(SP[name](ctx || {})) : ''; } finally { NOSH = false; } };
+  A.tree3 = (shape, col, lite) => { NOSH = true; const k = LITE; LITE = !!lite; try { return toned(shape === 'cypress' ? cypress(col) : shape === 'bush' ? bush(col) : (TREES[shape] || TREES.round)(col)); } finally { NOSH = false; LITE = k; } };
+  A.emptySign = () => toned(R(-2, -30, 4, 30, '#8c6748') + R(-30, -46, 60, 22, '#f6efdf', 3) + `<text x="0" y="-31" font-size="12" text-anchor="middle" fill="${INK}" font-family="Jua, sans-serif">빈 집터</text>`);
+  A.V = { S: N + 3, ROAD: 3, N, PX, PY, PZ };
 
   /* ---------- 마을 ---------- */
   const ROAD = 3, S = N + ROAD, MARGIN = 5;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="450" viewBox="0 0 730 450">
+<defs><filter id="haze" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+<feTurbulence baseFrequency=".009 .016" type="fractalNoise" numOctaves="5" seed="71" result="fog"/>
+<feDisplacementMap in="SourceGraphic" in2="fog" scale="126" xChannelSelector="R" yChannelSelector="G"/>
+<feGaussianBlur stdDeviation="7"/></filter>
+<radialGradient id="pearls"><stop stop-color="#fffefa"/><stop offset=".49" stop-color="#fff1ea" stop-opacity=".91"/><stop offset=".77" stop-color="#edeeff" stop-opacity=".63"/><stop offset="1" stop-color="#d3def8" stop-opacity="0"/></radialGradient></defs>
+<g filter="url(#haze)" fill="url(#pearls)"><ellipse cx="345" cy="239" rx="320" ry="162"/><ellipse cx="186" cy="246" rx="164" ry="142"/><ellipse cx="504" cy="174" rx="192" ry="131"/><ellipse cx="296" cy="130" rx="152" ry="98"/></g></svg>

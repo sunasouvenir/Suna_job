@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797096176639,
+      "tag": "0000_clear_ender_wiggin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797151997389,
+      "tag": "0001_nosy_exiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797154559899,
+      "tag": "0002_great_wonder_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797157853075,
+      "tag": "0003_cooing_hammerhead",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797159077108,
+      "tag": "0004_absent_may_parker",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797161529626,
+      "tag": "0005_nosy_mephisto",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797172971003,
+      "tag": "0006_striped_beast",
+      "breakpoints": true
+    }
+  ]
+}

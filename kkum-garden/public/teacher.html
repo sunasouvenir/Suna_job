@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>꿈뜰 · 교사용</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5efd9;color:#274333;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}main{max-width:470px;margin:5vh auto;padding:18px}section{background:#fffdf5;border:1px solid #cbdbc0;border-radius:24px;box-shadow:0 14px 35px #35483113;padding:clamp(20px,5vw,34px)}h1{font-size:26px;margin:6px 0 22px;letter-spacing:-1px}b{color:#557151}label,a{display:block;margin-top:16px;font-weight:650}input,button,a{font:inherit;color:inherit}input:not([type=checkbox]),button,.go{width:100%;padding:12px;border:1px solid #ccd6bf;border-radius:12px;margin-top:6px;background:white}input[type=checkbox]{accent-color:#326447;width:18px;height:18px;vertical-align:middle}button,.go{background:#326447;color:white;cursor:pointer;font-weight:bold;margin-top:19px;text-align:center;text-decoration:none}button:disabled{opacity:.6}canvas[hidden]{display:none}canvas{width:min(100%,260px);display:block;margin:auto}p{margin:10px 0}#msg{color:#934829}small{color:#576853}
+</style>
+<main><section><b>꿈뜰　·　교사용</b>
+<form id="make"><h1>우리 반 마을 만들기</h1>
+<label>반 이름<input id="title" required maxlength="16" value="1학년 1반"></label>
+<label>최대 인원 (10~40명)<input type="number" id="count" min="10" max="40" required value="25"></label>
+<label><input type="checkbox" id="joint" checked> 선생님과 한 문항씩 진행</label>
+<button id="create" disabled>수업용 QR 만들기</button></form>
+<div id="ready" hidden><h1 id="roomName"></h1><canvas id="code" hidden></canvas><small>학생에게는 아래 입장 링크나 QR을 공유해 주세요.</small><input id="url" readonly aria-label="학생 입장 링크"><button id="copy">학생 링크 복사</button><a class="go" id="board">선생님 화면 열기</a><a href="/teacher.html">다른 반 만들기</a></div>
+<p id="msg" role="status">수업을 준비하고 있어요. 이 화면이 계속 보이면 Chrome에서 열어 주세요.</p><details id="previous" hidden><summary style="cursor:pointer">이 기기에서 만든 반 열기</summary><div id="saved"></div></details></section>
+</main>
+<script>
+const by=id=>document.getElementById(id),msg=by('msg'),valid=id=>/^[a-f0-9-]{36}$/.test(id)
+let key,classes=[]
+function showRoom(r){
+ by('make').hidden=true;by('ready').hidden=false;by('roomName').textContent=r.name
+ const link=location.origin+'/class.html?r='+r.id
+ by('url').value=link;by('board').href=link+'&show=1';msg.textContent=''
+ const draw=()=>{const q=new QR(0,1);q.addData(link);q.make()
+ const n=q.getModuleCount(),c=by('code'),ctx=c.getContext('2d');c.hidden=false;c.width=c.height=(n+8)*9
+ ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='black'
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))ctx.fillRect((j+4)*9,(i+4)*9,9,9)}
+ if(window.QR)draw();else by('qr').onload=draw
+}
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(by('url').value);msg.textContent='학생 링크를 복사했어요.'}catch{by('url').select();msg.textContent='선택한 주소를 복사해 주세요.'}}
+function list(){
+ const area=by('saved');area.textContent="";by("previous").hidden=!classes.length
+ for(const r of classes){const a=document.createElement('a');a.href='/class.html?r='+r.id+'&show=1';a.textContent=r.name;area.append(a)}
+}
+by('make').onsubmit=async e=>{
+ e.preventDefault();if(by('create').disabled)return
+ const name=by('title').value.trim(),cap=Number(by('count').value)
+ by('create').disabled=true;msg.textContent='반을 만들고 있어요…'
+ try{
+ const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'create',name,cap,together:by('joint').checked,key})})
+ const r=await res.json();if(!valid(r.id)){msg.textContent=r.error||'반을 만들 수 없어요.';return}
+ const item={id:r.id,name};classes.unshift(item);list();showRoom(item)
+ try{localStorage.classes=JSON.stringify(classes)}catch{msg.textContent='이 기기에 목록을 저장하지 못했어요. 선생님 화면 주소를 따로 보관해 주세요.'}
+ }catch{msg.textContent='연결을 확인하고 다시 시도해 주세요.'}finally{by('create').disabled=false}
+}
+try{
+ key=localStorage.gardenID||crypto.randomUUID();if(!valid(key))throw Error()
+ localStorage.gardenID=key
+ try{classes=JSON.parse(localStorage.classes||'[]').filter(r=>r&&valid(r.id))}catch{}
+ list();by('create').disabled=false;msg.textContent=''
+}catch{msg.textContent='선생님 권한을 저장할 수 없어요. 기기에서 사이트 저장을 허용한 뒤 Chrome으로 열어 주세요.'}
+</script><script id="qr" src="/qr.js" async></script></html>

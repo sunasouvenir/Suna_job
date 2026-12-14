@@ -1,0 +1,18 @@
+import {sqliteTable,text,integer,primaryKey} from 'drizzle-orm/sqlite-core'
+export const rooms=sqliteTable('rooms',{id:text().primaryKey(),name:text().notNull(),cap:integer().notNull()})
+export const gardens=sqliteTable('gardens',{id:text().primaryKey(),room:text().notNull(),owner:text().notNull(),nickname:text().notNull(),answers:text().notNull()},t=>[uniqueIndex('member').on(t.room,t.owner)])
+import {uniqueIndex} from 'drizzle-orm/sqlite-core'
+export const reactions=sqliteTable('reactions',{target:text().notNull(),actor:text().notNull(),heart:integer().notNull(),face:integer().notNull()},t=>[primaryKey({columns:[t.target,t.actor]})])
+export const teachers=sqliteTable('teachers',{room:text().primaryKey(),owner:text().notNull()})
+export const badges=sqliteTable('badges',{room:text().notNull(),owner:text().notNull(),id:text().notNull(),nickname:text().notNull(),status:text().notNull(),attempt:integer().notNull()},t=>[primaryKey({columns:[t.room,t.owner]})])
+export const progress=sqliteTable('progress',{room:text().notNull(),owner:text().notNull(),id:text().notNull(),nickname:text().notNull(),stage:integer().notNull(),lengths:text().notNull(),flags:integer().notNull(),stamp:integer().notNull(),ping:text().notNull(),question:integer().notNull()},t=>[primaryKey({columns:[t.room,t.owner]})])
+export const gifts=sqliteTable('gifts',{room:text().notNull(),sender:text().notNull(),target:text().notNull(),kind:integer().notNull()},t=>[primaryKey({columns:[t.room,t.sender,t.target]})])
+export const lessons=sqliteTable('lessons',{room:text().primaryKey(),phase:integer().notNull(),spot:text().notNull(),reveal:integer().notNull()})
+export const replies=sqliteTable('replies',{room:text().notNull(),owner:text().notNull(),q:integer().notNull(),id:text().notNull(),nickname:text().notNull(),reply:text().notNull(),why:text().notNull()},t=>[primaryKey({columns:[t.room,t.owner,t.q]}),uniqueIndex('reply_id').on(t.id)])
+export const voices=sqliteTable('voices',{target:text().notNull(),actor:text().notNull(),kind:integer().notNull()},t=>[primaryKey({columns:[t.target,t.actor]})])
+export const festivals=sqliteTable('festivals',{room:text().primaryKey(),id:text().notNull(),started:integer().notNull(),quiz:text().notNull(),speaker:text().notNull(),status:text().notNull()})
+export const guesses=sqliteTable('guesses',{room:text().notNull(),round:text().notNull(),owner:text().notNull(),id:text().notNull(),nickname:text().notNull(),choice:integer().notNull(),points:integer().notNull()},t=>[primaryKey({columns:[t.room,t.round,t.owner]})])
+export const square=sqliteTable('square',{room:text().notNull(),slot:integer().notNull(),garden:text().notNull(),piece:integer().notNull()},t=>[primaryKey({columns:[t.room,t.slot]}),uniqueIndex('one_display').on(t.room,t.garden)])
+export const plazaVotes=sqliteTable('plaza_votes',{room:text().notNull(),owner:text().notNull(),material:integer().notNull(),hue:integer().notNull(),tone:integer().notNull(),ornate:integer().notNull()},t=>[primaryKey({columns:[t.room,t.owner]})])
+export const premieres=sqliteTable('premieres',{room:text().primaryKey(),epoch:integer().notNull(),invited:integer().notNull(),start:integer().notNull(),quiz:text().notNull()})
+export const builders=sqliteTable('builders',{room:text().notNull(),owner:text().notNull(),seen:integer().notNull(),half:integer().notNull(),ready:integer().notNull(),caught:integer().notNull(),model:text().notNull()},t=>[primaryKey({columns:[t.room,t.owner]})])

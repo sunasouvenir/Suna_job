@@ -1,0 +1,200 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>꿈뜰 · 우리 반 광장 꾸미기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#293f34;background:#f9f5e8;word-break:keep-all}button,select{font:inherit;font-weight:700;font-size:14px;background:#fffdf5;border:1px solid #d6ceb8;border-radius:11px;padding:10px 12px;color:#304b3c;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{border-color:#478366;box-shadow:0 2px 7px #32593826}.on{background:#27634c;color:#fff;border-color:#215c43}button:focus-visible{outline:3px solid #ffad36}
+body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header,.row,.brand,.toolrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding:12px 19px;border-bottom:1px solid #d8d2b8;background:#fffbee}.brand{font-weight:800;font-size:21px;letter-spacing:-1px}.brand i{font:normal 28px Georgia;color:#b46f29}.brand small{font-size:12px;letter-spacing:0;background:#e7efdd;color:#356342;padding:4px 9px;border-radius:20px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 314px;min-height:0}
+#view{position:relative;overflow:hidden;isolation:isolate;background:#a8bf86;min-height:0}
+#view canvas{display:block;position:absolute;inset:0;touch-action:none;cursor:grab}
+#view.plaza canvas{pointer-events:none}
+#board{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#help{padding:12px 18px;color:#f7f6dc;background:#244a3b;font-size:14px;text-align:center}
+aside{min-height:0;overflow:auto;padding:18px;border-left:1px solid #dbd4bd}
+h2{margin:6px 0;font-size:20px;letter-spacing:-.6px}
+h3{margin:15px 0 8px;font-size:15px}p{margin:8px 0;font-size:14px}
+.count{background:#fae3a9;color:#795223;font-size:13px;font-weight:800;padding:5px 10px;border-radius:18px}
+#who{width:100%;padding:12px;font-size:16px}
+#stock{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#stock button{min-width:0;padding:6px 1px;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+#stock img{display:block;margin:0 auto;width:54px;height:54px;object-fit:contain}
+#stock .on{background:#ffedb6;border:2px solid #ac701e;color:#624322}
+#focus{font-size:14px;background:#eee9d5;border-radius:13px;padding:11px;margin-top:12px}
+#focus button{padding:7px;font-size:13px}
+#focus b{display:block;margin-bottom:6px}#focus:empty{display:none}
+#sampleBar{display:flex;gap:5px;flex-wrap:wrap}#sampleBar button{flex:1;padding:8px 3px;font-size:13px}
+.rule{border-top:1px solid #d4cdb8;margin-top:16px;padding-top:10px;color:#617066;font-size:13px}
+.toolrow{justify-content:start}.toolrow button{font-size:13px;padding:8px}
+#view .spot{position:absolute;transform:translate(-50%,-50%);border:1px solid #af9d6b;background:#fff9d9cb;color:#235a40;display:grid;place-items:center;font-size:clamp(12px,1.6vw,22px);border-radius:50%;padding:0;z-index:2}
+#view .taken{background:transparent;border:1px solid transparent}
+#view .spot.mine{border:2px solid #fff8c5;box-shadow:0 0 0 2px #24724b}
+#view .spot.chosen,#view .spot:hover{border:2px solid #fff;box-shadow:0 0 0 3px #e78f28}
+#view .spot.mine:after{content:'내 것';position:absolute;top:98%;background:#1f5846;color:white;padding:1px 6px;font-size:11px;white-space:nowrap;border-radius:16px}
+#view .pin{position:absolute;transform:translate(-50%,-100%);padding:3px 7px;font-size:12px;background:#fff7def2;z-index:2}
+#view .pin strong{display:block;color:#805123;font-size:11px}#view:not(.showPins) .pin{display:none}
+.camtools{position:absolute;right:10px;top:12px;display:grid;gap:5px}.camtools button{font-size:14px;padding:7px}
+#toast{position:fixed;z-index:8;pointer-events:none;left:43%;transform:translateX(-50%);top:88px;background:#1e4438ed;color:#fffde4;border-radius:24px;padding:9px 16px;text-align:center;font-weight:bold;box-shadow:0 4px 14px #233a2b33}
+#toast:empty{display:none}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr) 244px}aside{padding:10px}#stock img{height:40px;width:40px}.brand{font-size:18px}header{padding:7px}header button,header select{padding:8px;font-size:13px}#help{font-size:12px;padding:7px}.camtools{display:flex;top:auto;bottom:6px;right:50%;transform:translateX(50%)}.camtools button{white-space:nowrap;padding:5px 7px}}
+@media(max-width:700px) and (orientation:portrait){header{justify-content:center;gap:5px}.brand{font-size:16px}.brand i{font-size:18px}main{grid-template-columns:100%;grid-template-rows:minmax(0,52%) minmax(0,48%)}#who{padding:7px}aside{padding:8px 12px 28px}h2{font-size:17px}h3{margin:8px 0 5px}#stock{display:flex;overflow:auto}#stock button{flex:1;min-width:55px}#stock img{width:40px;height:40px}#toast{left:50%;top:96px;width:max-content;max-width:92vw}.camtools button{font-size:12px}}
+@media(max-height:520px){header{padding:4px 8px}.brand small{display:none}.camtools{display:grid;right:5px;top:5px;bottom:auto;transform:none}.camtools button{font-size:11px;padding:3px 4px}#toast{top:52px;font-size:12px}}
+#forms,#examples{display:grid;grid-template-columns:1fr 1fr}#forms button,#examples button{padding:7px 4px}.camtools button{white-space:nowrap}.camtools button:nth-child(2){font-size:12px}</style>
+<body><header><div class="brand"><i>✦</i> 꿈뜰 · 우리 반 광장 <small>체험용</small></div><div class="row"><button id="closeup" onclick="openSquare()">광장 꾸미기</button><button id="far" onclick="townView()">마을 전체 보기</button><select id="capacity" aria-label="인원" onchange="resizeClass(+this.value)"><option>10</option><option selected>25</option><option>30</option><option>40</option></select></div></header>
+<main><div id="board"><div id="view"></div><div id="help"></div></div>
+<aside><h2>우리 반의 네 가지 풍경</h2><p class="rule">가상 학급의 풍경을 골라 봐. 표를 비우면 한 명씩 직접 투표할 수 있어.</p><div class="toolrow" id="examples"></div><h3>세부 모양 비교</h3><div class="toolrow" id="forms"></div><p class="rule">소재별 큰 틀은 유지하고 화단, 분수, 장식 받침의 선만 다듬어요.</p><div style="font-size:13px;margin:10px 0" id="results"></div><div class="row"><button onclick="ballots=[];preset=-1;render()">표 비우기</button><button id="bonus" onclick="reward=!reward;render()"></button></div><hr style="margin:15px 0;border:1px solid #e9dfc5"><div class="row"><h2>누구로 꾸밀까?</h2><span class="count" id="number"></span></div>
+<select id="who" aria-label="학생 선택" onchange="changeMember(+this.value)"></select>
+<button class="on" style="width:100%;margin-top:6px" id="cast" onclick="practice()"></button><div id="personal"><h3>내가 얻은 보물</h3><div id="stock"></div></div>
+<div id="focus"></div>
+<h3>친구들과 함께 꾸미기</h3>
+<div id="sampleBar"><button onclick="fillAll()">전원 채우기</button><button onclick="addOne()">한 명 추가</button><button onclick="emptyAll()">비우기</button></div>
+<h3>광장 성장 단계</h3><div class="toolrow" id="stages"></div>
+<p class="rule">가상 학급으로 자유롭게 연습해 봐요. 한 사람당 한 자리씩 쓸 수 있어요. 실제 반과 연결되지 않아요.</p>
+<div class="toolrow"><button id="back" onclick="undo()">↶ 배치 취소</button><button onclick="resetDemo()">처음으로</button></div>
+</aside></main><div id="toast" role="status"></div>
+<link rel="stylesheet" href="/ballot.css"><script src="/three.js?v=27"></script><script src="/cpu.js?v=27"></script><script src="/ballot.js?v=27"></script><script src="/world.js?v=27"></script><script>
+let ballots=[],preset=1,reward=true
+function seedPoll(k){
+ preset=k
+ const [rank,h,t,o]=[[[60,16,16,8],4,0,0],[[20,50,0,30],2,1,0],[[14,10,68,8],1,0,0],[[8,15,12,65],0,1,1]][k]
+ ballots=Array.from({length:40},(_,i)=>{
+ const v=(i*37+13)%100
+ return [rank.findIndex((_,j)=>v<rank.slice(0,j+1).reduce((a,b)=>a+b)),h,t,o]
+ })
+}
+seedPoll(1)
+function aggregate(){
+ const totals=[4,5,2,2].map(n=>Array(n).fill(0))
+ ballots.slice(0,cap).forEach(b=>b?.forEach((v,i)=>totals[i][v]++))
+ return {totals,n:ballots.slice(0,cap).filter(Boolean).length,ballot:ballots[me],seed:3}
+}
+function practice(){
+ squareVote.open(aggregate(),async v=>{ballots[me]=v;render();return aggregate()},me<0)
+}
+function tryForm(k){
+ ballots.forEach(b=>{if(b)b[3]=k})
+ render()
+}
+function refreshBallots(){
+ const vote=aggregate()
+ $('#forms').innerHTML=[1,0].map(k=>'<button '+(!vote.n?'disabled':'')+' class="'+(vote.n&&vote.totals[3][k]===vote.n?'on':'')+'" onclick="tryForm('+k+')">'+(k?'직선형 · 심플':'라운드형 · 화려')+'</button>').join('')
+ $('#examples').innerHTML=[3,0,1,2].map(i=>'<button class="'+(preset===i?'on':'')+'" onclick="seedPoll('+i+');render()">'+['숲의 뜰','물빛 분수','꽃의 정원','별의 신전'][i]+'</button>').join('')
+ $('#results').innerHTML=squareVote.report(aggregate())
+ $('#cast').textContent=me<0?'선생님 · 결과 보기':student().name+'의 투표하기'
+ $('#bonus').textContent=reward?'✦ 황금별 켜짐':'✧ 황금별 꺼짐'
+}
+
+const prizes=['달그네 벚꽃나무','나비의 유리 정자','별폭포 공중성']
+const items='이젤|축구 골대|기타|책과 펜|컴퓨터|요리 냄비|구급 가방|강아지|망원경|영화 카메라|비행기|소방차|꽃병|현미경|로봇|트로피'.split('|')
+const labels=['꽃집 오두막','별빛 천문대','빵집','유리 온실','느티나무','벚나무','전나무','단풍나무','분수','연못','꽃밭','벤치','목도리 토끼','버섯 친구','들꽃','나무다리',...items,'삼색 고양이','반려 간식','사료 그릇','강아지 집','청진기','낮잠 고양이','당근 토끼','이동장','팔레트','스케치북','헤드폰','드럼','딸기 케이크','빵 바구니','농구 골대','노트북']
+labels.push('목장 울타리','흰 울타리','생울타리','꽃 아치','그네','미끄럼틀','시소','모래 놀이터','풍차','가로등','디딤돌','텃밭','사과나무','사이프러스','해바라기','데이지','라벤더','튤립')
+labels.push('숲속 성','삼각 산장','테라스 하우스','등대 집','버섯 집','한옥','풍차 집','별빛 천문대','나무 위 오두막')
+labels.push('풀잎','클로버 풀밭','억새풀')
+labels.push('꽃바구니','반딧불 등','우체통','삼각 깃발','새집')
+labels.push('정자','붓꽂이','물감 통','경찰 문장','순찰차','AI 칩','신경망','발바닥 표지','폭포','커피 잔','도자기','새싹 화분')
+labels.push(...prizes);labels[1]='별빛 탑집';labels[10]='나무 화단'
+labels.push('응원 튤립','행운의 클로버','반짝이는 별','새벽 나비','달빛 요람','수정 정원','햇살 하프','소원 등대')
+
+const friends='새싹 달빛 보리 여름 고래 단비 가람 소금 구름 초록 라임 초코 하늘 나비 다람 들꽃 모아 샛별 눈꽃 민트 자두 바다 유자 아침 봄비 두리 체리 바람 산들 달래 푸름 토리 바닐라 감자 옥수수 햇살 이슬 밤톨 수박 온유'.split(' ')
+const themesList=[
+ ['수의사',7,23,32,33,90],['화가',0,16,84,85,40],['도예가',19,93,94,78],['천문학자',8,24,89,79],['정원사',12,94,60,62,51],['로봇 개발자',14,30,20,89],['제빵사',5,44,45,21],['건축가',15,83,11,56],['플로리스트',12,78,65,63],['축구 선수',1,17,46,31],['사진작가',9,25,47,42],['작곡가',2,18,43,42],['교사',3,19,41,47],['조종사',10,26,24,79],['과학자',13,29,19,89],['소방관',11,27,22,79],['AI 개발자',17,88,89,30],['바리스타',18,92,44,11],['의사',6,22,36,29],['경찰관',16,86,87,57]]
+const profession=data=>({kind:data[7],title:data[4],design:data[9]})
+const colorsList=['#ca5a46','#3c8091','#a77198','#4e927b','#ce904c','#6475ad','#864852','#59703f']
+const members=friends.map((name,id)=>{
+ let [job,kind,...stock]=themesList[(id*7)%20]
+ stock.push(4+id%4, [95,96,97,51,57,80,82,91][id%8])
+ const items=[[ [0,68,71,72,66,67,69,70,73,74,3,2,1][id%13],50,45,51,0,0,'#ffefd9',colorsList[id%8],'#ce965c'],[stock[0],72,78,17,0],[stock[1],23,78,16,0],[4+id%4,15,32,19,0],[4+(id+1)%4,85,25,17,0]]
+ return {id,name,stock:[[101,103,104,102,103,105,102,101,102,103,105,105,101,103,103,104,105,103,104,101][kind],98+id%3,...[95,96,97].slice(0,1+id%3)],a:['','','','',job,items,id%6,kind,0,{theme:false,paths:[]}]}
+})
+const sample=n=>members.slice(0,n).map((g,i)=>({slot:i*17%40,id:g.id,item:g.stock[[0,2,1,0,1,4,0,3,0,1,0,3][i%12]]}))
+function plazaData(places,level){return {level,items:places.map(v=>({slot:v.slot,row:[v.item,0,0,20,0]}))}}
+
+const $=s=>document.querySelector(s)
+let cap=25,places=sample(25).slice(1,13),me=0,held=null,focus=null,tier=3,view='plaza',historyStack=[],timer
+const host=$('#view')
+const student=()=>members[me],existing=()=>places.find(p=>p.id===me)
+function tip(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2000)}
+function snapshot(){historyStack.push({cap,places:places.slice(),me,tier});if(historyStack.length>40)historyStack.shift()}
+function resetDemo(){seedPoll(1);reward=true;snapshot();cap=25;places=sample(cap).slice(1,13);me=0;tier=3;openSquare()}
+function undo(){let last=historyStack.pop();if(!last)return;({cap,places,me,tier}=last);held=null;focus=null;render()}
+function resizeClass(n){snapshot();cap=n;places=places.filter(p=>p.id<n);if(me>=n)me=0;held=null;focus=null;render()}
+function changeMember(id){me=id;focus=existing()?.slot??null;held=null;controls();targets()}
+function openSquare(){view='plaza';held=null;focus=existing()?.slot??null;render()}
+function townView(){view='town';held=null;focus=null;render()}
+function enter(id){me=id;openSquare();tip(student().name+'의 소품을 골라 봐요.')}
+function fillAll(){snapshot();for(let i=0;i<cap;i++)addOne(true);held=null;focus=null;render();tip(cap+'명의 장식이 모였어요.')}
+function addOne(batch=false){
+ const child=members.slice(0,cap).find(g=>!places.some(v=>v.id===g.id)&&g.id!==me)||members.slice(0,cap).find(g=>!places.some(v=>v.id===g.id))
+ if(!child){if(!batch)tip('이미 모두 참여했어요.');return}
+ if(!batch)snapshot()
+ let slot=child.id*17%40
+ while(places.some(v=>v.slot===slot))slot=(slot+1)%40
+ places.push({slot,id:child.id,item:child.stock[child.id%child.stock.length]})
+ if(!batch){focus=slot;held=null;render();tip(child.name+'의 '+labels[places.at(-1).item])}
+}
+function emptyAll(){if(!places.length)return;snapshot();places=[];held=null;focus=null;render()}
+function selectItem(n){held=held===n?null:n;focus=null;controls();targets()}
+function removeAt(slot){snapshot();places=places.filter(v=>v.slot!==slot);held=null;focus=null;render()}
+function put(slot){
+ let current=places.find(v=>v.slot===slot)
+ if(current&&(held===null||current.id!==me)){focus=slot;controls();targets();return}
+ if(held===null||me<0||!student().stock.includes(held))return
+ snapshot();places=places.filter(v=>v.id!==me);places.push({slot,id:me,item:held});focus=slot;held=null;render()
+}
+function switchOwner(id){changeMember(id);if(view==='town')openSquare()}
+function stage(k){snapshot();tier=k;render()}
+function controls(){refreshBallots()
+ $('#capacity').innerHTML=[10,25,30,40].map(n=>'<option value="'+n+'" '+(n===cap?'selected':'')+'>'+n+'명</option>').join('')
+ $('#closeup').className=view==='plaza'?'on':'';$('#far').className=view==='town'?'on':''
+ $('#number').textContent=places.length+' / '+cap+'명'
+ $('#who').innerHTML=members.slice(0,cap).map(g=>'<option value="'+g.id+'">'+g.name+' · '+g.a[4]+(places.some(v=>v.id===g.id)?'　✓':'')+'</option>').join('')+'<option value="-1">선생님 · 장식 관리</option>'
+ $('#who').value=String(me);$('#back').disabled=!historyStack.length
+ $('#personal').hidden=me===-1||view==='town'
+ $('#stock').innerHTML=$('#personal').hidden?'':student().stock.map(n=>'<button class="'+(held===n?'on':'')+'" onclick="selectItem('+n+')">'+World.thumb(n)+"<small>"+(n>=101?"꿈 완성":n>=98?"친구 선물":"글쓰기")+"</small><br>"+labels[n]+'</button>').join('')
+ $('#stages').innerHTML=['새싹','꽃나무','별빛'].map((s,i)=>'<button class="'+(tier===i+1?'on':'')+'" onclick="stage('+(i+1)+')">'+(i+1)+' · '+s+'</button>').join('')
+ const selected=places.find(v=>v.slot===focus)
+ let msg=''
+ if(view==='town')msg='<b>광장을 둘러싼 '+cap+'채의 집</b>집을 누르면 그 친구로 꾸밀 수 있어요. 중앙 광장을 누르면 광장으로 돌아와요.'
+ else if(selected){
+ let owner=members[selected.id]
+ msg='<b>'+owner.name+' · '+owner.a[4]+'  /  '+labels[selected.item]+'</b>'
+ if(me===-1||selected.id===me)msg+='<button onclick="removeAt('+focus+')">'+(me===-1?'선생님 권한으로 삭제':'내 장식 치우기')+'</button>'
+ else msg+='<button onclick="switchOwner('+selected.id+')">'+owner.name+'으로 꾸미기</button>'
+ if(me===selected.id)msg+=' <button onclick="selectItem('+selected.item+')">옮기기</button>'
+ }else msg=me===-1?'소품을 눌러 주인을 확인하고 개별 삭제할 수 있어요.':held===null?(existing()?'이미 내 장식이 있어요. 다른 물건을 놓으면 교체돼요.':'위에서 소품을 고른 뒤 광장의 ＋를 눌러요.'):'선택한 장식 · '+labels[held]
+ $('#focus').innerHTML=msg
+ $('#help').textContent=view==='town'?'오른쪽 위 큰길을 눌러 옆 마을에 놀러 가요 · 드래그로 회전':me===-1?'선생님 모드 · 관리할 장식을 선택해요':held===null?'소품을 눌러 확인하거나, 학생을 바꿔 직접 꾸며 봐요.':'＋를 눌러 놓기 · 내 자리를 누르면 그 자리에서 교체'
+}
+function targets(){
+ host.querySelectorAll('.spot').forEach(e=>e.remove())
+ if(view!=='plaza')return
+ let scale=Math.min(host.clientWidth/31,host.clientHeight/27)
+ for(let i=0;i<40;i++){
+ const p=places.find(v=>v.slot===i)
+ if(!p&&held===null)continue
+ const [x,z,y]=World.squarePoint(i),b=document.createElement('button')
+ b.className='spot'+(p?' taken':'')+(p?.id===me?' mine':'')+(focus===i?' chosen':'')
+ const width=Math.max(17,scale*1.76)
+ b.style.cssText='left:'+(host.clientWidth/2+x*scale)+'px;top:'+(host.clientHeight/2+((z+3.32)*Math.sin(.68)-(y+(held===null&&p?1:.48))*Math.cos(.68))*scale)+'px;width:'+width+'px;height:'+width+'px'
+ b.textContent=p?'':'＋'
+ b.title=p?members[p.id].name+' · '+labels[p.item]:(i+1)+'번 빈자리'
+ b.setAttribute('aria-label',b.title);b.onclick=()=>put(i);host.append(b)
+ }
+}
+function previewTrail(){
+ host.replaceChildren()
+ const next=members.slice().reverse().slice(0,cap)
+ const theme=(squareVote.plan(aggregate()).main+1)%4
+ const poll={n:1,totals:[[0,1,2,3].map(i=>+(i===theme)),[0,1,0,0,0],[0,1],[1,0]]}
+ World.setup(host,'town',next,{back:true,travel:townView,enter:id=>tip(members[id].name+' · '+members[id].a[4]),onSquare:()=>tip('옆 마을 광장이에요.'),plaza:{items:[],level:3,poll,stars:6}})
+ $('#help').textContent='옆 마을 체험 중 · 큰길이나 돌아가기를 누르면 우리 마을로 돌아와요.'
+ tip('옆 마을에 도착했어요!')
+}
+function render(){
+ const keep=host.classList.contains(view)
+ host.className=view;host.replaceChildren()
+ World.setup(host,view,view==='town'?members.slice(0,cap):[],{plaza:{...plazaData(places,tier),poll:aggregate(),stars:reward?8:0},enter,keep,travel:previewTrail})
+ controls();targets()
+}
+new ResizeObserver(()=>{World.resize();targets()}).observe(host)
+render()
+</script></body></html>

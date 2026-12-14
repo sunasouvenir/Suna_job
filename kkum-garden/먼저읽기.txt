@@ -1,0 +1,21 @@
+꿈뜰 · 우리 반 꿈마을 | 배포 버전 42
+원본 커밋 e15b9fa35104406ce98d6551451ac73fd0a58d41
+
+교사용 public/teacher.html
+학생용 및 발표 화면 public/class.html
+게임과 광장 public/game.js, world.js, classroom.js, premiere.js, festival.js 등
+서버 app/api/route.ts, app/api/festival.ts, worker/index.ts
+DB 변경 이력 drizzle/  |  공통 로직 lib/
+scripts/classroom.mjs가 모듈을 모아 public/course39.js 및 class.html을 생성합니다. 빌드 시 덮어쓰므로 개별 모듈부터 수정하세요. 이전 번들과 모의 수업 파일도 원본대로 들어 있습니다.
+
+로컬 실행 예시 (Node.js 22.13 이상, npm)
+압축을 풀고 package.json이 있는 폴더에서 순서대로 실행하세요.
+npm ci
+npm run build
+npx wrangler d1 execute site-creator-d1 --config dist/server/wrangler.json --local --persist-to .wrangler/state --file LOCAL-INIT.sql
+npm run start
+
+LOCAL-INIT.sql은 drizzle의 SQL을 모은 파일입니다. 빈 로컬 DB에서 처음 한 번만 실행하세요.
+서버가 출력하는 로컬 주소에 /teacher.html 을 붙여 여세요. HTML을 직접 더블클릭하면 서버와 연결되지 않습니다.
+태블릿으로 QR 접속하려면 학생 기기에서도 열리는 HTTPS 주소와 서버가 필요합니다. localhost는 다른 기기에서 사용할 수 없습니다.
+별도 배포 시 자신의 프로젝트 설정과 Cloudflare D1(DB), R2(BUCKET) 연결을 준비하세요. 기존 사이트의 운영 데이터, 인증 정보 및 node_modules는 포함하지 않습니다.

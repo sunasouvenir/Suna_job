@@ -29,6 +29,14 @@ export async function POST(req:Request){
  await db.batch([run('INSERT INTO rooms VALUES(?,?,?)',id,name,cap),run('INSERT INTO teachers VALUES(?,?)',id,await digest(id+key)),...(together===false?[]:[run("INSERT INTO lessons VALUES(?,0,'',0)",id)])])
  return Response.json({id})
  }
+ // 정원 QR(보기 전용): 반 입장 코드 없이 정원 id만으로 그 정원 하나만 보여 줌. 반에 들어가거나 글을 쓸 수는 없음.
+ if(op==='garden'){
+ if(!uuid(payload.garden))return error('정원 QR을 다시 확인해 줘.')
+ const g=await run('SELECT g.id,g.nickname,g.answers,r.name AS room FROM gardens g JOIN rooms r ON r.id=g.room WHERE g.id=?',payload.garden).first<any>()
+ if(!g)return error('정원을 찾지 못했어. QR을 다시 확인해 줘.')
+ const answers=JSON.parse(g.answers);if(answers[9]&&typeof answers[9]==='object')answers[9]={...answers[9],badge:''}
+ return Response.json({name:g.room,garden:{id:g.id,name:g.nickname,a:answers}},{headers:{'Cache-Control':'private, no-store'}})
+ }
  if(!/^[a-f0-9-]{36}$/.test(room)||!/^[a-f0-9-]{36}$/.test(key))return error('입장 링크를 확인해 줘.')
  const info=await run('SELECT name,cap FROM rooms WHERE id=?',room).first()
  if(!info)return error('마을을 찾지 못했어. QR을 다시 확인해 줘.')

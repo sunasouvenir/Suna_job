@@ -580,4 +580,49 @@ body:has(#reel) #planeNote{top:clamp(84px,13vh,135px)}
 #askNext .askNext small{display:block;color:#6b5a40;margin-bottom:14px}
 #askNext .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 #askNext button{min-height:44px;padding:8px 18px}
-</style><body><main id="root"><div class="paper" style="margin:7vh auto;padding:24px;max-width:380px"><h2>꿈뜰</h2><p>정원을 여는 중이에요.</p><a id="teacherLink" href="/teacher.html" style="color:#426451;font-weight:bold">선생님 · 수업용 QR 만들기</a><p><a href="" style="color:#6b7f5a">다시 불러오기</a></p></div></main><script>if(/[?&]r=/.test(location.search))document.getElementById("teacherLink").remove()</script><script src="/practice25.js?v=39"></script><script src="/course39.js"></script></body></html>
+/* 정원 QR 카드 */
+.gardenQR{text-align:center}
+.gardenQR h2{margin:4px 0}
+.gardenQR .dreamLine{font-weight:600;color:#44331f;margin:4px 0 10px}
+.gardenQR canvas{display:block;margin:6px auto 10px;width:min(240px,62vw);height:auto;image-rendering:pixelated;border-radius:8px}
+.gardenQR p{font-size:14px}
+.dreamPrize .row{justify-content:center;gap:10px;flex-wrap:wrap}
+/* 정원 QR로 연 보기 전용 화면 */
+.sharedGarden .sharedNote{font-size:13px;color:#6b5a40;margin:10px 0 0}
+.sharedGarden .visit .paper h1{display:block;margin:6px 0 12px}
+/* ── 인쇄용 반 현수막 ── */
+#banner{position:fixed;inset:0;z-index:300;overflow:auto;background:#3c4a37;padding:12px 12px 24px;color:#3e2f1d}
+#banner .bannerBar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:1100px;margin:0 auto 12px;color:#fffdf0}
+#banner .bannerBar button{min-height:44px;padding:8px 16px}
+#banner .bannerBar label{display:flex;align-items:center;gap:6px;font-weight:600}
+#banner .bannerBar input{width:22px;height:22px;accent-color:#326447}
+#banner .bannerBar small{flex-basis:100%;color:#e5efd9}
+.bannerSheet{width:min(1100px,100%);aspect-ratio:297/210;margin:0 auto;background:radial-gradient(ellipse at 50% 30%,#fffdf3,#f6e7c3);border:6px solid #563622;outline:2px solid #b48f59;outline-offset:-14px;border-radius:18px;padding:2.2% 3%;display:grid;grid-template-rows:auto 1fr auto;gap:1.4%;container-type:inline-size;overflow:hidden}
+.bannerSheet .bannerHead{text-align:center}
+.bannerSheet .bannerHead small{color:#557151;font-weight:700;font-size:1.6cqw}
+.bannerSheet .bannerHead h1{margin:.2% 0;font-size:5.2cqw;letter-spacing:-.04em;color:#274333}
+.bannerSheet .bannerHead p{margin:0;font-size:1.7cqw;color:#6b5a40}
+.bannerBody{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4%;min-height:0}
+.bannerBody figure{margin:0;min-height:0;border-radius:14px;overflow:hidden;border:3px solid #b48f59;background:#acc186}
+.bannerBody figure img{width:100%;height:100%;object-fit:cover;display:block}
+.bannerBody .noShot{display:grid;place-items:center;height:100%;font-size:1.6cqw}
+.bannerDreams{margin:0;padding:0;list-style:none;columns:2;column-gap:1.6cqw;font-size:1.3cqw;line-height:1.35;min-height:0;overflow:hidden}
+.bannerDreams li{break-inside:avoid;margin:0 0 .7cqw;padding:.5cqw .8cqw;border-radius:.8cqw;background:#ffffffa8;border:1px solid #e3d3ad}
+.bannerDreams b{display:block;color:#36593d;font-size:1.35cqw}
+.bannerDreams span{display:block;color:#44331f}
+.bannerSheet.many .bannerDreams{columns:3;font-size:1.05cqw}
+.bannerSheet.many .bannerDreams b{font-size:1.1cqw}
+.bannerEmpty{align-self:center;text-align:center;font-size:1.6cqw;color:#6b5a40}
+.bannerSheet .bannerFoot{display:flex;align-items:center;justify-content:space-between;font-size:1.7cqw;font-weight:700;color:#557151}
+.bannerQRbox{display:flex;align-items:center;gap:.8cqw;font-size:1.2cqw}
+.bannerQRbox canvas{width:7cqw;height:auto;image-rendering:pixelated}
+#banner.noQR .bannerQRbox{visibility:hidden}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+ body>*:not(#banner){display:none!important}
+ #banner{position:static;padding:0;background:none;overflow:visible}
+ #banner .bannerBar{display:none}
+ .bannerSheet{width:297mm;height:210mm;aspect-ratio:auto;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style><body><main id="root"><div class="paper" style="margin:7vh auto;padding:24px;max-width:380px"><h2>꿈뜰</h2><p>정원을 여는 중이에요.</p><a id="teacherLink" href="/teacher.html" style="color:#426451;font-weight:bold">선생님 · 수업용 QR 만들기</a><p><a href="" style="color:#6b7f5a">다시 불러오기</a></p></div></main><script>if(/[?&][rg]=/.test(location.search))document.getElementById("teacherLink").remove()</script><script src="/practice25.js?v=39"></script><script src="/course39.js"></script></body></html>

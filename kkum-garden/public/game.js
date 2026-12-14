@@ -333,7 +333,7 @@ async function finish(){
  if(demo)note('정원이 완성됐어! 친구 집에 놀러 가 봐.')
  else{
  const id=gardenInterests([null,null,null,null,a[4]]).dream
- box('<div class="dreamPrize"><small>꿈 정원 완성 선물</small><h2>'+labels[id]+' 획득!</h2>'+World.thumb(id)+'<p>'+esc(nick||'나')+'의 꿈을 담은 보물이야.<br>우리 반 광장에서 <b>꿈 완성</b> 표시를 찾아봐.</p>'+btn('마을 둘러보기','closeBox()','green')+'</div>')
+ box('<div class="dreamPrize"><small>꿈 정원 완성 선물</small><h2>'+labels[id]+' 획득!</h2>'+World.thumb(id)+'<p>'+esc(nick||'나')+'의 꿈을 담은 보물이야.<br>우리 반 광장에서 <b>꿈 완성</b> 표시를 찾아봐.</p>'+'<div class="row">'+btn('마을 둘러보기','closeBox()','green')+(demo?'':btn('내 정원 QR','gardenQR()'))+'</div></div>')
  }}catch(e){note(e.message)}finally{busy=false}
 }
 function villagePlots(){
@@ -376,11 +376,57 @@ function village(keep=false){
 function findFriend(){box('<h2>'+esc(town.name)+'</h2><p>'+town.list.length+'명이 정원을 완성했어요.</p><div class="row">'+town.list.map(g=>btn(esc(g.name),'closeBox();visit(\''+g.id+'\')')).join('')+'</div><div class="row">'+btn('닫기','closeBox()','green')+'</div>')}
 function visit(id){
  let g=town.list.find(x=>x.id===id);vis=id;mode='visit'
- root.innerHTML=head()+'<div class="writing visit"><div class="space vista"></div><section class="paper"><div class="step">'+esc(g.name)+'의 정원</div><h1>'+esc(g.a[4])+'</h1>'+btn(g.mine||teacher?'정원 이야기':'이유 읽고 도전하기','readStory()','green')+'<div class="row faces">'+['♥','😊','😍','😮','😎','🥰'].map((v,i)=>btn(v+' '+(i?g.f[i]:g.h),'react('+i+')',(i?g.face===i:g.heart)?'picked':'',g.mine||(!demo&&!mine())?'disabled':'')).join('')+'</div><div class="row">'+btn('마을로','village()','green')+(!teacher&&mine()?btn(g.mine?'선물함':'선물하기',"giftBox('"+id+"')"):'')+(demo&&g.mine?btn('새 체험 시작','restart()'):!mine()&&!teacher?btn('내 정원 만들기','edit()'):'')+'</div></section></div>'
+ root.innerHTML=head()+'<div class="writing visit"><div class="space vista"></div><section class="paper"><div class="step">'+esc(g.name)+'의 정원</div><h1>'+esc(g.a[4])+'</h1>'+btn(g.mine||teacher?'정원 이야기':'이유 읽고 도전하기','readStory()','green')+'<div class="row faces">'+['♥','😊','😍','😮','😎','🥰'].map((v,i)=>btn(v+' '+(i?g.f[i]:g.h),'react('+i+')',(i?g.face===i:g.heart)?'picked':'',g.mine||(!demo&&!mine())?'disabled':'')).join('')+'</div><div class="row">'+btn('마을로','village()','green')+(!teacher&&mine()?btn(g.mine?'선물함':'선물하기',"giftBox('"+id+"')"):'')+(g.mine&&!demo?btn('정원 QR','gardenQR()'):'')+(demo&&g.mine?btn('새 체험 시작','restart()'):!mine()&&!teacher?btn('내 정원 만들기','edit()'):'')+'</div></section></div>'
  let layout=Array.isArray(g.a[5])?g.a[5]:[[theme(g.a).home,50,37,32,0],[theme(g.a).tree,22,39,20,0],[16+g.a[5],62,74,16,0],[theme(g.a).extra,81,52,15,0],[theme(g.a).like,31,73,12,0]]
  World.setup($('.vista'),'visit',World.arrange(layout),{keep:true,level:g.a[8],grass:g.a[6],job:profession(g.a)})
 }
-function readStory(){let g=town.list.find(x=>x.id===vis);box('<h2>'+esc(g.name)+'의 이야기</h2>'+summary(g.a)+learn(g)+btn('닫기','closeBox()','green'))}
+// ── 정원 QR 카드: 가족·친구가 찍으면 이 정원 하나만 보기 전용으로 열림 (반 입장 코드는 담지 않음) ──
+const sharedGardenId=()=>{const g=params.get('g');return /^[a-f0-9-]{36}$/.test(g||'')?g:''}
+const sharedLink=id=>location.origin+'/class.html?g='+id
+function drawQR(canvas,link,cell=8){
+ const q=new QR(0,1);q.addData(link);q.make();const n=q.getModuleCount(),ctx=canvas.getContext('2d')
+ canvas.width=canvas.height=(n+8)*cell;ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='black'
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))ctx.fillRect((j+4)*cell,(i+4)*cell,cell,cell)
+}
+function gardenQR(){
+ const g=mine();if(!g)return note('정원을 완성하면 QR을 받을 수 있어.')
+ box('<div class="gardenQR"><small>꿈뜰 · '+esc(town.name)+'</small><h2>'+esc(g.name)+'의 꿈 정원</h2><p class="dreamLine">'+esc(g.a[4])+'</p><canvas id="gardenQRcode" aria-label="내 정원 QR"></canvas><p>QR을 찍으면 <b>내 정원과 답</b>을 볼 수 있어. 보기만 할 수 있어.<br><small>가족에게 보여 주고 싶은 사람에게만 공유해 줘.</small></p><div class="row">'+btn('이미지로 저장','saveGardenCard()','green')+btn('닫기','closeBox()')+'</div></div>')
+ const draw=()=>drawQR($('#gardenQRcode'),sharedLink(g.id),7)
+ if(window.QR)draw();else qr.addEventListener('load',draw,{once:true})
+}
+function wrapText(ctx,text,x,y,max,line){
+ let row='',rows=[]
+ for(const ch of String(text)){if(ctx.measureText(row+ch).width>max&&row){rows.push(row);row=ch}else row+=ch}
+ if(row)rows.push(row)
+ rows.slice(0,3).forEach((r,i)=>ctx.fillText(r,x,y+i*line));return rows.slice(0,3).length*line
+}
+function saveGardenCard(){
+ const g=mine();if(!g||!window.QR)return
+ const c=document.createElement('canvas'),ctx=c.getContext('2d'),W=720,H=980;c.width=W;c.height=H
+ const qrc=document.createElement('canvas');drawQR(qrc,sharedLink(g.id),10)
+ ctx.fillStyle='#fdf3dc';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#563622';ctx.lineWidth=8;ctx.strokeRect(14,14,W-28,H-28);ctx.strokeStyle='#b48f59';ctx.lineWidth=2;ctx.strokeRect(30,30,W-60,H-60)
+ ctx.textAlign='center';ctx.fillStyle='#557151';ctx.font='bold 26px system-ui,sans-serif';ctx.fillText('꿈뜰 · '+town.name,W/2,92)
+ ctx.fillStyle='#274333';ctx.font='bold 46px system-ui,sans-serif';ctx.fillText(g.name+'의 꿈 정원',W/2,160)
+ ctx.fillStyle='#44331f';ctx.font='28px system-ui,sans-serif';const used=wrapText(ctx,g.a[4],W/2,222,W-140,40)
+ const size=440,top=222+used+20;ctx.drawImage(qrc,(W-size)/2,top,size,size)
+ ctx.fillStyle='#5b6f55';ctx.font='24px system-ui,sans-serif';ctx.fillText('QR을 찍으면 내 정원과 답을 볼 수 있어요',W/2,top+size+52)
+ ctx.fillStyle='#326447';ctx.font='bold 28px system-ui,sans-serif';ctx.fillText('꿈은 자라고 있어요 🌱',W/2,Math.max(top+size+120,H-78))
+ c.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.download='꿈뜰_'+g.name+'_정원QR.png';a.href=u;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')
+ note('정원 QR 이미지를 저장했어. 안 보이면 다운로드 폴더를 확인해 줘.')
+}
+async function showShared(){
+ document.body.classList.add('sharedGarden')
+ try{
+  const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'garden',key,garden:sharedGardenId()})})
+  const d=await res.json().catch(()=>({error:'서버에 연결하지 못했어요. 새로고침해 주세요.'}))
+  if(!d.garden)throw Error(d.error||'정원을 찾지 못했어요.')
+  const g=d.garden;town={name:d.name,cap:0,list:[g],phase:null};vis=g.id;mode='shared'
+  root.innerHTML='<header><div class="brand">'+icon(13,'47px')+'꿈뜰<small>'+esc(d.name)+'</small></div></header><div class="writing visit"><div class="space vista"></div><section class="paper"><div class="step">'+esc(g.name)+'의 꿈 정원</div><h1>'+esc(g.a[4])+'</h1>'+btn('정원 이야기 읽기','readStory()','green')+'<p class="sharedNote">중학교 진로 수업에서 만든 정원이에요. 보기 전용 화면이에요.</p></section></div>'
+  const layout=Array.isArray(g.a[5])?g.a[5]:[[theme(g.a).home,50,37,32,0]]
+  World.setup($('.vista'),'visit',World.arrange(layout),{keep:true,level:g.a[8],grass:g.a[6],job:profession(g.a)})
+ }catch(e){root.innerHTML='<div class="paper" style="margin:12vh auto;max-width:380px"><h2>꿈뜰</h2><p>'+esc(e.message)+'</p></div>'}
+}
+function readStory(){let g=town.list.find(x=>x.id===vis);box('<h2>'+esc(g.name)+'의 이야기</h2>'+summary(g.a)+(mode==='shared'?'':learn(g))+btn('닫기','closeBox()','green'))}
 function restart(){if(confirm('이 기기의 체험을 초기화할까요?')){localStorage.removeItem(saveKey+'-dewSeen');localStorage.removeItem(saveKey+'-gifts');localStorage.removeItem(bookKey());localStorage.removeItem('demoGarden');localStorage.removeItem(saveKey);location.reload()}}
 async function react(i){
  if(busy)return;busy=true;req++;let g=town.list.find(x=>x.id===vis),heart=i?g.heart:1-g.heart,face=i?(i===g.face?0:i):g.face
@@ -391,15 +437,35 @@ function createBox(){
  box('<h2>우리 반 마을 만들기</h2><p>선생님이 한 질문씩 열고 제출한 답을 함께 읽어요. 최대 인원의 60%가 완성하면 선물하기가 열려요.<br>체험용 정원은 포함되지 않아요.</p><label>반 이름<input id="className" maxlength="16" value="1학년 1반"></label><label>최대 인원 (10~40명)<input id="cap" type="number" min="10" max="40" value="30"></label><label class="jointCheck"><input type="checkbox" checked id="joint"> 선생님과 한 문항씩 진행</label><div class="row">'+btn('취소','closeBox()')+btn('QR 만들기','createRoom()','green')+'</div>'+(rooms.length?'<p>이 기기에서 만든 마을</p>'+rooms.map(r=>'<a style="display:block;color:#35623d" href="?r='+r.id+'&show=1">'+esc(r.name)+'</a>').join(''):''))
 }
 async function createRoom(){if(busy)return;busy=true;try{let name=$('#className').value.trim(),cap=Number($('#cap').value),r=await api('create',{name,cap,together:$('#joint').checked});localStorage.classes=JSON.stringify([{name,id:r.id},...readGardenData('classes',[])]);location.href='?r='+r.id+'&show=1'}catch(e){note(e.message)}finally{busy=false}}
+// ── 인쇄용 반 현수막: 반 이름, 마을 전경, 완성한 정원(별명·꿈), 반 입장 QR을 가로 한 장에 ──
+async function classBanner(){
+ closeBox()
+ if(mode!=='town')village()
+ await new Promise(r=>setTimeout(r,800))
+ const shot=World.snapshot?.()||'',list=town.list,today=new Date()
+ const date=today.getFullYear()+'. '+(today.getMonth()+1)+'. '+today.getDate()+'.'
+ $('#banner')?.remove()
+ const el=document.createElement('div');el.id='banner';el.setAttribute('role','dialog');el.setAttribute('aria-label','반 현수막 미리보기')
+ el.innerHTML='<div class="bannerBar">'+btn('인쇄 · PDF로 저장','window.print()','green')+'<label><input type="checkbox" id="bannerQR" checked> 반 입장 QR 넣기</label>'+btn('닫기',"$('#banner').remove()")+'<small>가로 방향으로 인쇄돼요. QR을 찍으면 우리 반에 들어올 수 있으니, 교실 밖에 붙일 때는 QR을 빼 주세요.</small></div>'
+ +'<div class="bannerSheet'+(list.length>24?' many':'')+'"><div class="bannerHead"><small>꿈뜰 · 우리 반 진로 수업</small><h1>'+esc(town.name)+' 꿈마을</h1><p>함께 키운 꿈 정원 '+list.length+'개 · '+date+'</p></div>'
+ +'<div class="bannerBody"><figure>'+(shot?'<img src="'+shot+'" alt="우리 반 마을 전경">':'<div class="noShot">마을 그림을 불러오지 못했어요</div>')+'</figure>'
+ +(list.length?'<ol class="bannerDreams">'+list.map(g=>'<li><b>'+esc(g.name)+'</b><span>'+esc(g.a[4])+'</span></li>').join('')+'</ol>':'<p class="bannerEmpty">아직 완성한 정원이 없어요. 학생들이 정원을 완성하면 여기에 별명과 꿈이 모여요.</p>')
+ +'</div><div class="bannerFoot"><span>꿈은 자라고 있어요 🌱</span><span class="bannerQRbox"><canvas id="bannerCode" aria-label="반 입장 QR"></canvas><small>우리 반 마을</small></span></div></div>'
+ document.body.append(el)
+ const draw=()=>drawQR($('#bannerCode'),location.origin+'/class.html?r='+room,6)
+ if(window.QR)draw();else qr.addEventListener('load',draw,{once:true})
+ $('#bannerQR').onchange=e=>el.classList.toggle('noQR',!e.target.checked)
+}
 function invite(){
  let link=location.origin+'/class.html?r='+room
- box('<h2>'+esc(town.name)+' 입장</h2><canvas id="qrCanvas"></canvas><p>학생 기기로 QR을 찍어 주세요.<br>링크는 우리 반에서만 공유해 주세요. 반 목표는 정원 '+classGoal()+'개예요.</p><div class="row">'+btn('링크 복사','copyLink()')+btn('마을 보기','closeBox()','green')+(town.canReview?btn('수업 진행','lessonDesk()','green')+btn('실시간 현황판','board()'):'')+'</div><p><a href="/" style="color:#376444">다른 반 만들기</a></p>')
+ box('<h2>'+esc(town.name)+' 입장</h2><canvas id="qrCanvas"></canvas><p>학생 기기로 QR을 찍어 주세요.<br>링크는 우리 반에서만 공유해 주세요. 반 목표는 정원 '+classGoal()+'개예요.</p><div class="row">'+btn('링크 복사','copyLink()')+btn('마을 보기','closeBox()','green')+(town.canReview?btn('수업 진행','lessonDesk()','green')+btn('실시간 현황판','board()')+btn('반 현수막','classBanner()'):'')+'</div><p><a href="/" style="color:#376444">다른 반 만들기</a></p>')
  if(!window.QR){qr.onload=()=>{if($('#qrCanvas'))invite()};return}
  let q=new QR(0,1);q.addData(link);q.make();let n=q.getModuleCount(),c=$('#qrCanvas'),ctx=c.getContext('2d');c.width=c.height=(n+8)*8;ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='black';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))ctx.fillRect((j+4)*8,(i+4)*8,8,8)
 }
 async function copyLink(){let s=location.origin+'/class.html?r='+room;try{await navigator.clipboard.writeText(s);note('학생용 주소를 복사했어요.')}catch{prompt('학생용 링크',s)}}
 const dewTrial=demo&&params.get("dew")==="1"
 async function start(){
+ if(sharedGardenId())return showShared()
  if(demo&&typeof startSimulation==="function")return startSimulation()
  if(gardenTrial){
  examples();a[4]='연습';nick='연습';cat=houseRow()?14:2

@@ -2514,5 +2514,7 @@ function teachView(){
  level=0;up=false;frameGarden();camera()
  return ()=>{angle=state.angle;tilt=state.tilt;zoom=state.zoom;base=state.base;target.copy(state.target);pan=state.pan;schedule()}
 }
-return {updateAtlasGarden,teachGesture,teachView,sampleThumb,gardenPoint,film,deliver,resize,setup,squarePoint,plan,update,thumb,grass,paints,findSpace,arrange,area,isHome,toggleGrid,colors,preview,isPlant,beside,paths,pathCurve,grow}
+// 현수막용: 지금 보이는 장면을 한 장의 그림으로
+function snapshot(){try{if(!renderer||!host?.isConnected)return '';camera();renderer.render(scene,cam);return renderer.domElement.toDataURL('image/jpeg',.9)}catch{return ''}}
+return {snapshot,updateAtlasGarden,teachGesture,teachView,sampleThumb,gardenPoint,film,deliver,resize,setup,squarePoint,plan,update,thumb,grass,paints,findSpace,arrange,area,isHome,toggleGrid,colors,preview,isPlant,beside,paths,pathCurve,grow}
 })()

@@ -108,7 +108,8 @@ function addItem(n){
  if(idx<0&&!a[9].paths.some(p=>p[0]<2)&&a[9].paths.length<64)a[9].paths.unshift(entrance(r))
  chooseCat(gardenTrial?14:0)
  }else draw()
- if(!localStorage.getItem(saveKey+'-walk2'))startWalk()
+ // 처음 놓을 때 따라 보기 10단계가 바로 시작되던 것 → 사용법 버튼만 알려 주고, 원할 때 시작
+ if(!localStorage.getItem(saveKey+'-walk2')){localStorage.setItem(saveKey+'-walk2','1');note('처음이라면 아래 ▶ 사용법을 눌러 따라 해 봐!');const how=[...document.querySelectorAll('.studio .foot button')].find(b=>b.textContent.includes('사용법'));how?.classList.add('nudge');setTimeout(()=>how?.classList.remove('nudge'),6000)}
  else if(house)note('돌길도 고칠 수 있어! 길을 눌러 이어 그리거나 부분 지우개를 써 봐.')
 }
 function extendPlant(){
@@ -279,6 +280,32 @@ function confirmGarden(skip=false){
  box(icon(12,'74px')+'<h2>'+esc(nick)+'의 정원</h2><p>'+summary(a)+'</p><p>'+(demo?'체험 정원은 이 기기에만 저장돼요.':'반 링크가 있는 사람에게 별명과 답이 보여요. 이름, 전화번호 등 개인정보는 빼 주세요.')+'</p><label><input type="checkbox" onchange="document.querySelector(&quot;#finish&quot;).disabled=!this.checked"> 완성한 정원은 다시 고치지 않기로 약속해요.</label><div class="row">'+btn('다시 보기','closeBox()')+btn('완성하고 나가기','finish()','green','disabled id="finish"')+'</div>')
 }
 function summary(b){return '<div class="readback">'+Q.map((q,i)=>'<div><b>'+q[0]+'</b><span>'+esc(answer(b,i))+'</span>'+(b[10]?.[i]?'<small>이유 · '+esc(b[10][i])+'</small>':'')+'</div>').join('')+'</div>'}
+// 글을 쓰는 동안(태블릿 화면 키보드) 정원 그림을 접음. 바로 펼치면 레이아웃이 움직여 '제출하기' 누름이 빗나가서 조금 늦게 펼침.
+let typingTimer
+const typingField=e=>e?.matches?.('.growPage .story textarea,.growPage .story input')
+document.addEventListener('focusin',e=>{if(typingField(e.target)){clearTimeout(typingTimer);document.body.classList.add('typing')}})
+document.addEventListener('focusout',e=>{if(typingField(e.target)){clearTimeout(typingTimer);typingTimer=setTimeout(()=>{if(!typingField(document.activeElement))document.body.classList.remove('typing')},450)}})
+// 꾸미는 중인 정원을 서버에 중간 저장. 이 기기에 저장된 게 없으면(브라우저 변경·저장소 삭제) 서버 것으로 이어서 꾸밈.
+let draftSent='',draftBusy=false
+function restoreDraft(d){
+ if(!d||!Array.isArray(d.a)||teacher||mine()||(Array.isArray(a[5])&&a[5].length))return
+ for(const i of [5,6,7,8,9])if(d.a[i]!==undefined)a[i]=d.a[i]
+ if(!together()){
+  for(let i=0;i<5;i++)if(!a[i]&&d.a[i])a[i]=d.a[i]
+  if(Array.isArray(d.a[10])&&!a[10].some(Boolean))a[10]=d.a[10]
+  if(!nick&&d.nick)nick=d.nick
+  state.studio=true
+ }
+ pieces=Array.isArray(a[5])?a[5]:[];a[5]=pieces
+ draftSent=JSON.stringify([nick,a]);save()
+}
+async function pushDraft(){
+ if(demo||teacher||mine()||mode!=='studio'||draftBusy||!nick||!pieces.length)return
+ const str=JSON.stringify([nick,a])
+ if(str===draftSent)return
+ draftBusy=true
+ try{await api('draft',{a,name:nick});draftSent=str}catch{}finally{draftBusy=false}
+}
 async function api(op,data={}){
  let res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,key,room,...data})})
  if(!res.headers.get('content-type')?.includes('json'))throw Error('서버에 연결하지 못했어. 새로고침해 줘.')
@@ -306,7 +333,7 @@ async function finish(){
  if(demo)note('정원이 완성됐어! 친구 집에 놀러 가 봐.')
  else{
  const id=gardenInterests([null,null,null,null,a[4]]).dream
- box('<div class="dreamPrize"><small>꿈 정원 완성 선물</small><h2>'+labels[id]+' 획득!</h2>'+World.thumb(id)+'<p>'+esc(a[4])+'의 꿈을 담은 보물이야.<br>우리 반 광장에서 <b>꿈 완성</b> 표시를 찾아봐.</p>'+btn('마을 둘러보기','closeBox()','green')+'</div>')
+ box('<div class="dreamPrize"><small>꿈 정원 완성 선물</small><h2>'+labels[id]+' 획득!</h2>'+World.thumb(id)+'<p>'+esc(nick||'나')+'의 꿈을 담은 보물이야.<br>우리 반 광장에서 <b>꿈 완성</b> 표시를 찾아봐.</p>'+btn('마을 둘러보기','closeBox()','green')+'</div>')
  }}catch(e){note(e.message)}finally{busy=false}
 }
 function villagePlots(){
@@ -382,13 +409,14 @@ async function start(){
  if(rehearsing())return practiceShow()
  try{if(demo){examples();town.goal=6;town.gifts=readGardenData(saveKey+'-gifts',[])}else town=await api('list')
  teacher=requestedTeacher&&(!town.enabled||town.canReview)
+ restoreDraft(town.draft)
  // 반을 만든 기기에서 학생 링크를 열면 서버가 학생 제출을 막음 → 헷갈리지 않게 바로 안내
  if(!requestedTeacher&&town.canReview&&together()&&!mine()){
   box('<h2>여기는 선생님 기기예요</h2><p>이 기기로 반을 만들었어요. 같은 기기에서는 학생으로 답을 낼 수 없어요.<br>학생 화면은 다른 폰이나 태블릿에서 QR을 찍어 확인해 주세요.</p><div class="row">'+btn('선생님 화면 열기',"location.search+='&show=1'",'green')+'</div>')
   return
  }
  if(teacher||mine()){village();if(teacher)invite()}else if(inClass())await joinRound();else if(state.studio&&nick&&a[4]&&a.slice(0,4).every(Boolean))studio();else edit()
- if(!demo){pollGame();if(together())syncShow();setInterval(tickGame,200);setInterval(pollBadge,6500);setInterval(pulse,5000);setInterval(refreshWaiting,3000)}
+ if(!demo){setInterval(pushDraft,8000);document.addEventListener('visibilitychange',()=>{if(document.hidden)pushDraft()});pollGame();if(together())syncShow();setInterval(tickGame,200);setInterval(pollBadge,6500);setInterval(pulse,5000);setInterval(refreshWaiting,3000)}
  if(!demo)setInterval(async()=>{if(fest.open&&['town','plaza'].includes(mode))loadSquare();if(document.hidden||busy||['edit','studio','waiting'].includes(mode))return;let id=++req;try{let r=await api('list');if(req!==id)return;let changed=town.list.length!==r.list.length||town.gifts?.length!==r.gifts?.length,prev=JSON.stringify(town.list.find(g=>g.id===vis));town=r;updateReview();if(mode==='town'&&changed&&!$('#mapScene')&&!$('#reel'))village(true);if(mode==='visit'&&prev!==JSON.stringify(town.list.find(g=>g.id===vis)))visit(vis)}catch{note('연결을 다시 확인하고 있어요.')}},6000)
  }catch(e){box('<p>'+esc(e.message)+'</p>'+btn('다시 시도','location.reload()'))}
 }

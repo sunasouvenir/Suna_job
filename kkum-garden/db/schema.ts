@@ -16,3 +16,5 @@ export const square=sqliteTable('square',{room:text().notNull(),slot:integer().n
 export const plazaVotes=sqliteTable('plaza_votes',{room:text().notNull(),owner:text().notNull(),material:integer().notNull(),hue:integer().notNull(),tone:integer().notNull(),ornate:integer().notNull()},t=>[primaryKey({columns:[t.room,t.owner]})])
 export const premieres=sqliteTable('premieres',{room:text().primaryKey(),epoch:integer().notNull(),invited:integer().notNull(),start:integer().notNull(),quiz:text().notNull()})
 export const builders=sqliteTable('builders',{room:text().notNull(),owner:text().notNull(),seen:integer().notNull(),half:integer().notNull(),ready:integer().notNull(),caught:integer().notNull(),model:text().notNull()},t=>[primaryKey({columns:[t.room,t.owner]})])
+// 꾸미는 중인 정원(완성 전) 중간 저장. 본인 기기 키로만 읽고 씀.
+export const drafts=sqliteTable('drafts',{room:text().notNull(),owner:text().notNull(),answers:text().notNull(),stamp:integer().notNull()},t=>[primaryKey({columns:[t.room,t.owner]})])

@@ -2391,7 +2391,10 @@ function setup(place,kind,list,opts={}){
  let tools=document.createElement('div');tools.className='camtools'
  for(let [title,action] of [...(kind==='town'?[['별명',()=>host.classList.toggle('showPins')],...(gardens.length?[['집 보기',el=>{focusHouse(1);el.textContent='다음 집';host.classList.toggle('showPins',true)}]]:[])]:[]),...(small?[[ '위에서',()=>{frameGarden(true)}]]:[]),['↶',()=>angle-=pi/4],['↷',()=>angle+=pi/4],['＋',()=>zoom=Math.min(4,zoom*1.23)],['−',()=>zoom=Math.max(.48,zoom/1.23)],['이동',el=>{pan=!pan;el.textContent=pan?'회전':'이동';el.classList.toggle('green',pan)}],['처음',()=>{if(small)return frameGarden();if(tourId!=null){host.classList.toggle('showPins',false);tools.children[1].textContent='집 보기'}tourId=null;pan=false;zoom=1;angle=kind==='town'?0:small?.28:.62;tilt=kind==='town'?.78:small?.76:.59;target.set(0,small?.86:1,0)}]]){
  if(kind==='studio'&&['이동','↷','↶'].includes(title))continue
- let el=document.createElement('button');el.textContent=title;el.onclick=()=>{action(el);camera();schedule()};tools.append(el)}
+ let el=document.createElement('button');el.textContent=title
+ // 회전 기호(↶ ↷)가 기기 글꼴에 따라 작거나 흐리게 보여서 그림 아이콘으로 바꿈
+ if(title==='↶'||title==='↷'){el.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(title==='↷'?' style="transform:scaleX(-1)"':'')+'><path d="M4 4v6h6M4.6 15a8 8 0 1 0 1.8-8.3L4 10"/></svg>';el.setAttribute('aria-label',title==='↶'?'왼쪽으로 돌리기':'오른쪽으로 돌리기');el.title=el.getAttribute('aria-label')}
+ el.onclick=()=>{action(el);camera();schedule()};tools.append(el)}
  if(kind==='town'&&opts.travel){
  const link=document.createElement('button');link.textContent=opts.back?'돌아가기':'옆 마을 ↗';link.onclick=opts.travel;tools.append(link)
  }

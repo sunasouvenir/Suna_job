@@ -90,6 +90,15 @@ export async function POST(req:Request){
  const voted=await run(`INSERT OR REPLACE INTO voices SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM lessons l JOIN replies r ON r.room=l.room AND r.q=l.phase AND r.owner=? WHERE l.room=? AND l.spot=?)`,target,owner,kind,owner,room,target).run()
  if(!voted.meta.changes)return error('지금 질문을 제출한 뒤에 참여할 수 있어.')
  }
+ // 꾸미는 중인 정원 중간 저장: 완성 전에 브라우저가 바뀌거나 저장소가 지워져도 이어서 꾸밀 수 있게.
+ if(op==='draft'){
+ if(canReview)return error('선생님 기기에서는 정원을 저장하지 않아요.')
+ if(lesson&&lesson.phase!==5)return error('정원 시간이 아직 열리지 않았어요.')
+ const body=JSON.stringify(a)
+ if(!nick(name)||!Array.isArray(a)||a.length<6||a.length>11||!Array.isArray(a[5])||body.length>120000)return error('정원을 저장하지 못했어. 다시 시도해 줘.')
+ await run('INSERT INTO drafts SELECT ?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM gardens WHERE room=? AND owner=?) ON CONFLICT(room,owner) DO UPDATE SET answers=excluded.answers,stamp=excluded.stamp',room,owner,JSON.stringify({nick:name,a}),Date.now(),room,owner).run()
+ return Response.json({ok:true})
+ }
  if(['showReplies','clock','answer','voice'].includes(op)){
  if(!lesson)return Response.json({phase:null})
  const phase=lesson.phase,priv=op==='showReplies'
@@ -228,6 +237,7 @@ export async function POST(req:Request){
  if(used&&(badge?.status!=='approved'||badge.id!==used))return error('선생님이 승인한 이미지인지 확인해 줘.')
  const done=await run("INSERT OR IGNORE INTO gardens SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM gardens WHERE room=?) < ? AND NOT EXISTS(SELECT 1 FROM gardens WHERE room=? AND nickname=?) AND (?='' OR EXISTS(SELECT 1 FROM badges WHERE room=? AND owner=? AND id=? AND status='approved'))",crypto.randomUUID(),room,owner,name,JSON.stringify(a),room,info.cap,room,name,used,room,owner,used).run()
  if(!done.meta.changes&&!await run('SELECT id FROM gardens WHERE room=? AND owner=?',room,owner).first())return error('이미 있는 별명이거나 마을이 가득 찼어.')
+ await run('DELETE FROM drafts WHERE room=? AND owner=?',room,owner).run()
  }
  if(op==='react'&&num(heart,2)&&num(face,6)){
  await run('INSERT OR REPLACE INTO reactions SELECT id,?,?,? FROM gardens WHERE room=? AND id=? AND owner<>? AND EXISTS(SELECT 1 FROM gardens WHERE room=? AND owner=?)',owner,heart,face,room,target,owner,room,owner).run()
@@ -242,5 +252,7 @@ export async function POST(req:Request){
  }
  const waiting=canReview?await run("SELECT count(*) AS n FROM badges WHERE room=? AND status='pending'",room).first<{n:number}>():null
  const deliveries=await run(`SELECT t.id AS target,s.nickname AS sender,d.kind,s.owner=? AS sent FROM gifts d JOIN gardens s ON s.id=d.sender JOIN gardens t ON t.id=d.target WHERE d.room=? AND (t.owner=? OR s.owner=?)`,owner,room,owner,owner).all<any>()
- return Response.json({...info,phase:lesson?.phase??null,goal,gifts:deliveries.results,canReview,waiting:waiting?.n||0,enabled:!!manager,badge,list:Array.from(list.values())})
+ const draftRow=op==='list'&&!canReview&&!results.some(r=>r.mine)?await run('SELECT answers FROM drafts WHERE room=? AND owner=?',room,owner).first<{answers:string}>():null
+ const draft=draftRow?JSON.parse(draftRow.answers):null
+ return Response.json({...info,phase:lesson?.phase??null,goal,gifts:deliveries.results,canReview,waiting:waiting?.n||0,enabled:!!manager,badge,draft,list:Array.from(list.values())})
 }

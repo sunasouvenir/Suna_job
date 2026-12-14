@@ -141,3 +141,11 @@ CREATE TABLE `premieres` (
 	`start` integer NOT NULL,
 	`quiz` text NOT NULL
 );
+
+CREATE TABLE `drafts` (
+	`room` text NOT NULL,
+	`owner` text NOT NULL,
+	`answers` text NOT NULL,
+	`stamp` integer NOT NULL,
+	PRIMARY KEY(`room`, `owner`)
+);

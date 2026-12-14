@@ -29,7 +29,9 @@ function assess(data){
  seen.add(v);seen.add(w)
  const bad=weak(x)||weak(y)||repeat
  const short=v.length<2||w.length<8
- const detail=/때|면서|했던|했어|했더|지난|처음|어느|친구|함께|느꼈|싶어|때문|해서|라서|보니|니까|예전|어제|덕분/.test(y)
+ // 세 번째 물방울: 이유에 경험·까닭·느낌이 담겼는지. 예전엔 낱말 목록이 좁아서
+ // "조용한 곳에서 책을 읽으면 마음이 편안해지고…"처럼 구체적인 이유도 2방울에 머물렀음.
+ const detail=/때|적에|적이|날|면|어서|아서|여서|해서|라서|니까|보니|때문|덕분|위해|려고|싶|했|었|았|였|처음|지난|작년|예전|어제|어릴|매일|자주|항상|가끔|친구|가족|함께|느꼈|느낌|마음|뿌듯|기뻤|기쁘|즐거|즐겁|행복|편안|편해|설레|신나|재미|힘들|슬펐/.test(y)
  const points=bad||w.length<3?0:1+Number(w.length>=8&&v.length+w.length>=14)+Number(w.length>=14&&v.length+w.length>=25&&detail)
  return {bad:!!bad,repeat:!!repeat,rude:unkind(x)||unkind(y),laugh:laughing(x)||laughing(y),short,points,len:w.length,field:weak(x)||copiedEntry?'entry':'because'}
  })
@@ -7365,8 +7367,8 @@ function paintDesk(){
  if(d.card)html+=spotlight(d.card)+(d.card.why?'':btn('친구들에게 이유 공개',"publishCard('showReason')",'green'))
  html+='<p class="talkPrompt">'+discussions[q]+'</p>'
  html+='<h3>우리 반에서 자주 나온 이야기</h3><div class="themeRow">'+btn('전체 '+rows.length,'filterTopic(-1)',deskFilter?'':'green')+topics.map(([v,rs],i)=>btn(esc(v)+' · '+rs.length+'명','filterTopic('+i+')',v===deskFilter?'green':'')).join('')+'</div><small>'+(topics.length?'답변에 나온 주제별 인원이에요. 한 사람이 여러 주제에 포함될 수 있어요.':'같은 단어나 비슷한 주제가 두 번 나오면 여기에 모여요.')+'</small>'
- if(!projecting)html+='<small>이름 등 개인 정보가 적힌 답은 발표 전에 제외해 주세요. 제외한 답은 이 기기에 저장돼서 새로고침해도 뽑기와 발표에서 계속 빠져요.</small>';if(projecting)html+='<p>발표 화면은 별명을 숨기고 열 때의 답 모음을 유지해요. 학생 기기에는 함께 읽는 답 하나만 보여요.</p>'
- if(!projecting||!d.card)html+='<div class="answerCards">'+filtered.map((r,i)=>'<article>'+(names?'<small>'+esc(r.nickname)+'</small>':'')+'<b>'+esc(r.reply)+'</b>'+(projecting?'<details><summary>이유 생각해 보기</summary>'+esc(r.why)+'</details>':'<p>'+esc(r.why)+'</p>')+(!projecting&&r.id!==d.card?.id?btn(skippedCards.has(r.id)?'발표에서 제외됨 · 다시 포함':'발표 제외',"skipCard('"+r.id+"')"):'')+(canOpen&&!skippedCards.has(r.id)?btn('함께 읽기' ,"publishCard('showCard','"+r.id+"')"):'')+(names&&r.person&&d.phase<5?btn('다시 생각해 보기',"askAgain('"+r.person+"',"+q+")"):'')+'</article>').join('')+'</div>'
+ if(!projecting)html+=' <small>이름 등 개인 정보가 적힌 답은 발표 전에 제외해 주세요. 제외한 답은 이 기기에 저장돼서 새로고침해도 뽑기와 발표에서 계속 빠져요.</small>';if(projecting)html+='<p>발표 화면은 별명을 숨기고 열 때의 답 모음을 유지해요. 학생 기기에는 함께 읽는 답 하나만 보여요.</p>'
+ if(!projecting||!d.card)html+='<div class="answerCards">'+filtered.map((r,i)=>'<article>'+(names?'<small>'+esc(r.nickname)+'</small>':'')+'<b>'+esc(r.reply)+'</b>'+(projecting?'<details><summary>이유 생각해 보기</summary>'+esc(r.why)+'</details>':'<p>'+esc(r.why)+'</p>')+'<div class="cardActions">'+(!projecting&&r.id!==d.card?.id?btn(skippedCards.has(r.id)?'발표에서 제외됨 · 다시 포함':'발표 제외',"skipCard('"+r.id+"')"):'')+(canOpen&&!skippedCards.has(r.id)?btn('함께 읽기' ,"publishCard('showCard','"+r.id+"')"):'')+(names&&r.person&&d.phase<5?btn('다시 생각해 보기',"askAgain('"+r.person+"',"+q+")"):'')+'</div></article>').join('')+'</div>'
  if(projecting&&!rows.length)html+='<p>발표할 답변이 없어요. 교사용으로 돌아가 새 답변을 확인해 주세요.</p>';else if(!d.rows.length)html+='<p>학생들이 제출하면 답과 이유가 여기에 나타나요.</p>'
  if(el.dataset.view!==html){let y=el.parentElement.scrollTop;el.innerHTML=html;el.dataset.view=html;el.parentElement.scrollTop=y}
 }
@@ -7379,11 +7381,17 @@ function drawAnswer(){
 async function publishCard(op,id=deskData.card?.id){
  try{++deskSeq;await api(op,{question:deskData.q,target:id});if(op==='showCard'){cinema=false;projecting=true;privateNames=false;atlasFocus=id;atlasImmediate=false}if(op==='clearCard')atlasFocus=null;await refreshDesk();if($('#desk'))$('#desk').parentElement.scrollTop=0}catch(e){note(e.message)}
 }
+// 브라우저 기본 확인 창 대신 수업 진행 화면 안에서 한 번 더 물어봄 (화면이 3.2초마다 다시 그려져도 유지)
+// (수업 진행 화면·마을 발표 화면·광장 화면 어디서 눌러도 같은 확인 창. 화면이 다시 그려져도 사라지지 않게 body에 따로 띄움)
 function confirmNext(){
- let d=deskData
- if(!confirm((d.q+1)+'번에 '+d.submitted+'명이 제출했어요. '+(d.q===4?'정원 꾸미기를':'다음 질문을')+' 열까요? 아직 쓰는 친구는 제출한 뒤 따라올 수 있어요.'))return
- advanceRound(d.q)
+ const d=deskData;if(!d)return
+ $('#askNext')?.remove()
+ const q=d.q,label=q===4?'정원 꾸미기 열기':(q+2)+'번 질문 열기'
+ const el=document.createElement('div');el.id='askNext';el.setAttribute('role','alertdialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','다음 활동 열기 확인')
+ el.innerHTML='<section class="askNext"><p><b>'+(q+1)+'번에 '+d.submitted+'명이 제출했어요.</b><br>'+(q===4?'정원 꾸미기를':'다음 질문을')+' 열까요?</p><small>아직 쓰는 친구는 제출한 뒤 따라올 수 있어요.</small><div class="row">'+btn('취소',"$('#askNext').remove()")+btn(label,'openNext('+q+')','green')+'</div></section>'
+ document.body.append(el);el.querySelector('button.green').focus()
 }
+function openNext(q){$('#askNext')?.remove();if(q===deskData?.q)advanceRound(q)}
 async function advanceRound(q){
  try{++deskSeq;await api('advance',{question:q});if(q===4){cinema=projecting=true;playFilm('movie');pollGame()}atlasFocus=null;atlasLive=false;privateNames=false;liveQuestion=-1;deskFilter='';await refreshDesk();if($('#desk'))$('#desk').parentElement.scrollTop=0}catch(e){note(e.message)}
 }

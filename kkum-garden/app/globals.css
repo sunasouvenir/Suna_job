@@ -569,3 +569,14 @@ body:has(#reel) #planeNote{top:clamp(84px,13vh,135px)}
 }
 /* "내 정원"·친구 정원 카드 위 이름표(○○의 정원)가 카드 스크롤 영역에 잘리던 문제 */
 .writing.visit>.paper{overflow:visible}
+/* 선생님 수업 진행 화면: 답 카드의 '발표 제외'·'함께 읽기' 버튼이 위아래로 쌓이던 것 → 한 줄로 */
+.answerCards article .cardActions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:8px}
+.answerCards article .cardActions:empty{display:none}
+.answerCards article .cardActions button{margin:0}
+/* 다음 질문 열기 확인 (브라우저 기본 확인 창 대신) */
+#askNext{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#1f2a1c66;padding:16px}
+#askNext .askNext{width:min(440px,94vw);padding:22px 22px 18px;border:3px solid #563622;border-radius:22px;background:radial-gradient(ellipse,#fffae9,#fbeac5);box-shadow:0 5px #382315,0 12px 28px #201b1366;text-align:center;color:#3e2f1d}
+#askNext .askNext p{margin:0 0 6px;font-size:17px;line-height:1.5}
+#askNext .askNext small{display:block;color:#6b5a40;margin-bottom:14px}
+#askNext .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#askNext button{min-height:44px;padding:8px 18px}

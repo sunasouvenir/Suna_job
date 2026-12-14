@@ -29,7 +29,9 @@ export function assess(data){
  seen.add(v);seen.add(w)
  const bad=weak(x)||weak(y)||repeat
  const short=v.length<2||w.length<8
- const detail=/때|면서|했던|했어|했더|지난|처음|어느|친구|함께|느꼈|싶어|때문|해서|라서|보니|니까|예전|어제|덕분/.test(y)
+ // 세 번째 물방울: 이유에 경험·까닭·느낌이 담겼는지. 예전엔 낱말 목록이 좁아서
+ // "조용한 곳에서 책을 읽으면 마음이 편안해지고…"처럼 구체적인 이유도 2방울에 머물렀음.
+ const detail=/때|적에|적이|날|면|어서|아서|여서|해서|라서|니까|보니|때문|덕분|위해|려고|싶|했|었|았|였|처음|지난|작년|예전|어제|어릴|매일|자주|항상|가끔|친구|가족|함께|느꼈|느낌|마음|뿌듯|기뻤|기쁘|즐거|즐겁|행복|편안|편해|설레|신나|재미|힘들|슬펐/.test(y)
  const points=bad||w.length<3?0:1+Number(w.length>=8&&v.length+w.length>=14)+Number(w.length>=14&&v.length+w.length>=25&&detail)
  return {bad:!!bad,repeat:!!repeat,rude:unkind(x)||unkind(y),laugh:laughing(x)||laughing(y),short,points,len:w.length,field:weak(x)||copiedEntry?'entry':'because'}
  })

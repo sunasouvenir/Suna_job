@@ -29,8 +29,10 @@ jobs:
         id: check
         working-directory: .
         run: |
+          [ -n "$PROJECT" ] && echo "변수 FIREBASE_PROJECT_ID: 있음 ($PROJECT)" || echo "::warning::변수 FIREBASE_PROJECT_ID 가 없어요 (Settings → Secrets and variables → Actions → Variables 탭)"
+          [ "$HAS_KEY" = "true" ] && echo "비밀 FIREBASE_SERVICE_ACCOUNT: 있음" || echo "::warning::비밀 FIREBASE_SERVICE_ACCOUNT 가 없어요 (Settings → Secrets and variables → Actions → Secrets 탭, Repository secrets)"
           if [ -z "$PROJECT" ] || [ "$HAS_KEY" != "true" ]; then
-            echo "::notice::FIREBASE_PROJECT_ID 또는 FIREBASE_SERVICE_ACCOUNT 가 아직 없어 배포를 건너뜁니다."
+            echo "::notice::설정이 모자라 배포를 건너뜁니다."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4

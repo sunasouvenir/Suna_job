@@ -1,0 +1,10 @@
+#kkBar{position:fixed;left:50%;transform:translateX(-50%);top:max(14px,env(safe-area-inset-top));z-index:9;font:600 14px/1.3 system-ui,sans-serif;color:#274333}
+#kkBar button{min-height:40px;border-radius:999px;border:1.5px solid #b9cdb0;background:#fffdf5;color:#274333;font:inherit;padding:0 14px;cursor:pointer;box-shadow:0 3px 10px rgba(30,50,35,.18)}
+#kkToggle{background:#326447!important;color:#fffdf5!important;border-color:#326447!important}
+#kkMenu{position:absolute;left:50%;transform:translateX(-50%);top:48px;width:min(250px,80vw);background:#fffdf5;border:1px solid #b9cdb0;border-radius:16px;padding:10px;display:grid;gap:6px;box-shadow:0 8px 24px rgba(30,50,35,.22)}
+#kkMenu[hidden]{display:none}
+#kkMenu p{margin:2px 4px 4px;font-weight:600}
+#kkMenu small{color:#5b6f55;font-weight:400;margin:2px 4px}
+#kkMenu button{box-shadow:none;text-align:left;border-radius:12px}
+#kkMenu button[aria-current]{background:#e3eedb;border-color:#326447}
+@media print{#kkBar{display:none}}

@@ -8,6 +8,7 @@ import initSqlJs from 'sql.js'
 import type {Database,SqlJsStatic,SqlValue} from 'sql.js'
 import type {Firestore} from 'firebase-admin/firestore'
 import SCHEMA from '../../LOCAL-INIT.sql'
+export {d1} from './d1'
 
 const TABLES=[...SCHEMA.matchAll(/CREATE TABLE `(\w+)`/g)].map(m=>m[1])
 const EVICT_MS=30*60_000   // 30분 동안 안 쓴 반은 메모리에서 내림
@@ -134,28 +135,6 @@ export function withRoom<T>(fs:Firestore,room:string,fn:(db:Database)=>Promise<T
 
 // 빈 임시 DB: 잘못된 반 주소 등에서 서버 코드가 같은 오류 문구를 내도록
 export async function scratch(){return blank(await sql())}
-
-// Cloudflare D1과 같은 모양(prepare().bind().first/all/run, batch)으로 감싸기
-export function d1(db:Database){
- const norm=(v:unknown[])=>v.map(x=>x===undefined?null:typeof x==='boolean'?+x:x) as SqlValue[]
- const stmt=(q:string,v:SqlValue[])=>{
-  const exec=()=>{db.run(q,v);return {meta:{changes:db.getRowsModified()}}}
-  return {
-   async first(){const st=db.prepare(q);try{st.bind(v);return st.step()?st.getAsObject():null}finally{st.free()}},
-   async all(){const st=db.prepare(q),results=[];try{st.bind(v);while(st.step())results.push(st.getAsObject())}finally{st.free()}return {results}},
-   async run(){return exec()},
-   exec
-  }
- }
- return {
-  prepare:(q:string)=>({bind:(...v:unknown[])=>stmt(q,norm(v))}),
-  async batch(list:{exec:()=>{meta:{changes:number}}}[]){
-   db.run('SAVEPOINT batch')
-   try{const out=list.map(s=>s.exec());db.run('RELEASE batch');return out}
-   catch(err){db.run('ROLLBACK TO batch');db.run('RELEASE batch');throw err}
-  }
- }
-}
 
 // 학생이 올린 그림(배지) 보관: rooms/{반}/pictures/{id} = {b:바이트}
 export function pictures(fs:Firestore,room:string){

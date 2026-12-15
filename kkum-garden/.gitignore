@@ -43,3 +43,9 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# Firebase 에뮬레이터·배포 기록
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/

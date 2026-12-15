@@ -1,0 +1,34 @@
+{
+  "hosting": {
+    "public": "public",
+    "predeploy": ["node scripts/classroom.mjs"],
+    "ignore": ["firebase.json", "**/.*", "course2*.js", "course3[0-8].js"],
+    "cleanUrls": false,
+    "rewrites": [
+      { "source": "/api", "function": { "functionId": "api", "region": "asia-northeast3" } }
+    ],
+    "headers": [
+      { "source": "**/*.@(js|html)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "**/*.@(png|svg)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+    ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": ["node_modules", "src", "build.mjs", ".gitignore"],
+      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build"]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "hosting": { "port": 5000 },
+    "functions": { "port": 5001 },
+    "firestore": { "port": 8080 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

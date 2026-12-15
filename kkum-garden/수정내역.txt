@@ -132,3 +132,17 @@ scripts/classroom.mjs(로딩 화면에서 ?g= 주소도 숨김)
 DB는 바뀐 것 없음 (위 2차 수정의 drafts 표 하나만 새로 생김 → 배포 때 0007 마이그레이션 적용)
 [확인한 것] QR 카드 화면·저장 이미지·보기 전용 화면·이야기 창·현수막 화면·인쇄 PDF(A4 가로 1장).
 저장 이미지와 인쇄 PDF의 QR을 실제로 읽어서 주소가 맞는지 확인. 화면 오류 없음.
+
+
+[Firebase로 옮기기 · 2026-12-15]
+ChatGPT(Cloudflare) 대신 Firebase + GitHub 자동 배포로 바꿈. 화면 코드는 그대로.
+- 서버 코드: app/api/route.ts 의 내용을 app/api/core.ts 로 옮김 (Cloudflare용 route.ts는 core.ts를 부르는 입구만 남김)
+- functions/ : Firebase 함수(서울, 한 대). 반마다 메모리 SQLite(sql.js)에서 같은 SQL을 실행하고,
+  바뀐 행만 Firestore(rooms/{반}/rows)에 저장. 그림은 rooms/{반}/pictures, 정원 QR 색인은 gardenIndex
+  · 요청마다 반의 epoch를 확인해 다른 인스턴스가 바꾼 데이터면 다시 읽음, 저장할 때도 확인(옛 데이터로 덮어쓰기 방지)
+- firebase.json(Hosting → /api 를 함수로 연결), firestore.rules(브라우저 직접 접근 금지)
+- public/index.html 생성(첫 화면 = class.html)
+- .github/workflows/firebase-deploy.yml : GitHub에 올리면 자동 배포 (FIREBASE_배포안내.md 참고)
+[확인한 것] Firebase 에뮬레이터(Hosting+함수+Firestore)에서
+반 만들기 → 5문항(선생님·학생 두 기기) → 꾸미기 → 다른 브라우저로 이어 꾸미기 → 완성 → 선물,
+다음 질문 확인 창, 정원 QR 보기 전용 화면, 현수막, 그림 제출→승인→보기, 함수 재시작 뒤 데이터 유지, epoch 충돌 처리.

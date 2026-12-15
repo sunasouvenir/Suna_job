@@ -22,3 +22,6 @@ npm run start
 서버 주소 뒤에 `/teacher.html`(선생님) 또는 `/class.html?r=반코드`(학생)를 붙여 엽니다.
 
 `public/course39.js`, `public/class.html`, `public/simulation.html`은 빌드 때 `scripts/classroom.mjs`가 다시 만듭니다. 고칠 때는 `public/*.js`의 개별 모듈과 `lib/`, `app/globals.css`를 고치세요.
+
+## 배포 (Firebase)
+GitHub에 올리면 Firebase로 자동 배포돼요. 처음 준비는 [`kkum-garden/FIREBASE_배포안내.md`](kkum-garden/FIREBASE_배포안내.md)를 보세요.

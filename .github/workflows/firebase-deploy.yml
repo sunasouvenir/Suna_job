@@ -1,0 +1,58 @@
+# 꿈뜰을 Firebase(Hosting + 함수 + Firestore 규칙)에 배포합니다.
+# 필요한 것 (GitHub 저장소 → Settings → Secrets and variables → Actions):
+#   - Secrets   FIREBASE_SERVICE_ACCOUNT : Firebase 서비스 계정 키(JSON 전체)
+#   - Variables FIREBASE_PROJECT_ID      : Firebase 프로젝트 ID
+# 둘 중 하나라도 없으면 배포를 건너뜁니다(실패로 표시되지 않음).
+name: Firebase 배포
+
+on:
+  push:
+    branches: [main, claude/vigilant-wozniak-w3l93i]
+    paths: ['kkum-garden/**', '.github/workflows/firebase-deploy.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kkum-garden
+    env:
+      PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - name: 설정 확인
+        id: check
+        working-directory: .
+        run: |
+          if [ -z "$PROJECT" ] || [ "$HAS_KEY" != "true" ]; then
+            echo "::notice::FIREBASE_PROJECT_ID 또는 FIREBASE_SERVICE_ACCOUNT 가 아직 없어 배포를 건너뜁니다."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip != 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: kkum-garden/functions/package-lock.json
+      - name: 함수 패키지 설치
+        if: steps.check.outputs.skip != 'true'
+        run: npm ci --prefix functions
+      - name: 배포
+        if: steps.check.outputs.skip != 'true'
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx --yes firebase-tools@13 deploy --only hosting,functions,firestore --project "$PROJECT" --non-interactive --force
+          rm -f "$RUNNER_TEMP/sa.json"
+      - name: 주소 안내
+        if: steps.check.outputs.skip != 'true'
+        run: echo "::notice::배포 완료 → https://${PROJECT}.web.app"

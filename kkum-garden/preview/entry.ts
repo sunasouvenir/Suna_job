@@ -74,7 +74,7 @@ addEventListener('DOMContentLoaded',()=>{
  bar.innerHTML='<button type="button" id="kkToggle" aria-expanded="false">미리보기 · '+names[role]+' ▾</button><div id="kkMenu" hidden>'+
   (inRoom?'<p>어느 기기로 볼까요?</p>'+(Object.keys(names) as Role[]).map(r=>'<button type="button" data-role="'+r+'"'+(r===role?' aria-current="true"':'')+'>'+names[r]+(r==='teacher'?' (반을 만든 기기)':'')+'</button>').join(''):'<p>먼저 \'수업용 QR\'로 반을 만들면 선생님·학생 기기를 번갈아 볼 수 있어요.</p>')+
   '<button type="button" data-reset>처음부터 다시</button><small>데이터는 이 브라우저에만 저장돼요.</small></div>'
- document.body.append(bar)
+ document.body.appendChild(bar)
  const menu=bar.querySelector('#kkMenu') as HTMLElement,tog=bar.querySelector('#kkToggle') as HTMLElement
  tog.onclick=()=>{menu.hidden=!menu.hidden;tog.setAttribute('aria-expanded',String(!menu.hidden))}
  bar.onclick=e=>{const b=(e.target as HTMLElement).closest('button');if(!b)return

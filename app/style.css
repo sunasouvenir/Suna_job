@@ -90,6 +90,10 @@ main{padding-block:clamp(20px,3vw,40px)}
 .type{display:flex;gap:10px;margin-top:22px}
 .type input{flex:1;font-size:20px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px}
 .hint{font-size:15px;color:var(--sub);margin-top:8px}
+.pat{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.pat i{font:800 22px/1 ui-monospace,Menlo,monospace;font-style:normal;width:30px;height:40px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;border-bottom:3px solid var(--line)}
+.pat i.on{border-color:var(--red);color:var(--redd)}
+.type+.hint+.row .idk{margin-top:6px}
 
 .fb{border-radius:22px;padding:20px 22px;margin-top:16px}
 .fb.ok{background:var(--okbg)}

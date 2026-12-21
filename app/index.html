@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>말문 영어 단어</title>
-<meta name="claude:search" content="말문은 영어 단어 300개를 예문 빈칸 채우기로 익히는 학습 앱입니다. 새 단어를 문맥으로 추측하고, 해석 있는 빈칸, 문맥만 보는 빈칸, 듣기, 직접 쓰기 문제를 풀며 간격 반복으로 복습하고 오답노트와 단어장으로 진도를 확인합니다. 토마토색 상단 띠와 남색 카드로 된 모바일 앱 같은 화면이며, 영단어장이나 단어 암기 앱, 플래시카드와 비슷합니다.">
+<meta name="claude:search" content="말문은 영어 단어 300개를 예문 빈칸 채우기로 익히는 학습 앱입니다. 새 단어를 문맥으로 추측하고, 해석 있는 빈칸, 문맥만 보는 빈칸, 듣기, 직접 쓰기 문제를 풀며(쓰기만 하는 방식도 선택 가능) 간격 반복으로 복습하고 오답노트와 단어장으로 진도를 확인합니다. 토마토색 상단 띠와 남색 카드로 된 모바일 앱 같은 화면이며, 영단어장이나 단어 암기 앱, 플래시카드와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -83,6 +83,22 @@
       </table></div>
       <p>복습마다 예문 1과 예문 2를 번갈아 내서 한 문장을 통째로 외우지 않게 합니다. 빈칸 보기는 모두 정답과 같은 품사라서 문법만 보고 찍을 수 없어요. 직접 쓰는 문제에서는 문장 속 형태(decided)와 원형(decide) 모두 정답입니다.</p>
 
+      <h2>직접 쓰기: 고르지 않고 써서 답해요</h2>
+      <p>홈의 "답하는 방식"에서 "직접 쓰기"를 고르면, 처음 보는 단어를 문맥으로 추측할 때만 한 번 고르고 나머지는 모두 직접 씁니다.</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>단계</th><th>문제</th></tr></thead>
+        <tbody>
+          <tr><td>처음 만남</td><td>문맥으로 추측하기 (고르기)</td></tr>
+          <tr><td>처음 1</td><td>빈칸 쓰기: 예문 2 + 해석</td></tr>
+          <tr><td>처음 2</td><td>문맥만 보고 쓰기: 예문 1, 해석 없음</td></tr>
+          <tr><td>복습 1회</td><td>문맥만 보고 쓰기</td></tr>
+          <tr><td>복습 2회</td><td>문장 듣고 쓰기</td></tr>
+          <tr><td>복습 3회</td><td>뜻 보고 철자 쓰기</td></tr>
+          <tr><td>복습 4회~</td><td>빈칸 쓰기, 문맥만 보고 쓰기, 듣고 쓰기, 철자 쓰기, 따라 말하기 순환</td></tr>
+        </tbody>
+      </table></div>
+      <p>쓰는 문제에는 글자 수만큼 칸이 나오고 첫 글자가 보입니다. "힌트"를 누를 때마다 한 글자씩 더 열리지만, 힌트를 쓰면 맞혀도 "어려움"으로 기록되어 복습이 빨리 돌아옵니다. 오타 1개(5글자 이상)는 정답으로 인정하되 "어려움"으로 기록하고 틀린 글자를 표시합니다. "고르기 + 쓰기 섞기"에서도 복습이 쌓이면 문장 듣고 쓰기가 나옵니다.</p>
+
       <h2>단어 카드로 배우기 (선택)</h2>
       <div class="scroll"><table class="stack">
         <thead><tr><th>단계</th><th>문제</th><th>훈련하는 것</th></tr></thead>
@@ -104,7 +120,7 @@
         <tbody>
           <tr><td>쉬움</td><td>보기 문제 4초, 쓰기 문제 8초 안에 정답</td><td>간격 × 기억력 지수 × 1.3, 지수 +0.15</td></tr>
           <tr><td>보통</td><td>제한 시간 안에 정답</td><td>간격 × 기억력 지수 (처음 2.5)</td></tr>
-          <tr><td>어려움</td><td>오래 걸린 정답, 또는 오타 1개</td><td>간격 × 1.2, 지수 −0.15</td></tr>
+          <tr><td>어려움</td><td>오래 걸린 정답, 오타 1개, 또는 글자 힌트를 쓴 정답</td><td>간격 × 1.2, 지수 −0.15</td></tr>
           <tr><td>틀림</td><td>오답이나 "모르겠어요"</td><td>오늘 다시 학습 → 내일 복습, 지수 −0.2</td></tr>
         </tbody>
       </table></div>

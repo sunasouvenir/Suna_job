@@ -17,7 +17,7 @@ const lvName = n => (LV.find(l => l.lv === n) || LV[0]).name;
 // ── 상태
 const STAGES = ['새 단어', '학습 중', '익숙해짐', '장기 기억'];
 const SCOL = ['var(--line)', 'var(--sun)', 'var(--red)', '#2f6fdb'];
-const fresh = () => ({ v: 1, style: 'sent', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0 });
+const fresh = () => ({ v: 1, style: 'sent', answer: 'mix', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0 });
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) S = Object.assign(fresh(), j); } catch (e) {}
 
@@ -100,12 +100,22 @@ function grade(c, g) {
 // 문장 방식: (추측) → 빈칸(해석 있음) → 빈칸(문맥만) → 문장 듣고 빈칸 → 빈칸 쓰기 → 빈칸 쓰기(문맥만)
 function qtype(c) {
   let t;
+  if (S.answer === 'write') {
+    // 직접 쓰기: 모든 문제를 입력으로 (처음 만나는 추측만 고르기)
+    if (c.st === 'learn') return S.style === 'sent' ? (c.step === 0 ? 'clozeType' : 'clozeTypeBare') : (c.step === 0 ? 'spell' : 'clozeType');
+    const ladder = S.style === 'sent' ? ['clozeTypeBare', 'listenType', 'spell', 'clozeType'] : ['listenType', 'clozeType', 'spell', 'clozeTypeBare'];
+    if (c.reps < 4) t = ladder[c.reps];
+    else { const cyc = ['clozeTypeBare', 'listenType', 'clozeType', 'spell']; if (dict) cyc.push('speak'); t = cyc[c.reps % cyc.length]; }
+    if (t === 'listenType' && !canSpeak()) t = 'clozeTypeBare';
+    return t;
+  }
   if (S.style === 'sent') {
     if (c.st === 'learn') return c.step === 0 ? 'cloze' : 'clozeBare';
     const ladder = ['clozeBare', 'listenSent', 'clozeType', 'clozeTypeBare'];
     if (c.reps < 4) t = ladder[c.reps];
-    else { const cyc = ['clozeTypeBare', 'listenSent', 'clozeBare', 'clozeType']; if (dict) cyc.push('speak'); t = cyc[c.reps % cyc.length]; }
+    else { const cyc = ['clozeTypeBare', 'listenSent', 'clozeBare', 'listenType', 'clozeType']; if (dict) cyc.push('speak'); t = cyc[c.reps % cyc.length]; }
     if (t === 'listenSent' && !canSpeak()) t = 'clozeBare';
+    if (t === 'listenType' && !canSpeak()) t = 'clozeTypeBare';
     return t;
   }
   if (c.st === 'learn') return c.step === 0 ? 'meaning' : 'word';
@@ -122,9 +132,9 @@ function sentIdx(c, t) {
   if (c.st === 'learn') return c.step === 0 ? 1 : 0;
   return (c.reps + 1) % 2;
 }
-const QNAME = { guess: '문맥으로 추측하기', meaning: '뜻 고르기', word: '단어 고르기', listen: '듣고 뜻 고르기', cloze: '빈칸 고르기', clozeBare: '문맥만 보고 고르기', listenSent: '문장 듣고 빈칸 고르기', spell: '철자 쓰기', clozeType: '빈칸 쓰기', clozeTypeBare: '문맥만 보고 쓰기', speak: '따라 말하기' };
-const CLOZE = ['guess', 'cloze', 'clozeBare', 'listenSent', 'clozeType', 'clozeTypeBare'];
-const BARE = ['clozeBare', 'clozeTypeBare', 'listenSent'];
+const QNAME = { guess: '문맥으로 추측하기', meaning: '뜻 고르기', word: '단어 고르기', listen: '듣고 뜻 고르기', cloze: '빈칸 고르기', clozeBare: '문맥만 보고 고르기', listenSent: '문장 듣고 빈칸 고르기', spell: '철자 쓰기', clozeType: '빈칸 쓰기', clozeTypeBare: '문맥만 보고 쓰기', listenType: '문장 듣고 쓰기', speak: '따라 말하기' };
+const CLOZE = ['guess', 'cloze', 'clozeBare', 'listenSent', 'clozeType', 'clozeTypeBare', 'listenType'];
+const BARE = ['clozeBare', 'clozeTypeBare', 'listenSent', 'listenType'];
 
 // ── 보기 만들기: 정답률이 높을수록 헷갈리는 보기
 const sim = (a, b) => (a[0] === b[0] ? 2 : 0) + (a.slice(-3) === b.slice(-3) ? 2 : 0) - Math.abs(a.length - b.length) * .3;
@@ -249,6 +259,10 @@ function home() {
         <button class="chip" data-style="sent" aria-pressed="${S.style === 'sent'}">문장으로 배우기</button>
         <button class="chip" data-style="card" aria-pressed="${S.style !== 'sent'}">단어 카드로 배우기</button></div>
         <p class="note">${S.style === 'sent' ? '새 단어를 예문 빈칸에서 먼저 추측하고, 단어마다 예문 두 개로 빈칸 채우기를 하며 익혀요.' : '뜻과 예문 카드를 먼저 보고, 뜻·단어 고르기와 철자 쓰기로 익혀요.'}</p></div>
+      <div class="card"><h3>답하는 방식</h3><div class="row">
+        <button class="chip" data-answer="mix" aria-pressed="${S.answer !== 'write'}">고르기 + 쓰기 섞기</button>
+        <button class="chip" data-answer="write" aria-pressed="${S.answer === 'write'}">직접 쓰기</button></div>
+        <p class="note">${S.answer === 'write' ? '처음 보는 단어를 추측할 때만 고르고, 나머지는 모두 직접 써요. 글자 칸 힌트를 열 수 있지만 쓰면 복습이 빨리 돌아와요.' : '처음에는 보기에서 고르고, 복습이 쌓이면 직접 쓰는 문제로 바뀌어요.'}</p></div>
       <div class="card"><h3>하루 새 단어 목표</h3><div class="row">${goalChips}</div></div>
       <div class="card"><h3>복습 예보</h3><div class="fc">${fc.map(f => `<div><em>${f.n}</em><i style="height:${f.n / mx * 80}%"></i>${f.l}</div>`).join('')}</div></div>
       <div class="card"><h3>암기 단계</h3>
@@ -327,6 +341,8 @@ function frame(inner) {
     <div class="top"><button class="x" data-quit aria-label="그만하기">✕</button><div class="bar"><i style="width:${pct}%"></i></div><span class="meta">${s.i}/${s.q.length}</span></div>
     ${inner}</div>`;
 }
+// 글자 칸: 처음 n글자만 보이고 나머지는 밑줄
+const pattern = (w, n) => [...w].map((ch, i) => `<i${i < n ? ' class="on"' : ''}>${i < n ? esc(ch) : ''}</i>`).join('');
 // 단어 카드: 단어·뜻·예문 두 개·팁
 const wordCard = x => `<div class="word">${esc(x.w)}</div>
   <div class="meta">${esc(x.pos)} · ${x.lv}레벨</div>
@@ -345,7 +361,7 @@ function step() {
   const s = sess;
   if (s.i >= s.q.length) return finish();
   const it = s.q[s.i], x = byW[it.w];
-  s.answered = false; s.t0 = performance.now(); s.cur = it; s.x = x; s.opts = [];
+  s.answered = false; s.t0 = performance.now(); s.cur = it; s.x = x; s.opts = []; s.hints = 0; s.target = '';
   let t;
   if (it.intro) {
     if (S.style !== 'sent' || S.cards[x.w]) {
@@ -358,7 +374,8 @@ function step() {
     t = 'guess';
   } else {
     const c = S.cards[x.w];
-    t = it.p ? (S.style === 'sent' ? (s.seen.has(x.w) ? 'clozeType' : 'cloze') : (s.seen.has(x.w) ? 'spell' : 'word')) : qtype(c);
+    const again = s.seen.has(x.w);
+    t = it.p ? (S.answer === 'write' ? (again ? 'clozeTypeBare' : (S.style === 'sent' ? 'clozeType' : 'spell')) : S.style === 'sent' ? (again ? 'clozeType' : 'cloze') : (again ? 'spell' : 'word')) : qtype(c);
     if (it.force) t = it.force;
   }
   const c = S.cards[x.w];
@@ -374,20 +391,23 @@ function step() {
     const prompt = t === 'meaning' ? `<div class="word">${esc(x.w)}</div><div class="meta">${esc(x.pos)} · 알맞은 뜻을 고르세요</div><div class="row" style="margin-top:10px">${spkBtn(x.w)}</div>`
       : t === 'word' ? `<div class="ko">${esc(x.ko)}</div><div class="meta">${esc(x.pos)} · 이 뜻의 영어 단어를 고르세요</div>`
       : t === 'listen' ? `<button class="spk huge" data-say="${esc(x.w)}" aria-label="다시 듣기">${ICON}</button><div class="meta" style="text-align:center">단어를 듣고 뜻을 고르세요 · 버튼을 누르면 다시 들려요</div>`
-      : t === 'guess' ? `${blankP}<div class="meta">${esc(sent.ko)}</div><div class="hint">처음 만나는 단어예요. 해석을 보고 빈칸에 들어갈 단어를 추측해 보세요. 아는 단어부터 지워 가면 쉬워요.</div>`
+      : t === 'guess' ? `${blankP}<div class="meta">${esc(sent.ko)}</div><div class="hint">처음 만나는 단어예요. 해석을 보고 빈칸에 들어갈 단어를 추측해 보세요. 아는 단어부터 지워 가면 쉬워요.${S.answer === 'write' ? ' 처음 한 번만 고르고, 다음부터는 직접 써요.' : ''}</div>`
       : t === 'cloze' ? `${blankP}<div class="meta">${esc(sent.ko)}</div><div class="hint">빈칸에 들어갈 단어 (보기는 원형)</div>`
       : t === 'clozeBare' ? `${blankP}<div class="hint">해석 없이 문맥만 보고 고르세요 (보기는 원형)</div>`
       : `<button class="spk huge" data-say="${esc(plain(sent))}" aria-label="문장 다시 듣기">${ICON}</button>${blankP}<div class="hint">문장을 듣고 빈칸에 들린 단어를 고르세요 (보기는 원형)</div>`;
     body = `${prompt}<div class="opts">${opts.map((o, i) => `<button class="opt" data-oi="${i}"><kbd>${i + 1}</kbd>${esc(isKo ? o.ko : o.w)}</button>`).join('')}</div>
       <button class="idk" data-oi="-1">모르겠어요</button>`;
-  } else if (t === 'spell' || t === 'clozeType' || t === 'clozeTypeBare') {
-    const target = t === 'spell' ? x.w : form(sent);
+  } else if (['spell', 'clozeType', 'clozeTypeBare', 'listenType'].includes(t)) {
+    const target = (t === 'spell' ? x.w : form(sent)).toLowerCase();
+    s.target = target; s.hints = 1;
     const prompt = t === 'spell' ? `<div class="ko">${esc(x.ko)}</div><div class="meta">${esc(x.pos)} · 영어로 쓰세요</div>`
       : t === 'clozeType' ? `${blankP}<div class="meta">${esc(sent.ko)}</div>`
+      : t === 'listenType' ? `<button class="spk huge" data-say="${esc(plain(sent))}" aria-label="문장 다시 듣기">${ICON}</button>${blankP}<div class="meta">문장을 듣고 빈칸에 들린 단어를 쓰세요</div>`
       : `${blankP}<div class="meta">${esc(x.pos)} · 해석 없이 문맥만 보고 쓰세요</div>`;
-    body = `${prompt}<form class="type" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 입력" placeholder="${esc(target[0].toLowerCase())}…"><button class="btn sm">확인</button></form>
-      <div class="hint">${esc(target[0].toLowerCase())}로 시작하는 ${target.length}글자${t !== 'spell' ? ' · 원형으로 써도 정답' : ''}</div>
-      <button class="idk" data-idk>모르겠어요</button>`;
+    body = `${prompt}<div class="pat" id="pat" aria-label="글자 수 힌트">${pattern(target, 1)}</div>
+      <form class="type" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 입력" placeholder="여기에 쓰세요"><button class="btn sm">확인</button></form>
+      <div class="hint">${target.length}글자${t !== 'spell' ? ' · 원형으로 써도 정답' : ''} · 엔터로 제출</div>
+      <div class="row"><button class="idk" data-hint>힌트: 한 글자 더 보기</button><button class="idk" data-idk>모르겠어요</button></div>`;
   } else if (t === 'speak') {
     s.heard = ''; s.partial = '';
     body = `<p class="sent">${marked(sent)}</p><div class="meta">${esc(sent.ko)}</div>
@@ -398,7 +418,7 @@ function step() {
   }
   frame(`<div class="q">${label}${body}</div><div id="fb"></div>`);
   if (t === 'listen') speak(x.w);
-  if (t === 'listenSent') speak(plain(sent));
+  if (t === 'listenSent' || t === 'listenType') speak(plain(sent));
   const ti = $('#ti'); if (ti) ti.focus();
 }
 
@@ -421,9 +441,10 @@ function answer(ok, info = {}) {
     if (canSpeak()) speak(x.w);
     return;
   }
-  const typing = ['spell', 'clozeType', 'clozeTypeBare', 'speak'].includes(s.type);
+  const typing = ['spell', 'clozeType', 'clozeTypeBare', 'listenType', 'speak'].includes(s.type);
+  const hinted = typing && s.hints > 1;
   let g = 0;
-  if (ok) { g = info.near ? 1 : sec <= (typing ? 8 : 4) ? 3 : sec <= (typing ? 20 : 10) ? 2 : 1; if (s.type === 'speak' || s.type === 'listenSent') g = Math.max(2, g); }
+  if (ok) { g = info.near ? 1 : sec <= (typing ? 8 : 4) ? 3 : sec <= (typing ? 20 : 10) ? 2 : 1; if (s.type === 'speak' || s.type === 'listenSent') g = Math.max(2, g); if (hinted) g = 1; }
   let res;
   if (s.cur.p) res = { again: !ok, text: ok ? '연습 정답 (복습 일정은 그대로예요)' : '이 연습에서 다시 나와요' };
   else {
@@ -451,7 +472,7 @@ function feedback(ok, g, info, res) {
   const other = x.ss.find(o => o !== sent);
   let h;
   if (ok) {
-    const why = info.near ? '정답이지만 오타가 있어요' : g === 3 ? '빠르게 맞혔어요' : g === 1 ? '정답! 조금 오래 걸렸어요' : '정답!';
+    const why = info.near ? '정답이지만 오타가 있어요' : s.hints > 1 && s.type !== 'speak' && s.target ? `정답! 힌트 ${s.hints - 1}개를 써서 조금 일찍 다시 나와요` : g === 3 ? '빠르게 맞혔어요' : g === 1 ? '정답! 조금 오래 걸렸어요' : '정답!';
     h = `<div class="fb ok"><h3>${why}</h3>
       <p><b>${esc(x.w)}</b> · ${esc(x.pos)} · ${esc(x.ko)}</p>
       ${info.near ? `<p class="diff">${diffHtml(diff(info.typed, info.target).ops)}</p>` : ''}
@@ -569,6 +590,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.say) return speak(b.dataset.say);
+  if (b.dataset.answer) { S.answer = b.dataset.answer; save(); return home(); }
   if (b.dataset.style) { S.style = b.dataset.style; save(); return home(); }
   if (b.dataset.goal) { S.goal = +b.dataset.goal; save(); return home(); }
   if (b.dataset.lv != null) { lf.lv = +b.dataset.lv; return listView(); }
@@ -577,6 +599,12 @@ document.addEventListener('click', e => {
   if (b.dataset.pi != null && pt) return placeAnswer(+b.dataset.pi);
   if (b.dataset.oi != null && sess && !sess.answered) { const k = +b.dataset.oi; const ch = k >= 0 ? sess.opts[k] : null; return answer(ch === sess.x, { chosen: ch && ch !== sess.x ? ch : null }); }
   if (b.hasAttribute('data-idk') && sess && !sess.answered) return answer(false, {});
+  if (b.hasAttribute('data-hint') && sess && !sess.answered) {
+    if (sess.hints < sess.target.length - 1) sess.hints++;
+    $('#pat').innerHTML = pattern(sess.target, sess.hints);
+    if (sess.hints >= sess.target.length - 1) b.disabled = true;
+    return $('#ti').focus();
+  }
   if (b.hasAttribute('data-skip') && sess) { if (dict) dict.stop().catch(() => {}); sess.q[sess.i].force = S.style === 'sent' ? 'clozeType' : 'spell'; return step(); }
   switch (b.id) {
     case 'b-place': return startPlace();

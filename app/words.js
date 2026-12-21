@@ -1,0 +1,116 @@
+// 말문 단어 데이터
+// lv: 1 기초 · 2 초급 · 3 중급 · 4 중상급(수능) · 5 상급(토익·토플) · 6 고급
+// ex: 예문. *별표* 안이 빈칸 문제에서 가려지는 부분입니다.
+// tip: 틀렸을 때 보여주는 기억 팁·용법·혼동 주의
+window.LEVELS = [
+  { lv: 1, name: '기초', desc: '일상 회화의 뼈대가 되는 단어' },
+  { lv: 2, name: '초급', desc: '중학교 수준, 자주 쓰는 동사·형용사' },
+  { lv: 3, name: '중급', desc: '고등학교 수준, 글과 대화에 두루' },
+  { lv: 4, name: '중상급', desc: '수능 빈출, 추상적인 개념' },
+  { lv: 5, name: '상급', desc: '토익·토플, 업무와 학술' },
+  { lv: 6, name: '고급', desc: '원어민이 글에서 쓰는 어휘' }
+];
+
+window.WORDS = [
+  // ── 1 기초
+  { w: 'borrow', lv: 1, pos: '동사', ko: '빌리다', ex: 'Can I *borrow* your pen?', exKo: '펜 좀 빌려도 될까요?', tip: 'borrow는 "빌려 오다", lend는 "빌려 주다". 방향이 반대예요.' },
+  { w: 'decide', lv: 1, pos: '동사', ko: '결정하다', ex: 'We *decided* to stay home.', exKo: '우리는 집에 있기로 결정했다.', tip: 'decide to + 동사원형. 명사는 decision(결정).' },
+  { w: 'early', lv: 1, pos: '형용사·부사', ko: '이른, 일찍', ex: 'I woke up *early* today.', exKo: '나는 오늘 일찍 일어났다.', tip: '반대말은 late(늦은, 늦게).' },
+  { w: 'invite', lv: 1, pos: '동사', ko: '초대하다', ex: 'She *invited* me to her party.', exKo: '그녀는 나를 파티에 초대했다.', tip: '명사 invitation은 초대, 초대장.' },
+  { w: 'quiet', lv: 1, pos: '형용사', ko: '조용한', ex: 'Please be *quiet* in the library.', exKo: '도서관에서는 조용히 해 주세요.', tip: 'quite(꽤)와 철자 혼동 주의. quiet는 e가 뒤에 와요.' },
+  { w: 'remember', lv: 1, pos: '동사', ko: '기억하다', ex: 'I *remember* his name.', exKo: '나는 그의 이름을 기억한다.', tip: 'remember to ~(할 것을 기억하다) vs remember ~ing(한 것을 기억하다).' },
+  { w: 'strange', lv: 1, pos: '형용사', ko: '이상한, 낯선', ex: 'I heard a *strange* noise.', exKo: '나는 이상한 소리를 들었다.', tip: 'stranger는 "낯선 사람".' },
+  { w: 'hungry', lv: 1, pos: '형용사', ko: '배고픈', ex: "I'm so *hungry*.", exKo: '나 너무 배고파.', tip: 'hunger(배고픔) + y. angry(화난)와 헷갈리지 마세요.' },
+  { w: 'travel', lv: 1, pos: '동사', ko: '여행하다', ex: 'They *travel* every summer.', exKo: '그들은 매년 여름 여행한다.', tip: 'trip은 짧은 여행 한 번, travel은 여행하는 일 전반.' },
+  { w: 'enough', lv: 1, pos: '형용사', ko: '충분한', ex: 'We have *enough* time.', exKo: '우리는 시간이 충분하다.', tip: '형용사를 꾸밀 땐 뒤에 붙어요: old enough(충분히 나이 든).' },
+  { w: 'forget', lv: 1, pos: '동사', ko: '잊다', ex: "Don't *forget* your umbrella.", exKo: '우산 잊지 마.', tip: '과거형 forgot, 과거분사 forgotten.' },
+  { w: 'heavy', lv: 1, pos: '형용사', ko: '무거운', ex: 'This box is too *heavy*.', exKo: '이 상자는 너무 무겁다.', tip: 'heavy rain(폭우)처럼 "심한"이라는 뜻도 있어요.' },
+  { w: 'worry', lv: 1, pos: '동사', ko: '걱정하다', ex: "Don't *worry* about it.", exKo: '그건 걱정하지 마.', tip: 'worry about ~ : ~에 대해 걱정하다.' },
+  { w: 'famous', lv: 1, pos: '형용사', ko: '유명한', ex: 'Paris is *famous* for the Eiffel Tower.', exKo: '파리는 에펠탑으로 유명하다.', tip: 'be famous for ~ : ~로 유명하다.' },
+  { w: 'practice', lv: 1, pos: '동사', ko: '연습하다', ex: 'I *practice* the piano every day.', exKo: '나는 매일 피아노를 연습한다.', tip: '명사로도 쓰여요: Practice makes perfect.' },
+
+  // ── 2 초급
+  { w: 'avoid', lv: 2, pos: '동사', ko: '피하다', ex: 'Try to *avoid* sugary drinks.', exKo: '단 음료는 피하도록 해.', tip: 'avoid 뒤에는 -ing: avoid eating (O), avoid to eat (X).' },
+  { w: 'prepare', lv: 2, pos: '동사', ko: '준비하다', ex: 'She is *preparing* dinner.', exKo: '그녀는 저녁을 준비하고 있다.', tip: 'prepare for ~ : ~에 대비하다.' },
+  { w: 'allow', lv: 2, pos: '동사', ko: '허락하다', ex: 'My parents *allowed* me to go.', exKo: '부모님이 내가 가는 것을 허락했다.', tip: 'allow A to B : A가 B하도록 허락하다.' },
+  { w: 'compare', lv: 2, pos: '동사', ko: '비교하다', ex: '*Compare* the two prices.', exKo: '두 가격을 비교해 봐.', tip: 'compare A with B. 명사는 comparison.' },
+  { w: 'explain', lv: 2, pos: '동사', ko: '설명하다', ex: 'Can you *explain* this word?', exKo: '이 단어 설명해 줄 수 있어?', tip: 'explain it to me (O), explain me (X).' },
+  { w: 'improve', lv: 2, pos: '동사', ko: '향상시키다, 나아지다', ex: 'Your English has *improved* a lot.', exKo: '네 영어 실력이 많이 늘었다.', tip: '명사는 improvement(향상).' },
+  { w: 'nervous', lv: 2, pos: '형용사', ko: '긴장한, 불안한', ex: 'I get *nervous* before exams.', exKo: '나는 시험 전에 긴장한다.', tip: 'nerve(신경) + ous. 신경이 곤두선 상태.' },
+  { w: 'opinion', lv: 2, pos: '명사', ko: '의견', ex: "In my *opinion*, it's too expensive.", exKo: '내 생각에는 그건 너무 비싸다.', tip: 'In my opinion = 내 생각에는.' },
+  { w: 'crowded', lv: 2, pos: '형용사', ko: '붐비는', ex: 'The subway was *crowded*.', exKo: '지하철이 붐볐다.', tip: 'crowd(군중) + ed. 사람이 꽉 찬 상태.' },
+  { w: 'receive', lv: 2, pos: '동사', ko: '받다', ex: 'I *received* your email.', exKo: '네 이메일 받았어.', tip: 'c 뒤에서는 ei: rec-EI-ve. receipt(영수증)도 같은 뿌리.' },
+  { w: 'suggest', lv: 2, pos: '동사', ko: '제안하다', ex: 'I *suggest* we leave now.', exKo: '지금 떠나는 게 좋겠어.', tip: 'suggest 뒤에는 -ing나 that절. suggest to do (X).' },
+  { w: 'patient', lv: 2, pos: '형용사', ko: '참을성 있는', ex: 'Be *patient* with children.', exKo: '아이들에게는 참을성을 가져.', tip: '명사로는 "환자". 명사 patience는 "인내심".' },
+  { w: 'attend', lv: 2, pos: '동사', ko: '참석하다', ex: 'Did you *attend* the meeting?', exKo: '그 회의에 참석했니?', tip: 'attend 뒤에 바로 목적어: attend the class (O), attend to the class (X).' },
+  { w: 'recently', lv: 2, pos: '부사', ko: '최근에', ex: 'I *recently* moved to Seoul.', exKo: '나는 최근에 서울로 이사했다.', tip: 'recent(최근의) + ly.' },
+  { w: 'expect', lv: 2, pos: '동사', ko: '기대하다, 예상하다', ex: "I didn't *expect* to see you here.", exKo: '여기서 널 볼 줄은 몰랐어.', tip: '좋은 일뿐 아니라 "예상하다"에도 써요.' },
+
+  // ── 3 중급
+  { w: 'consider', lv: 3, pos: '동사', ko: '고려하다, 여기다', ex: 'Please *consider* my offer.', exKo: '제 제안을 고려해 주세요.', tip: 'consider ~ing / consider A (as) B = A를 B로 여기다.' },
+  { w: 'require', lv: 3, pos: '동사', ko: '필요로 하다, 요구하다', ex: 'This job *requires* experience.', exKo: '이 일은 경험이 필요하다.', tip: '명사는 requirement(요건).' },
+  { w: 'provide', lv: 3, pos: '동사', ko: '제공하다', ex: 'The hotel *provides* free breakfast.', exKo: '그 호텔은 무료 아침을 제공한다.', tip: 'provide A with B = A에게 B를 제공하다.' },
+  { w: 'achieve', lv: 3, pos: '동사', ko: '달성하다', ex: 'She *achieved* her goal.', exKo: '그녀는 목표를 달성했다.', tip: '명사는 achievement(성취). 철자는 i가 e보다 먼저: ach-IE-ve.' },
+  { w: 'obvious', lv: 3, pos: '형용사', ko: '명백한', ex: 'The answer is *obvious*.', exKo: '답은 뻔하다.', tip: 'obviously = 분명히, 당연히.' },
+  { w: 'reduce', lv: 3, pos: '동사', ko: '줄이다', ex: 'We need to *reduce* costs.', exKo: '비용을 줄여야 한다.', tip: 're(다시, 뒤로) + duce(이끌다) → 뒤로 끌어 줄이다.' },
+  { w: 'generous', lv: 3, pos: '형용사', ko: '너그러운, 후한', ex: 'He is *generous* with his time.', exKo: '그는 자기 시간을 아낌없이 내준다.', tip: '돈·시간·마음을 아끼지 않을 때 써요.' },
+  { w: 'available', lv: 3, pos: '형용사', ko: '이용 가능한, 시간이 되는', ex: 'Are you *available* tomorrow?', exKo: '내일 시간 되세요?', tip: '사람에게 쓰면 "시간이 되는", 물건에 쓰면 "구할 수 있는".' },
+  { w: 'convince', lv: 3, pos: '동사', ko: '설득하다, 확신시키다', ex: 'She *convinced* me to join.', exKo: '그녀는 나를 설득해 함께하게 했다.', tip: 'convince A to B / be convinced that ~(~라고 확신하다).' },
+  { w: 'involve', lv: 3, pos: '동사', ko: '포함하다, 관련시키다', ex: 'The job *involves* a lot of travel.', exKo: '그 일은 출장이 많다.', tip: 'be involved in ~ : ~에 관여하다.' },
+  { w: 'rely', lv: 3, pos: '동사', ko: '의지하다', ex: 'You can *rely* on me.', exKo: '나한테 의지해도 돼.', tip: '항상 rely on ~. 형용사 reliable은 "믿을 만한".' },
+  { w: 'frequent', lv: 3, pos: '형용사', ko: '잦은, 빈번한', ex: 'She is a *frequent* visitor.', exKo: '그녀는 자주 오는 손님이다.', tip: 'frequently = 자주. frequency = 빈도.' },
+  { w: 'efficient', lv: 3, pos: '형용사', ko: '효율적인', ex: 'This method is more *efficient*.', exKo: '이 방법이 더 효율적이다.', tip: 'effective(효과적인)와 구별: 효율은 적은 낭비, 효과는 좋은 결과.' },
+  { w: 'approach', lv: 3, pos: '명사·동사', ko: '접근법, 다가가다', ex: 'We need a new *approach*.', exKo: '우리에겐 새로운 접근법이 필요하다.', tip: '동사일 때 to 없이: approach the door (O), approach to the door (X).' },
+  { w: 'otherwise', lv: 3, pos: '부사', ko: '그렇지 않으면', ex: "Hurry, *otherwise* you'll be late.", exKo: '서둘러, 그렇지 않으면 늦을 거야.', tip: '"다른 방식으로"라는 뜻도 있어요.' },
+
+  // ── 4 중상급
+  { w: 'reluctant', lv: 4, pos: '형용사', ko: '꺼리는, 마지못한', ex: 'He was *reluctant* to admit his mistake.', exKo: '그는 실수를 인정하기를 꺼렸다.', tip: 'be reluctant to ~ : ~하기를 꺼리다.' },
+  { w: 'inevitable', lv: 4, pos: '형용사', ko: '피할 수 없는', ex: 'Change is *inevitable*.', exKo: '변화는 피할 수 없다.', tip: 'in(부정) + evitable(피할 수 있는).' },
+  { w: 'perceive', lv: 4, pos: '동사', ko: '인지하다, 여기다', ex: 'How do others *perceive* you?', exKo: '다른 사람들은 너를 어떻게 보니?', tip: '명사 perception(인식). 철자는 c 뒤라서 ei.' },
+  { w: 'sufficient', lv: 4, pos: '형용사', ko: '충분한, 족한(격식)', ex: "We don't have *sufficient* evidence.", exKo: '우리는 충분한 증거가 없다.', tip: 'enough의 격식 있는 말. 반대는 insufficient.' },
+  { w: 'deliberate', lv: 4, pos: '형용사', ko: '고의의, 신중한', ex: 'It was a *deliberate* choice.', exKo: '그것은 의도적인 선택이었다.', tip: 'deliberately = 일부러.' },
+  { w: 'abandon', lv: 4, pos: '동사', ko: '버리다, 포기하다', ex: 'They *abandoned* the plan.', exKo: '그들은 그 계획을 포기했다.', tip: '사람·장소·계획 모두에 써요: abandon a pet(반려동물을 버리다).' },
+  { w: 'emerge', lv: 4, pos: '동사', ko: '나타나다, 드러나다', ex: 'New problems *emerged*.', exKo: '새로운 문제들이 나타났다.', tip: 'emergency(비상사태)와 같은 뿌리: 갑자기 떠오르는 것.' },
+  { w: 'contradict', lv: 4, pos: '동사', ko: '모순되다, 반박하다', ex: 'His actions *contradict* his words.', exKo: '그의 행동은 그의 말과 모순된다.', tip: 'contra(반대) + dict(말하다).' },
+  { w: 'vulnerable', lv: 4, pos: '형용사', ko: '취약한', ex: 'Children are *vulnerable* to the cold.', exKo: '아이들은 추위에 취약하다.', tip: 'be vulnerable to ~ : ~에 취약하다.' },
+  { w: 'substantial', lv: 4, pos: '형용사', ko: '상당한', ex: 'She received a *substantial* raise.', exKo: '그녀는 상당한 임금 인상을 받았다.', tip: 'substance(실체)에서 나와 "실속 있게 큰"이라는 느낌.' },
+  { w: 'interpret', lv: 4, pos: '동사', ko: '해석하다, 통역하다', ex: 'How do you *interpret* this poem?', exKo: '이 시를 어떻게 해석하니?', tip: 'interpreter = 통역사. translator는 번역가.' },
+  { w: 'comprehensive', lv: 4, pos: '형용사', ko: '포괄적인, 종합적인', ex: 'We offer *comprehensive* training.', exKo: '우리는 종합적인 교육을 제공한다.', tip: 'comprehensible(이해할 수 있는)과 헷갈리지 마세요.' },
+  { w: 'alleviate', lv: 4, pos: '동사', ko: '완화하다', ex: 'This medicine *alleviates* pain.', exKo: '이 약은 통증을 완화한다.', tip: '주로 고통·증상을 덜어줄 때 써요.' },
+  { w: 'consistent', lv: 4, pos: '형용사', ko: '일관된, 꾸준한', ex: 'Be *consistent* with your study.', exKo: '꾸준히 공부해라.', tip: 'be consistent with ~ : ~와 일치하다.' },
+  { w: 'ambiguous', lv: 4, pos: '형용사', ko: '모호한', ex: 'The instructions were *ambiguous*.', exKo: '설명이 모호했다.', tip: 'ambi(양쪽): 두 가지로 해석될 수 있는.' },
+
+  // ── 5 상급
+  { w: 'feasible', lv: 5, pos: '형용사', ko: '실현 가능한', ex: 'Is the plan *feasible*?', exKo: '그 계획이 실현 가능한가요?', tip: 'feasibility study = 타당성 조사.' },
+  { w: 'allocate', lv: 5, pos: '동사', ko: '할당하다, 배정하다', ex: 'We *allocated* funds for training.', exKo: '우리는 교육에 자금을 배정했다.', tip: 'allocate A to B. 명사는 allocation.' },
+  { w: 'implement', lv: 5, pos: '동사', ko: '시행하다, 실행하다', ex: 'The company *implemented* a new policy.', exKo: '회사는 새 정책을 시행했다.', tip: '계획·정책을 실제로 옮길 때. 명사로는 "도구".' },
+  { w: 'tentative', lv: 5, pos: '형용사', ko: '잠정적인', ex: 'We have a *tentative* schedule.', exKo: '잠정적인 일정이 있다.', tip: '아직 확정되지 않은 상태. tentatively = 잠정적으로.' },
+  { w: 'discrepancy', lv: 5, pos: '명사', ko: '불일치, 차이', ex: 'There is a *discrepancy* in the report.', exKo: '보고서에 불일치가 있다.', tip: '숫자나 기록이 서로 맞지 않을 때 써요.' },
+  { w: 'compelling', lv: 5, pos: '형용사', ko: '설득력 있는, 강렬한', ex: 'She made a *compelling* argument.', exKo: '그녀는 설득력 있는 주장을 했다.', tip: 'compel(강요하다) + ing: 끌려들 수밖에 없는.' },
+  { w: 'scrutinize', lv: 5, pos: '동사', ko: '면밀히 조사하다', ex: 'Investors *scrutinized* the contract.', exKo: '투자자들은 계약서를 면밀히 검토했다.', tip: '명사 scrutiny(정밀 조사).' },
+  { w: 'adhere', lv: 5, pos: '동사', ko: '고수하다, 준수하다', ex: 'Please *adhere* to the guidelines.', exKo: '지침을 준수해 주세요.', tip: '항상 adhere to ~. 원래 뜻은 "들러붙다".' },
+  { w: 'consolidate', lv: 5, pos: '동사', ko: '통합하다, 강화하다', ex: 'The two offices were *consolidated*.', exKo: '두 사무실이 통합되었다.', tip: 'con(함께) + solid(단단한): 합쳐서 단단하게.' },
+  { w: 'preliminary', lv: 5, pos: '형용사', ko: '예비의, 사전의', ex: 'The *preliminary* results look good.', exKo: '예비 결과가 좋아 보인다.', tip: 'pre(앞) + limin(문턱): 본격적인 단계 이전.' },
+  { w: 'incentive', lv: 5, pos: '명사', ko: '장려책, 동기', ex: 'Bonuses are an *incentive* to work harder.', exKo: '보너스는 더 열심히 일하게 하는 동기다.', tip: 'an incentive to ~ / for ~.' },
+  { w: 'viable', lv: 5, pos: '형용사', ko: '실행 가능한, 생존 가능한', ex: 'Solar power is a *viable* option.', exKo: '태양광은 실행 가능한 선택지다.', tip: 'feasible과 비슷. vi-는 "생명"(vital과 같은 뿌리).' },
+  { w: 'mitigate', lv: 5, pos: '동사', ko: '완화하다, 경감하다', ex: 'Trees help *mitigate* flooding.', exKo: '나무는 홍수 피해를 줄이는 데 도움이 된다.', tip: 'alleviate는 고통, mitigate는 위험·피해를 줄일 때 주로 써요.' },
+  { w: 'procure', lv: 5, pos: '동사', ko: '조달하다, 입수하다', ex: 'We *procured* the materials from abroad.', exKo: '우리는 해외에서 자재를 조달했다.', tip: '명사 procurement(조달). 업무 영어에 자주 나와요.' },
+  { w: 'revenue', lv: 5, pos: '명사', ko: '수익, 수입', ex: '*Revenue* rose by 10% this year.', exKo: '올해 수익이 10% 증가했다.', tip: 'profit(이익)은 수익에서 비용을 뺀 것.' },
+
+  // ── 6 고급
+  { w: 'ubiquitous', lv: 6, pos: '형용사', ko: '어디에나 있는', ex: 'Smartphones are *ubiquitous* today.', exKo: '오늘날 스마트폰은 어디에나 있다.', tip: '라틴어 ubique(어디에나)에서 왔어요.' },
+  { w: 'meticulous', lv: 6, pos: '형용사', ko: '꼼꼼한, 세심한', ex: 'She is *meticulous* about details.', exKo: '그녀는 세부 사항에 매우 꼼꼼하다.', tip: 'careful보다 훨씬 강한 말이에요.' },
+  { w: 'candid', lv: 6, pos: '형용사', ko: '솔직한', ex: 'Thank you for your *candid* feedback.', exKo: '솔직한 피드백 감사합니다.', tip: 'candid photo = 꾸미지 않고 자연스럽게 찍은 사진.' },
+  { w: 'pragmatic', lv: 6, pos: '형용사', ko: '실용적인', ex: 'We need a *pragmatic* solution.', exKo: '우리는 실용적인 해결책이 필요하다.', tip: '이상보다 현실을 따질 때. practical과 비슷.' },
+  { w: 'eloquent', lv: 6, pos: '형용사', ko: '유창한, 설득력 있게 말하는', ex: 'He gave an *eloquent* speech.', exKo: '그는 유창한 연설을 했다.', tip: 'e(밖으로) + loqu(말하다): 말이 술술 나오는.' },
+  { w: 'ephemeral', lv: 6, pos: '형용사', ko: '덧없는, 순식간의', ex: 'Fame can be *ephemeral*.', exKo: '명성은 덧없을 수 있다.', tip: '그리스어로 "하루 동안만"이라는 뜻에서 왔어요.' },
+  { w: 'mundane', lv: 6, pos: '형용사', ko: '평범한, 일상적인', ex: 'I enjoy *mundane* tasks like cooking.', exKo: '나는 요리 같은 일상적인 일을 즐긴다.', tip: '살짝 "지루한"이라는 느낌이 있어요.' },
+  { w: 'resilient', lv: 6, pos: '형용사', ko: '회복력 있는', ex: 'Kids are surprisingly *resilient*.', exKo: '아이들은 놀라울 만큼 회복력이 강하다.', tip: '명사 resilience(회복력, 탄력).' },
+  { w: 'nuance', lv: 6, pos: '명사', ko: '미묘한 차이, 뉘앙스', ex: 'Translation often loses *nuance*.', exKo: '번역은 종종 뉘앙스를 잃는다.', tip: '한국어 "뉘앙스"가 바로 이 단어예요.' },
+  { w: 'obsolete', lv: 6, pos: '형용사', ko: '구식의, 쓸모없게 된', ex: 'This software is now *obsolete*.', exKo: '이 소프트웨어는 이제 구식이다.', tip: 'become obsolete : 쓸모없어지다.' },
+  { w: 'complacent', lv: 6, pos: '형용사', ko: '안주하는, 현실에 만족하는', ex: "Don't become *complacent* after success.", exKo: '성공 후에 안주하지 마라.', tip: '좋은 의미의 만족(satisfied)이 아니라 경계해야 할 만족.' },
+  { w: 'plausible', lv: 6, pos: '형용사', ko: '그럴듯한', ex: "That's a *plausible* explanation.", exKo: '그건 그럴듯한 설명이다.', tip: '반대는 implausible(믿기 어려운).' },
+  { w: 'exacerbate', lv: 6, pos: '동사', ko: '악화시키다', ex: 'Stress can *exacerbate* the illness.', exKo: '스트레스는 병을 악화시킬 수 있다.', tip: 'alleviate(완화하다)의 반대 짝으로 외우세요.' },
+  { w: 'serendipity', lv: 6, pos: '명사', ko: '뜻밖의 행운', ex: 'Meeting her was pure *serendipity*.', exKo: '그녀를 만난 건 순전히 뜻밖의 행운이었다.', tip: '찾지 않았는데 좋은 것을 우연히 발견하는 일.' },
+  { w: 'ostensibly', lv: 6, pos: '부사', ko: '표면상으로는', ex: 'He left, *ostensibly* to rest.', exKo: '그는 겉으로는 쉬겠다며 떠났다.', tip: '실제 이유는 다를 수 있다는 뉘앙스가 있어요.' }
+];

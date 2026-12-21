@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말문 영어 단어</title>
+<meta name="claude:search" content="말문은 레벨 테스트, 단계별 퀴즈, 오답 해설, 간격 반복 복습으로 영어 단어를 익히는 학습 앱입니다. 뜻 고르기, 듣기, 빈칸, 철자 쓰기, 따라 말하기 문제를 풀고 오답노트와 단어장으로 진도를 확인합니다. 토마토색 상단 띠와 남색 카드로 된 모바일 앱 같은 화면이며, 영단어장이나 단어 암기 앱, 플래시카드와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#fff"/><path d="M11 22c3-5 6-5 9 0s6 5 9 0" stroke="#ff5a36" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>
+      말문
+    </div>
+    <nav aria-label="메뉴">
+      <button data-tab="home" aria-current="true">홈</button>
+      <button data-tab="wrong">오답노트</button>
+      <button data-tab="list">단어장</button>
+      <button data-tab="guide">학습 설계</button>
+    </nav>
+    <div class="sync" id="sync">이 기기에 저장 중</div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section id="v-home"></section>
+    <section id="v-learn" class="hide"></section>
+    <section id="v-wrong" class="hide"></section>
+    <section id="v-list" class="hide"></section>
+
+    <section id="v-guide" class="hide doc">
+      <h2>단어 하나가 장기 기억이 되기까지</h2>
+      <p>말문은 "알아보기 → 떠올리기 → 쓰고 말하기" 순서로 난이도를 올리고, 틀린 단어는 그 자리에서 가르친 뒤 곧바로 다시 묻습니다. 맞힌 단어는 점점 긴 간격을 두고 복습해서, 잊어버리기 직전에 다시 만나게 합니다.</p>
+      <div class="steps">
+        <div><b>레벨 테스트</b><span>10문제, 맞히면 한 단계 위, 틀리면 한 단계 아래 단어가 나와요</span></div>
+        <div><b>복습 먼저</b><span>오늘 복습할 단어를 먼저 풀어요 (최대 40개)</span></div>
+        <div><b>새 단어 소개</b><span>뜻·예문·발음·기억 팁을 카드 한 장으로 보여줘요</span></div>
+        <div><b>단계별 퀴즈</b><span>외운 정도에 따라 문제 유형이 어려워져요</span></div>
+        <div><b>오답 학습</b><span>왜 틀렸는지 보여주고 3문제 뒤에 다시 물어요</span></div>
+        <div><b>간격 복습</b><span>1일 → 3일 → 8일 → 20일 → 50일</span></div>
+      </div>
+
+      <h2>난이도는 레벨과 정답률로 정해져요</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>레벨</th><th>수준</th><th>예시 단어</th></tr></thead>
+        <tbody>
+          <tr><td>1 기초</td><td>일상 회화의 뼈대</td><td>borrow, quiet, remember</td></tr>
+          <tr><td>2 초급</td><td>중학교 수준</td><td>avoid, receive, suggest</td></tr>
+          <tr><td>3 중급</td><td>고등학교 수준</td><td>consider, available, rely</td></tr>
+          <tr><td>4 중상급</td><td>수능 빈출</td><td>reluctant, inevitable, ambiguous</td></tr>
+          <tr><td>5 상급</td><td>토익·토플, 업무</td><td>feasible, implement, discrepancy</td></tr>
+          <tr><td>6 고급</td><td>원어민 글말</td><td>ubiquitous, meticulous, serendipity</td></tr>
+        </tbody>
+      </table></div>
+      <p>최근 20문제 정답률을 계속 봅니다.</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>최근 정답률</th><th>보기(오답 선택지)</th><th>새 단어 양</th></tr></thead>
+        <tbody>
+          <tr><td>85% 이상</td><td>같은 품사·비슷한 철자의 헷갈리는 보기</td><td>목표만큼, 레벨 단어를 다 배우면 다음 레벨로</td></tr>
+          <tr><td>60–85%</td><td>같은 레벨의 단어</td><td>목표만큼</td></tr>
+          <tr><td>60% 미만</td><td>품사가 다른 쉬운 보기</td><td>절반으로 줄이고 복습에 집중 (천천히 모드)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>문제 유형은 외운 정도에 따라 바뀌어요</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>단계</th><th>문제</th><th>훈련하는 것</th></tr></thead>
+        <tbody>
+          <tr><td>처음 1</td><td>뜻 고르기 (영어 → 한국어 4지선다)</td><td>알아보기</td></tr>
+          <tr><td>처음 2</td><td>단어 고르기 (한국어 → 영어 4지선다)</td><td>거꾸로 떠올리기</td></tr>
+          <tr><td>복습 1회</td><td>듣고 뜻 고르기</td><td>소리와 뜻 연결</td></tr>
+          <tr><td>복습 2회</td><td>예문 빈칸 고르기</td><td>문맥 속 쓰임</td></tr>
+          <tr><td>복습 3회</td><td>뜻 보고 철자 쓰기</td><td>정확한 철자 회상</td></tr>
+          <tr><td>복습 4회</td><td>예문 빈칸에 직접 쓰기</td><td>문맥 속 회상</td></tr>
+          <tr><td>복습 5회~</td><td>예문 따라 말하기 (마이크가 될 때), 위 유형 순환</td><td>입으로 말하기</td></tr>
+        </tbody>
+      </table></div>
+      <p>틀렸던 단어는 다시 "단어 고르기"부터 시작해서 기반을 다시 다집니다.</p>
+
+      <h2>맞혀도 속도에 따라 다음 복습일이 달라요</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>결과</th><th>기준</th><th>다음 복습</th></tr></thead>
+        <tbody>
+          <tr><td>쉬움</td><td>보기 문제 4초, 쓰기 문제 8초 안에 정답</td><td>간격 × 기억력 지수 × 1.3, 지수 +0.15</td></tr>
+          <tr><td>보통</td><td>제한 시간 안에 정답</td><td>간격 × 기억력 지수 (처음 2.5)</td></tr>
+          <tr><td>어려움</td><td>오래 걸린 정답, 또는 오타 1개</td><td>간격 × 1.2, 지수 −0.15</td></tr>
+          <tr><td>틀림</td><td>오답이나 "모르겠어요"</td><td>오늘 다시 학습 → 내일 복습, 지수 −0.2</td></tr>
+        </tbody>
+      </table></div>
+      <p>계속 "보통"으로 맞힐 때의 복습 간격:</p>
+      <div class="ivs">
+        <div><span>첫 복습</span><i style="width:2%"></i><b>1일 뒤</b></div>
+        <div><span>2번째</span><i style="width:6%"></i><b>3일 뒤</b></div>
+        <div><span>3번째</span><i style="width:16%"></i><b>8일 뒤</b></div>
+        <div><span>4번째</span><i style="width:40%"></i><b>20일 뒤</b></div>
+        <div><span>5번째</span><i style="width:100%"></i><b>50일 뒤</b></div>
+      </div>
+      <p>간격이 21일을 넘으면 "장기 기억" 단어로 분류합니다. 최대 간격은 180일이에요. 4번 이상 틀린 단어는 "집중 단어"로 표시하고 기억 팁을 먼저 보여줍니다.</p>
+
+      <h2>틀렸을 때 가르쳐주는 것</h2>
+      <div class="steps">
+        <div><b>정답과 뜻</b><span>단어, 품사, 뜻, 발음 듣기</span></div>
+        <div><b>헷갈린 단어 비교</b><span>내가 고른 보기가 실제로 무슨 뜻인지 나란히</span></div>
+        <div><b>철자 차이</b><span>빠진 글자는 노랑, 잘못 쓴 글자는 줄 그어 표시</span></div>
+        <div><b>예문과 해석</b><span>단어가 실제로 쓰이는 문장</span></div>
+        <div><b>기억 팁</b><span>어원, 짝꿍 표현, 혼동 주의</span></div>
+        <div><b>즉시 재도전</b><span>3문제 뒤 다시 출제, 오답노트에 기록</span></div>
+      </div>
+
+      <h2>꾸준함을 만드는 장치</h2>
+      <p>하루 새 단어 목표(5·10·15·20개), 연속 학습일, 경험치(정답 10, 빠른 정답 +5, 학습 완료 +20), 7일 복습 예보, 최근 14일 학습 기록을 홈에서 보여줍니다.</p>
+    </section>
+  </div>
+</main>
+<div id="toast" class="toast hide" role="status"></div>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

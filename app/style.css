@@ -93,6 +93,8 @@ main{padding-block:clamp(20px,3vw,40px)}
 
 .fb{border-radius:22px;padding:20px 22px;margin-top:16px}
 .fb.ok{background:var(--okbg)}
+.fb.new{background:light-dark(#fff3c4,#3a3320)}
+.fb .word{font-size:clamp(30px,6vw,44px)}
 .fb.bad{background:var(--badbg)}
 .fb h3{font-size:22px;margin-bottom:8px}
 .fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}

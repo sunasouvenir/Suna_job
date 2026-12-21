@@ -17,7 +17,7 @@ const lvName = n => (LV.find(l => l.lv === n) || LV[0]).name;
 // ── 상태
 const STAGES = ['새 단어', '학습 중', '익숙해짐', '장기 기억'];
 const SCOL = ['var(--line)', 'var(--sun)', 'var(--red)', '#2f6fdb'];
-const fresh = () => ({ v: 1, at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0 });
+const fresh = () => ({ v: 1, style: 'sent', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0 });
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) S = Object.assign(fresh(), j); } catch (e) {}
 
@@ -96,25 +96,52 @@ function grade(c, g) {
 }
 
 // ── 문제 유형 사다리
+// 단어 카드 방식: 뜻 → 단어 → 듣기 → 빈칸 → 철자 → 빈칸 쓰기
+// 문장 방식: (추측) → 빈칸(해석 있음) → 빈칸(문맥만) → 문장 듣고 빈칸 → 빈칸 쓰기 → 빈칸 쓰기(문맥만)
 function qtype(c) {
+  let t;
+  if (S.style === 'sent') {
+    if (c.st === 'learn') return c.step === 0 ? 'cloze' : 'clozeBare';
+    const ladder = ['clozeBare', 'listenSent', 'clozeType', 'clozeTypeBare'];
+    if (c.reps < 4) t = ladder[c.reps];
+    else { const cyc = ['clozeTypeBare', 'listenSent', 'clozeBare', 'clozeType']; if (dict) cyc.push('speak'); t = cyc[c.reps % cyc.length]; }
+    if (t === 'listenSent' && !canSpeak()) t = 'clozeBare';
+    return t;
+  }
   if (c.st === 'learn') return c.step === 0 ? 'meaning' : 'word';
   const ladder = ['listen', 'cloze', 'spell', 'clozeType'];
-  let t;
   if (c.reps < 4) t = ladder[c.reps];
   else { const cyc = ['spell', 'clozeType', 'listen', 'cloze']; if (dict) cyc.push('speak'); t = cyc[c.reps % cyc.length]; }
   if (t === 'listen' && !canSpeak()) t = 'cloze';
   return t;
 }
-const QNAME = { meaning: '뜻 고르기', word: '단어 고르기', listen: '듣고 뜻 고르기', cloze: '빈칸 고르기', spell: '철자 쓰기', clozeType: '빈칸 쓰기', speak: '따라 말하기' };
+// 문제마다 쓸 예문: 추측은 1번, 처음 학습은 2번, 이후 번갈아
+function sentIdx(c, t) {
+  if (t === 'guess') return 0;
+  if (!c) return 0;
+  if (c.st === 'learn') return c.step === 0 ? 1 : 0;
+  return (c.reps + 1) % 2;
+}
+const QNAME = { guess: '문맥으로 추측하기', meaning: '뜻 고르기', word: '단어 고르기', listen: '듣고 뜻 고르기', cloze: '빈칸 고르기', clozeBare: '문맥만 보고 고르기', listenSent: '문장 듣고 빈칸 고르기', spell: '철자 쓰기', clozeType: '빈칸 쓰기', clozeTypeBare: '문맥만 보고 쓰기', speak: '따라 말하기' };
+const CLOZE = ['guess', 'cloze', 'clozeBare', 'listenSent', 'clozeType', 'clozeTypeBare'];
+const BARE = ['clozeBare', 'clozeTypeBare', 'listenSent'];
 
 // ── 보기 만들기: 정답률이 높을수록 헷갈리는 보기
 const sim = (a, b) => (a[0] === b[0] ? 2 : 0) + (a.slice(-3) === b.slice(-3) ? 2 : 0) - Math.abs(a.length - b.length) * .3;
-function distractors(x, n = 3) {
+// 빈칸 문제는 품사를 맞춰서 문법만으로 찍을 수 없게 합니다.
+// 추측 문제는 이미 배운 단어를 보기로 넣어서 지워 가며 고를 수 있게 합니다.
+const pos1 = y => y.pos.split('·')[0];
+function distractors(x, n = 3, t = '') {
   const m = mode(), pool = W.filter(y => y.w !== x.w && y.ko !== x.ko);
-  let pri = m === 'hard' ? pool.filter(y => y.pos === x.pos && Math.abs(y.lv - x.lv) <= 1)
+  const same = y => pos1(y) === pos1(x);
+  let pri;
+  if (t === 'guess') pri = shuffle(pool.filter(y => same(y) && S.cards[y.w] && y.lv <= x.lv)).slice(0, 2).concat(shuffle(pool.filter(y => same(y) && y.lv === x.lv)));
+  else if (CLOZE.includes(t)) pri = m === 'hard' ? pool.filter(y => same(y) && Math.abs(y.lv - x.lv) <= 1).sort((a, b) => sim(b.w, x.w) - sim(a.w, x.w)).slice(0, 6)
+    : pool.filter(y => same(y) && (m === 'easy' ? Math.abs(y.lv - x.lv) <= 2 : y.lv === x.lv));
+  else pri = m === 'hard' ? pool.filter(y => y.pos === x.pos && Math.abs(y.lv - x.lv) <= 1).sort((a, b) => sim(b.w, x.w) - sim(a.w, x.w)).slice(0, 6)
     : m === 'easy' ? pool.filter(y => y.pos !== x.pos) : pool.filter(y => y.lv === x.lv);
-  if (m === 'hard') pri = shuffle(pri.sort((a, b) => sim(b.w, x.w) - sim(a.w, x.w)).slice(0, 6));
-  else pri = shuffle(pri);
+  if (t !== 'guess') pri = shuffle(pri);
+  if (CLOZE.includes(t)) pri = pri.concat(shuffle(pool.filter(same)));
   const out = [];
   for (const y of [...pri, ...shuffle(pool)]) { if (out.length >= n) break; if (!out.includes(y)) out.push(y); }
   return out;
@@ -137,10 +164,11 @@ function diff(a, b) {
 }
 const diffHtml = ops => ops.map(o => o.t === 'k' ? esc(o.c) : o.t === 's' ? `<span class="s">${esc(o.a)}</span><span class="m">${esc(o.c)}</span>` : o.t === 'm' ? `<span class="m">${esc(o.c)}</span>` : `<span class="e">${esc(o.a)}</span>`).join('');
 
-const form = x => (x.ex.match(/\*(.+?)\*/) || [, x.w])[1];
-const blank = x => esc(x.ex).replace(/\*(.+?)\*/, '<u>&nbsp;</u>');
-const marked = x => esc(x.ex).replace(/\*(.+?)\*/, '<mark>$1</mark>');
-const plain = x => x.ex.replace(/\*/g, '');
+// 예문 s = { en: '... *단어* ...', ko: '해석' }
+const form = s => (s.en.match(/\*(.+?)\*/) || [, ''])[1];
+const blank = s => esc(s.en).replace(/\*(.+?)\*/, '<u>&nbsp;</u>');
+const marked = s => esc(s.en).replace(/\*(.+?)\*/, '<mark>$1</mark>');
+const plain = s => s.en.replace(/\*/g, '');
 const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const MICI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const spkBtn = (text, label = '발음 듣기') => canSpeak() ? `<button class="spk" data-say="${esc(text)}">${ICON}${label}</button>` : '';
@@ -186,7 +214,7 @@ function home() {
     const doneToday = !due && !nq;
     hero = `<div class="hero">${ART}
       <h1>${doneToday ? '오늘 학습을 마쳤어요' : `오늘 복습 ${due}개, 새 단어 ${nq}개`}</h1>
-      <p>${doneToday ? '내일 복습할 단어가 기다리고 있어요. 더 하고 싶다면 새 단어 5개를 추가해요.' : '복습을 먼저 풀고, 새 단어는 소개 카드를 본 다음 퀴즈로 익혀요.'}</p>
+      <p>${doneToday ? '내일 복습할 단어가 기다리고 있어요. 더 하고 싶다면 새 단어 5개를 추가해요.' : (S.style === 'sent' ? '복습을 먼저 풀고, 새 단어는 예문 빈칸에서 추측한 뒤 다른 예문으로 익혀요.' : '복습을 먼저 풀고, 새 단어는 소개 카드를 본 다음 퀴즈로 익혀요.')}</p>
       <div class="plan">
         <div class="pill"><b>${streakNow()}일</b><span>연속 학습</span></div>
         <div class="pill"><b>${t.n}/${S.slow ? Math.ceil(S.goal / 2) : S.goal}</b><span>오늘 새 단어</span></div>
@@ -217,6 +245,10 @@ function home() {
       ${S.slow ? '<p class="note">천천히 모드: 최근 정답률이 60%보다 낮아서 새 단어를 절반으로 줄이고 복습에 집중하고 있어요.</p>' : ''}
     </div>
     <div class="side">
+      <div class="card"><h3>학습 방식</h3><div class="row">
+        <button class="chip" data-style="sent" aria-pressed="${S.style === 'sent'}">문장으로 배우기</button>
+        <button class="chip" data-style="card" aria-pressed="${S.style !== 'sent'}">단어 카드로 배우기</button></div>
+        <p class="note">${S.style === 'sent' ? '새 단어를 예문 빈칸에서 먼저 추측하고, 단어마다 예문 두 개로 빈칸 채우기를 하며 익혀요.' : '뜻과 예문 카드를 먼저 보고, 뜻·단어 고르기와 철자 쓰기로 익혀요.'}</p></div>
       <div class="card"><h3>하루 새 단어 목표</h3><div class="row">${goalChips}</div></div>
       <div class="card"><h3>복습 예보</h3><div class="fc">${fc.map(f => `<div><em>${f.n}</em><i style="height:${f.n / mx * 80}%"></i>${f.l}</div>`).join('')}</div></div>
       <div class="card"><h3>암기 단계</h3>
@@ -295,70 +327,103 @@ function frame(inner) {
     <div class="top"><button class="x" data-quit aria-label="그만하기">✕</button><div class="bar"><i style="width:${pct}%"></i></div><span class="meta">${s.i}/${s.q.length}</span></div>
     ${inner}</div>`;
 }
+// 단어 카드: 단어·뜻·예문 두 개·팁
+const wordCard = x => `<div class="word">${esc(x.w)}</div>
+  <div class="meta">${esc(x.pos)} · ${x.lv}레벨</div>
+  <div class="ko">${esc(x.ko)}</div>
+  ${x.ss.map(s => `<p class="sent">${marked(s)}</p><p class="meta">${esc(s.ko)}</p>`).join('')}
+  <div class="tip">${esc(x.tip)}</div>
+  <div class="row">${spkBtn(x.w)}${x.ss.map((s, i) => spkBtn(plain(s), `예문 ${i + 1} 듣기`)).join('')}</div>`;
+function newCard(x) {
+  if (S.cards[x.w]) return;
+  S.cards[x.w] = { st: 'learn', step: 0, iv: 0, ease: 2.5, due: Date.now(), reps: 0, lapses: 0, seen: Date.now(), re: false };
+  dayRec().n++; sess.newN++;
+  if (x.lv > S.level) { S.level = x.lv; toast(`레벨 업! 이제 ${x.lv}레벨 ${lvName(x.lv)} 단어를 배워요`); }
+  save();
+}
 function step() {
   const s = sess;
   if (s.i >= s.q.length) return finish();
   const it = s.q[s.i], x = byW[it.w];
-  s.answered = false; s.t0 = performance.now(); s.cur = it; s.x = x;
+  s.answered = false; s.t0 = performance.now(); s.cur = it; s.x = x; s.opts = [];
+  let t;
   if (it.intro) {
-    if (!S.cards[x.w]) {
-      S.cards[x.w] = { st: 'learn', step: 0, iv: 0, ease: 2.5, due: Date.now(), reps: 0, lapses: 0, seen: Date.now(), re: false };
-      dayRec().n++; s.newN++;
-      if (x.lv > S.level) { S.level = x.lv; toast(`레벨 업! 이제 ${x.lv}레벨 ${lvName(x.lv)} 단어를 배워요`); }
-      save();
+    if (S.style !== 'sent' || S.cards[x.w]) {
+      newCard(x);
+      frame(`<div class="q intro"><span class="qtype">새 단어</span>${wordCard(x)}
+        <div class="row" style="margin-top:20px"><button class="btn" data-next>외웠어요, 문제 풀기</button></div></div>`);
+      if (canSpeak()) speak(x.w);
+      return;
     }
-    frame(`<div class="q intro"><span class="qtype">새 단어 · ${x.lv}레벨</span>
-      <div class="word">${esc(x.w)}</div>
-      <div class="meta">${esc(x.pos)}</div>
-      <div class="ko">${esc(x.ko)}</div>
-      <p class="sent">${marked(x)}</p><p class="meta">${esc(x.exKo)}</p>
-      <div class="tip">${esc(x.tip)}</div>
-      <div class="row">${spkBtn(x.w)}${spkBtn(plain(x), '예문 듣기')}</div>
-      <div class="row" style="margin-top:20px"><button class="btn" data-next>외웠어요, 문제 풀기</button></div></div>`);
-    if (canSpeak()) speak(x.w);
-    return;
+    t = 'guess';
+  } else {
+    const c = S.cards[x.w];
+    t = it.p ? (S.style === 'sent' ? (s.seen.has(x.w) ? 'clozeType' : 'cloze') : (s.seen.has(x.w) ? 'spell' : 'word')) : qtype(c);
+    if (it.force) t = it.force;
   }
   const c = S.cards[x.w];
-  let t = it.p ? (s.seen.has(x.w) ? 'spell' : 'word') : qtype(c);
-  if (it.force) t = it.force;
   s.type = t; s.seen.add(x.w);
-  const label = `<span class="qtype">${QNAME[t]}${c && c.lapses >= 4 ? ' · 집중 단어' : ''}${it.p ? ' · 오답 연습' : ''}</span>`;
+  const sent = s.sent = x.ss[it.p ? Math.floor(Math.random() * x.ss.length) : sentIdx(c, t)] || x.ss[0];
+  const label = `<span class="qtype">${QNAME[t]}${t === 'guess' ? ` · 새 단어 ${x.lv}레벨` : ''}${c && c.lapses >= 4 ? ' · 집중 단어' : ''}${it.p ? ' · 오답 연습' : ''}</span>`;
+  const blankP = `<p class="sent">${blank(sent)}</p>`;
   let body = '';
-  if (t === 'meaning' || t === 'word' || t === 'listen' || t === 'cloze') {
-    const opts = shuffle([x, ...distractors(x)]); s.opts = opts;
+  if (['meaning', 'word', 'listen', 'guess', 'cloze', 'clozeBare', 'listenSent'].includes(t)) {
+    const opts = shuffle([x, ...distractors(x, 3, t)]); s.opts = opts;
+    if (t === 'guess') newCard(x);
     const isKo = t === 'meaning' || t === 'listen';
     const prompt = t === 'meaning' ? `<div class="word">${esc(x.w)}</div><div class="meta">${esc(x.pos)} · 알맞은 뜻을 고르세요</div><div class="row" style="margin-top:10px">${spkBtn(x.w)}</div>`
       : t === 'word' ? `<div class="ko">${esc(x.ko)}</div><div class="meta">${esc(x.pos)} · 이 뜻의 영어 단어를 고르세요</div>`
       : t === 'listen' ? `<button class="spk huge" data-say="${esc(x.w)}" aria-label="다시 듣기">${ICON}</button><div class="meta" style="text-align:center">단어를 듣고 뜻을 고르세요 · 버튼을 누르면 다시 들려요</div>`
-      : `<p class="sent">${blank(x)}</p><div class="meta">${esc(x.exKo)}</div><div class="hint">빈칸에 들어갈 단어 (보기는 원형)</div>`;
+      : t === 'guess' ? `${blankP}<div class="meta">${esc(sent.ko)}</div><div class="hint">처음 만나는 단어예요. 해석을 보고 빈칸에 들어갈 단어를 추측해 보세요. 아는 단어부터 지워 가면 쉬워요.</div>`
+      : t === 'cloze' ? `${blankP}<div class="meta">${esc(sent.ko)}</div><div class="hint">빈칸에 들어갈 단어 (보기는 원형)</div>`
+      : t === 'clozeBare' ? `${blankP}<div class="hint">해석 없이 문맥만 보고 고르세요 (보기는 원형)</div>`
+      : `<button class="spk huge" data-say="${esc(plain(sent))}" aria-label="문장 다시 듣기">${ICON}</button>${blankP}<div class="hint">문장을 듣고 빈칸에 들린 단어를 고르세요 (보기는 원형)</div>`;
     body = `${prompt}<div class="opts">${opts.map((o, i) => `<button class="opt" data-oi="${i}"><kbd>${i + 1}</kbd>${esc(isKo ? o.ko : o.w)}</button>`).join('')}</div>
       <button class="idk" data-oi="-1">모르겠어요</button>`;
-  } else if (t === 'spell' || t === 'clozeType') {
-    const target = t === 'spell' ? x.w : form(x);
+  } else if (t === 'spell' || t === 'clozeType' || t === 'clozeTypeBare') {
+    const target = t === 'spell' ? x.w : form(sent);
     const prompt = t === 'spell' ? `<div class="ko">${esc(x.ko)}</div><div class="meta">${esc(x.pos)} · 영어로 쓰세요</div>`
-      : `<p class="sent">${blank(x)}</p><div class="meta">${esc(x.exKo)}</div>`;
-    body = `${prompt}<form class="type" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 입력" placeholder="${esc(target[0])}…"><button class="btn sm">확인</button></form>
-      <div class="hint">${esc(target[0])}로 시작하는 ${target.length}글자${t === 'clozeType' ? ' · 원형으로 써도 정답' : ''}</div>
+      : t === 'clozeType' ? `${blankP}<div class="meta">${esc(sent.ko)}</div>`
+      : `${blankP}<div class="meta">${esc(x.pos)} · 해석 없이 문맥만 보고 쓰세요</div>`;
+    body = `${prompt}<form class="type" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 입력" placeholder="${esc(target[0].toLowerCase())}…"><button class="btn sm">확인</button></form>
+      <div class="hint">${esc(target[0].toLowerCase())}로 시작하는 ${target.length}글자${t !== 'spell' ? ' · 원형으로 써도 정답' : ''}</div>
       <button class="idk" data-idk>모르겠어요</button>`;
   } else if (t === 'speak') {
     s.heard = ''; s.partial = '';
-    body = `<p class="sent">${marked(x)}</p><div class="meta">${esc(x.exKo)}</div>
-      <div class="row" style="margin-top:14px">${spkBtn(plain(x), '예문 듣기')}</div>
+    body = `<p class="sent">${marked(sent)}</p><div class="meta">${esc(sent.ko)}</div>
+      <div class="row" style="margin-top:14px">${spkBtn(plain(sent), '예문 듣기')}</div>
       <button class="spk huge" id="mic" aria-label="말하기 시작">${MICI}</button>
       <p class="meta" id="heard" style="text-align:center">마이크를 누르고 예문을 소리 내 읽으세요</p>
-      <div class="row" style="justify-content:center"><button class="btn sm" id="b-check">확인</button><button class="idk" data-skip>말하기 어려워요 · 철자 쓰기로</button></div>`;
+      <div class="row" style="justify-content:center"><button class="btn sm" id="b-check">확인</button><button class="idk" data-skip>말하기 어려워요 · 빈칸 쓰기로</button></div>`;
   }
   frame(`<div class="q">${label}${body}</div><div id="fb"></div>`);
   if (t === 'listen') speak(x.w);
+  if (t === 'listenSent') speak(plain(sent));
   const ti = $('#ti'); if (ti) ti.focus();
 }
 
+function markOpts(x, chosen) {
+  document.querySelectorAll('[data-oi]').forEach(b => { b.disabled = true; const k = +b.dataset.oi; if (k >= 0 && sess.opts[k] === x) b.classList.add('ok'); else if (chosen && sess.opts[k] === chosen) b.classList.add('bad'); });
+}
 function answer(ok, info = {}) {
   const s = sess; if (s.answered) return; s.answered = true;
   const x = s.x, c = S.cards[x.w], sec = (performance.now() - s.t0) / 1000;
-  const typing = ['spell', 'clozeType', 'speak'].includes(s.type);
+  if (s.type === 'guess') {
+    // 추측은 채점하지 않고, 맞히든 틀리든 단어 카드를 펼쳐 보여줍니다.
+    if (ok) { s.xp += 5; S.xp += 5; dayRec().xp += 5; save(); }
+    markOpts(x, info.chosen);
+    const cmp = info.chosen ? `<div class="cmp"><div><small>내가 고른 단어</small><b>${esc(info.chosen.w)}</b><br>${esc(info.chosen.ko)}</div><div><small>빈칸의 단어</small><b>${esc(x.w)}</b><br>${esc(x.ko)}</div></div>` : '';
+    $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'new'}"><h3>${ok ? '문맥으로 맞혔어요! +5 XP' : '빈칸의 단어는 이거예요'}</h3>${cmp}${wordCard(x)}
+      <p class="next">이제 다른 예문으로 확인해요</p></div>
+      <div class="row" style="margin-top:14px"><button class="btn" data-next>외웠어요, 다른 문장으로</button></div>`;
+    $('[data-next]').focus({ preventScroll: true });
+    $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (canSpeak()) speak(x.w);
+    return;
+  }
+  const typing = ['spell', 'clozeType', 'clozeTypeBare', 'speak'].includes(s.type);
   let g = 0;
-  if (ok) { g = info.near ? 1 : sec <= (typing ? 8 : 4) ? 3 : sec <= (typing ? 20 : 10) ? 2 : 1; if (s.type === 'speak') g = Math.max(2, g); }
+  if (ok) { g = info.near ? 1 : sec <= (typing ? 8 : 4) ? 3 : sec <= (typing ? 20 : 10) ? 2 : 1; if (s.type === 'speak' || s.type === 'listenSent') g = Math.max(2, g); }
   let res;
   if (s.cur.p) res = { again: !ok, text: ok ? '연습 정답 (복습 일정은 그대로예요)' : '이 연습에서 다시 나와요' };
   else {
@@ -375,21 +440,22 @@ function answer(ok, info = {}) {
   }
   if (res.again) s.q.splice(Math.min(s.q.length, s.i + 4), 0, { w: x.w, p: s.cur.p });
   save();
-  // 보기 표시
-  document.querySelectorAll('[data-oi]').forEach(b => { b.disabled = true; const k = +b.dataset.oi; if (k >= 0 && s.opts[k] === x) b.classList.add('ok'); else if (info.chosen && s.opts[k] === info.chosen) b.classList.add('bad'); });
+  markOpts(x, info.chosen);
   const inp = $('#ti'); if (inp) inp.disabled = true;
   feedback(ok, g, info, res);
 }
 
 function feedback(ok, g, info, res) {
-  const s = sess, x = s.x, c = S.cards[x.w];
+  const s = sess, x = s.x, c = S.cards[x.w], sent = s.sent;
+  const inSent = CLOZE.includes(s.type) || s.type === 'speak';
+  const other = x.ss.find(o => o !== sent);
   let h;
   if (ok) {
     const why = info.near ? '정답이지만 오타가 있어요' : g === 3 ? '빠르게 맞혔어요' : g === 1 ? '정답! 조금 오래 걸렸어요' : '정답!';
     h = `<div class="fb ok"><h3>${why}</h3>
       <p><b>${esc(x.w)}</b> · ${esc(x.pos)} · ${esc(x.ko)}</p>
       ${info.near ? `<p class="diff">${diffHtml(diff(info.typed, info.target).ops)}</p>` : ''}
-      ${s.type === 'cloze' || s.type === 'clozeType' || s.type === 'speak' ? `<p>${marked(x)}</p>` : ''}
+      ${inSent ? `<p>${marked(sent)}</p>${BARE.includes(s.type) ? `<p class="meta">${esc(sent.ko)}</p>` : ''}` : ''}
       <p class="next">${esc(res.text)}${g ? ` · +${g === 3 ? 15 : 10} XP` : ''}</p></div>`;
   } else {
     let cmp = '';
@@ -398,9 +464,10 @@ function feedback(ok, g, info, res) {
     if (info.heard != null) cmp = `<p class="meta">들린 말: ${esc(info.heard || '(인식된 말 없음)')}</p>`;
     h = `<div class="fb bad"><h3>정답: ${esc(x.w)}</h3>
       <p>${esc(x.pos)} · <b>${esc(x.ko)}</b></p>${cmp}
-      <p>${marked(x)}</p><p class="meta">${esc(x.exKo)}</p>
+      <p>${marked(sent)}</p><p class="meta">${esc(sent.ko)}</p>
+      ${other ? `<p class="meta" style="margin-top:12px">다른 예문</p><p>${marked(other)}</p><p class="meta">${esc(other.ko)}</p>` : ''}
       <div class="tip">${c && c.lapses >= 4 ? '<b>집중 단어</b> · ' : ''}${esc(x.tip)}</div>
-      <div class="row">${spkBtn(x.w)}${spkBtn(plain(x), '예문 듣기')}</div>
+      <div class="row">${spkBtn(x.w)}${spkBtn(plain(sent), '예문 듣기')}</div>
       <p class="next">${esc(res.text)}</p></div>`;
   }
   $('#fb').innerHTML = h + `<div class="row" style="margin-top:14px"><button class="btn" data-next>계속하기</button></div>`;
@@ -411,21 +478,22 @@ function feedback(ok, g, info, res) {
 function checkTyped() {
   const s = sess, x = s.x, v = $('#ti').value.trim().toLowerCase();
   if (!v) return;
-  const targets = s.type === 'spell' ? [x.w] : [x.w, form(x).toLowerCase()];
+  const f = form(s.sent).toLowerCase();
+  const targets = s.type === 'spell' ? [x.w] : [x.w, f];
   let best = null;
   for (const t of targets) { const d = diff(v, t).dist; if (!best || d < best.d) best = { d, t }; }
   if (best.d === 0) answer(true, {});
   else if (best.d === 1 && best.t.length >= 5) answer(true, { near: true, typed: v, target: best.t });
-  else answer(false, { typed: v, target: s.type === 'spell' ? x.w : form(x).toLowerCase() });
+  else answer(false, { typed: v, target: s.type === 'spell' ? x.w : f });
 }
 const toks = t => t.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
 function checkSpeech() {
   const s = sess, x = s.x;
   const heard = (s.heard + ' ' + s.partial).trim();
   if (dict) dict.stop().catch(() => {});
-  const want = toks(plain(x)), got = new Set(toks(heard));
+  const want = toks(plain(s.sent)), got = new Set(toks(heard));
   const hit = want.filter(w => got.has(w)).length / want.length;
-  const keyOk = got.has(form(x).toLowerCase()) || got.has(x.w);
+  const keyOk = got.has(form(s.sent).toLowerCase()) || got.has(x.w);
   answer(hit >= .7 && keyOk, { heard });
 }
 
@@ -471,7 +539,7 @@ function wrongView() {
       <h3>${esc(w)} <small>${r.n}번 틀림</small></h3>
       <p><b>${esc(x.ko)}</b> · ${esc(x.pos)}</p>
       <p class="meta">마지막 내 답: ${esc(r.last || '')}</p>
-      <p class="meta">${marked(x)}</p>
+      <p class="meta">${marked(x.ss[0])}</p>
       <p>${c && c.lapses >= 4 ? '<span class="tag hot">집중 단어</span> ' : ''}<span class="tag">${STAGES[stage(c)]}</span></p></div>`; }).join('')}</div>`;
 }
 
@@ -494,13 +562,14 @@ function listView() {
       ${nx != null ? `<span class="meta"> · ${nx <= 0 ? '오늘 복습' : nx + '일 뒤 복습'}</span>` : ''}</p></div>`; }).join('')
     : '<div class="empty"><b>찾는 단어가 없어요</b>검색어를 바꿔 보세요.</div>';
 }
-addEventListener('claude:export', e => e.detail.setRows('#ll', W.map(x => { const c = S.cards[x.w]; return { 단어: x.w, 레벨: x.lv, 품사: x.pos, 뜻: x.ko, 예문: plain(x), 해석: x.exKo, 단계: STAGES[stage(c)], '다음 복습': c && c.st === 'review' ? dkey(c.due) : '' }; })));
+addEventListener('claude:export', e => e.detail.setRows('#ll', W.map(x => { const c = S.cards[x.w]; return { 단어: x.w, 레벨: x.lv, 품사: x.pos, 뜻: x.ko, 예문: x.ss.map(plain).join(' / '), 해석: x.ss.map(o => o.ko).join(' / '), 단계: STAGES[stage(c)], '다음 복습': c && c.st === 'review' ? dkey(c.due) : '' }; })));
 
 // ── 이벤트
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.say) return speak(b.dataset.say);
+  if (b.dataset.style) { S.style = b.dataset.style; save(); return home(); }
   if (b.dataset.goal) { S.goal = +b.dataset.goal; save(); return home(); }
   if (b.dataset.lv != null) { lf.lv = +b.dataset.lv; return listView(); }
   if (b.hasAttribute('data-quit')) { if (dict) dict.stop().catch(() => {}); return go('home'); }
@@ -508,7 +577,7 @@ document.addEventListener('click', e => {
   if (b.dataset.pi != null && pt) return placeAnswer(+b.dataset.pi);
   if (b.dataset.oi != null && sess && !sess.answered) { const k = +b.dataset.oi; const ch = k >= 0 ? sess.opts[k] : null; return answer(ch === sess.x, { chosen: ch && ch !== sess.x ? ch : null }); }
   if (b.hasAttribute('data-idk') && sess && !sess.answered) return answer(false, {});
-  if (b.hasAttribute('data-skip') && sess) { if (dict) dict.stop().catch(() => {}); sess.q[sess.i].force = 'spell'; return step(); }
+  if (b.hasAttribute('data-skip') && sess) { if (dict) dict.stop().catch(() => {}); sess.q[sess.i].force = S.style === 'sent' ? 'clozeType' : 'spell'; return step(); }
   switch (b.id) {
     case 'b-place': return startPlace();
     case 'b-l1': S.level = 1; save(); return startSession();
@@ -521,7 +590,7 @@ document.addEventListener('click', e => {
       if (!dict) return;
       if (b.dataset.on) { dict.stop().catch(() => {}); return; }
       sess.heard = ''; sess.partial = '';
-      dict.start().catch(err => { if (err && err.code === 'not_granted') { dict = null; sess.q[sess.i].force = 'spell'; step(); } });
+      dict.start().catch(err => { if (err && err.code === 'not_granted') { dict = null; sess.q[sess.i].force = S.style === 'sent' ? 'clozeType' : 'spell'; step(); } });
       return;
     }
   }

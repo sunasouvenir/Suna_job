@@ -20,6 +20,9 @@ const SCOL = ['var(--line)', 'var(--sun)', 'var(--red)', '#2f6fdb'];
 const fresh = () => ({ v: 1, style: 'sent', answer: 'mix', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0 });
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) S = Object.assign(fresh(), j); } catch (e) {}
+// 답하는 방식: random(고르기·쓰기 랜덤, 기본) · mix(단계별) · write(쓰기만)
+const fixPick = () => { if (!S.pick) S.pick = S.answer === 'write' ? 'write' : 'random'; };
+fixPick();
 
 // ── 저장: 이 기기(localStorage) + 로그인 시 계정(db)
 let docRef = null, saving = false, again = false, timer = 0;
@@ -98,9 +101,19 @@ function grade(c, g) {
 // ── 문제 유형 사다리
 // 단어 카드 방식: 뜻 → 단어 → 듣기 → 빈칸 → 철자 → 빈칸 쓰기
 // 문장 방식: (추측) → 빈칸(해석 있음) → 빈칸(문맥만) → 문장 듣고 빈칸 → 빈칸 쓰기 → 빈칸 쓰기(문맥만)
+// 같은 단계의 고르기 문제와 쓰기 문제 짝
+const TO_TYPE = { cloze: 'clozeType', clozeBare: 'clozeTypeBare', listenSent: 'listenType', word: 'spell', meaning: 'spell', listen: 'listenType' };
+const TO_PICK = { clozeType: 'cloze', clozeTypeBare: 'clozeBare', listenType: 'listenSent', spell: 'word' };
 function qtype(c) {
+  const t = baseType(c);
+  if (S.pick !== 'random') return t;
+  // 랜덤: 단계에 맞는 문제를 정한 뒤, 반반 확률로 고르기/쓰기를 바꿉니다
+  if (Math.random() < .5) return TO_TYPE[t] || TO_PICK[t] || t;
+  return t;
+}
+function baseType(c) {
   let t;
-  if (S.answer === 'write') {
+  if (S.pick === 'write') {
     // 직접 쓰기: 모든 문제를 입력으로 (처음 만나는 추측만 고르기)
     if (c.st === 'learn') return S.style === 'sent' ? (c.step === 0 ? 'clozeType' : 'clozeTypeBare') : (c.step === 0 ? 'spell' : 'clozeType');
     const ladder = S.style === 'sent' ? ['clozeTypeBare', 'listenType', 'spell', 'clozeType'] : ['listenType', 'clozeType', 'spell', 'clozeTypeBare'];
@@ -180,6 +193,7 @@ const blank = s => esc(s.en).replace(/\*(.+?)\*/, '<u>&nbsp;</u>');
 const marked = s => esc(s.en).replace(/\*(.+?)\*/, '<mark>$1</mark>');
 const plain = s => s.en.replace(/\*/g, '');
 const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 7l4 4" stroke="currentColor" stroke-width="2"/></svg>';
 const MICI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const spkBtn = (text, label = '발음 듣기') => canSpeak() ? `<button class="spk" data-say="${esc(text)}">${ICON}${label}</button>` : '';
 
@@ -260,9 +274,10 @@ function home() {
         <button class="chip" data-style="card" aria-pressed="${S.style !== 'sent'}">단어 카드로 배우기</button></div>
         <p class="note">${S.style === 'sent' ? '새 단어를 예문 빈칸에서 먼저 추측하고, 단어마다 예문 두 개로 빈칸 채우기를 하며 익혀요.' : '뜻과 예문 카드를 먼저 보고, 뜻·단어 고르기와 철자 쓰기로 익혀요.'}</p></div>
       <div class="card"><h3>답하는 방식</h3><div class="row">
-        <button class="chip" data-answer="mix" aria-pressed="${S.answer !== 'write'}">고르기 + 쓰기 섞기</button>
-        <button class="chip" data-answer="write" aria-pressed="${S.answer === 'write'}">직접 쓰기</button></div>
-        <p class="note">${S.answer === 'write' ? '처음 보는 단어를 추측할 때만 고르고, 나머지는 모두 직접 써요. 글자 칸 힌트를 열 수 있지만 쓰면 복습이 빨리 돌아와요.' : '처음에는 보기에서 고르고, 복습이 쌓이면 직접 쓰는 문제로 바뀌어요.'}</p></div>
+        <button class="chip" data-answer="random" aria-pressed="${S.pick === 'random'}">랜덤으로 섞기</button>
+        <button class="chip" data-answer="mix" aria-pressed="${S.pick === 'mix'}">단계별</button>
+        <button class="chip" data-answer="write" aria-pressed="${S.pick === 'write'}">직접 쓰기만</button></div>
+        <p class="note">${S.pick === 'write' ? '처음 보는 단어를 추측할 때만 고르고, 나머지는 모두 직접 써요. 글자 칸 힌트를 열 수 있지만 쓰면 복습이 빨리 돌아와요.' : S.pick === 'mix' ? '처음에는 보기에서 고르고, 복습이 쌓이면 직접 쓰는 문제로 바뀌어요.' : '고르는 문제와 쓰는 문제가 랜덤으로 섞여 나와요.'} 문제를 풀다가 "직접 쓰기로"나 "보기에서 고르기"를 누르면 그 문제만 바로 바뀌어요.</p></div>
       <div class="card"><h3>하루 새 단어 목표</h3><div class="row">${goalChips}</div></div>
       <div class="card"><h3>복습 예보</h3><div class="fc">${fc.map(f => `<div><em>${f.n}</em><i style="height:${f.n / mx * 80}%"></i>${f.l}</div>`).join('')}</div></div>
       <div class="card"><h3>암기 단계</h3>
@@ -375,13 +390,15 @@ function step() {
   } else {
     const c = S.cards[x.w];
     const again = s.seen.has(x.w);
-    t = it.p ? (S.answer === 'write' ? (again ? 'clozeTypeBare' : (S.style === 'sent' ? 'clozeType' : 'spell')) : S.style === 'sent' ? (again ? 'clozeType' : 'cloze') : (again ? 'spell' : 'word')) : qtype(c);
+    t = it.p ? (S.pick === 'write' || (S.pick === 'random' && Math.random() < .5) ? (again ? 'clozeTypeBare' : (S.style === 'sent' ? 'clozeType' : 'spell')) : S.style === 'sent' ? (again ? 'clozeType' : 'cloze') : (again ? 'spell' : 'word')) : qtype(c);
     if (it.force) t = it.force;
   }
   const c = S.cards[x.w];
   s.type = t; s.seen.add(x.w);
   const sent = s.sent = x.ss[it.p ? Math.floor(Math.random() * x.ss.length) : sentIdx(c, t)] || x.ss[0];
-  const label = `<span class="qtype">${QNAME[t]}${t === 'guess' ? ` · 새 단어 ${x.lv}레벨` : ''}${c && c.lapses >= 4 ? ' · 집중 단어' : ''}${it.p ? ' · 오답 연습' : ''}</span>`;
+  const sw = TO_TYPE[t] ? `<button class="sw" data-switch="${TO_TYPE[t]}">${PEN}직접 쓰기로</button>`
+    : TO_PICK[t] ? `<button class="sw" data-switch="${TO_PICK[t]}">보기에서 고르기</button>` : '';
+  const label = `<div class="qhead"><span class="qtype">${QNAME[t]}${t === 'guess' ? ` · 새 단어 ${x.lv}레벨` : ''}${c && c.lapses >= 4 ? ' · 집중 단어' : ''}${it.p ? ' · 오답 연습' : ''}</span>${sw}</div>`;
   const blankP = `<p class="sent">${blank(sent)}</p>`;
   let body = '';
   if (['meaning', 'word', 'listen', 'guess', 'cloze', 'clozeBare', 'listenSent'].includes(t)) {
@@ -391,7 +408,7 @@ function step() {
     const prompt = t === 'meaning' ? `<div class="word">${esc(x.w)}</div><div class="meta">${esc(x.pos)} · 알맞은 뜻을 고르세요</div><div class="row" style="margin-top:10px">${spkBtn(x.w)}</div>`
       : t === 'word' ? `<div class="ko">${esc(x.ko)}</div><div class="meta">${esc(x.pos)} · 이 뜻의 영어 단어를 고르세요</div>`
       : t === 'listen' ? `<button class="spk huge" data-say="${esc(x.w)}" aria-label="다시 듣기">${ICON}</button><div class="meta" style="text-align:center">단어를 듣고 뜻을 고르세요 · 버튼을 누르면 다시 들려요</div>`
-      : t === 'guess' ? `${blankP}<div class="meta">${esc(sent.ko)}</div><div class="hint">처음 만나는 단어예요. 해석을 보고 빈칸에 들어갈 단어를 추측해 보세요. 아는 단어부터 지워 가면 쉬워요.${S.answer === 'write' ? ' 처음 한 번만 고르고, 다음부터는 직접 써요.' : ''}</div>`
+      : t === 'guess' ? `${blankP}<div class="meta">${esc(sent.ko)}</div><div class="hint">처음 만나는 단어예요. 해석을 보고 빈칸에 들어갈 단어를 추측해 보세요. 아는 단어부터 지워 가면 쉬워요.${S.pick === 'write' ? ' 처음 한 번만 고르고, 다음부터는 직접 써요.' : ''}</div>`
       : t === 'cloze' ? `${blankP}<div class="meta">${esc(sent.ko)}</div><div class="hint">빈칸에 들어갈 단어 (보기는 원형)</div>`
       : t === 'clozeBare' ? `${blankP}<div class="hint">해석 없이 문맥만 보고 고르세요 (보기는 원형)</div>`
       : `<button class="spk huge" data-say="${esc(plain(sent))}" aria-label="문장 다시 듣기">${ICON}</button>${blankP}<div class="hint">문장을 듣고 빈칸에 들린 단어를 고르세요 (보기는 원형)</div>`;
@@ -590,7 +607,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.say) return speak(b.dataset.say);
-  if (b.dataset.answer) { S.answer = b.dataset.answer; save(); return home(); }
+  if (b.dataset.answer) { S.pick = b.dataset.answer; save(); return home(); }
+  if (b.dataset.switch && sess && !sess.answered) { sess.q[sess.i].force = b.dataset.switch; return step(); }
   if (b.dataset.style) { S.style = b.dataset.style; save(); return home(); }
   if (b.dataset.goal) { S.goal = +b.dataset.goal; save(); return home(); }
   if (b.dataset.lv != null) { lf.lv = +b.dataset.lv; return listView(); }
@@ -655,7 +673,7 @@ if (window.claude && claude.use) {
       const remote = snap.exists ? snap.data() : null;
       if (remote && remote.at > (S.at || 0)) {
         const j = JSON.parse(remote.s);
-        if (j && j.v === 1) { S = Object.assign(fresh(), j); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!sess && !pt) render(); }
+        if (j && j.v === 1) { S = Object.assign(fresh(), j); fixPick(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!sess && !pt) render(); }
       }
       docRef = ref; setSync('계정에 저장됨');
       const cached = snap.metadata && snap.metadata.fromCache;

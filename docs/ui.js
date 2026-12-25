@@ -70,7 +70,7 @@ function closetPick(x,y){
 // 교실 모니터
 const countWord=n=>n===20?'스무':['','열','스물','서른'][Math.floor(n/10)]+['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'][n%10]
 function classHud(m,t,num,total,queued){
- logo(588,121,56,CHALK,'#ffb59f');chalk('도자기 채색 시간',588,168,19,{w:500,a:.85});chalk(total+'명 · '+cfg.name+(queued?' · 대기 '+queued+'명':''),588,198,19,{w:500,a:.85})
+ logo(588,121,56,CHALK,'#ffb59f');chalk('도자기 채색 시간',588,168,19,{w:500,a:.85});chalk(total+'명'+(queued?' · 대기 '+queued+'명':''),588,198,19,{w:500,a:.85})
  let rush=m.rushAt>=0;if(rush)rushGlow(t)
  chalk(timeText(Math.max(0,Math.ceil(cfg.limit-t))),1074,112,44,{h:1,...(rush?{fill:'#ffb08f'}:{})});chalk(rush?'집중 감시':'남은 시간',1074,150,18,{w:500,a:.9})
  if(rush&&!m.watch&&t-m.rushAt<2.6){panel(640,348,320,80,16,RED);T('집중 감시 시작!',800,390,40,{h:1,fill:PAPER})}

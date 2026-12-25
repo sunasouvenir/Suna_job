@@ -112,8 +112,7 @@ const colors=['#db4141','#294ea6','#f1bb18','#308b53','#79402c','#f77729','#2827
 let tabletMode=true,G,active=-1,pid=null,pen=0,free=false,strokes=[],tip=null
 const clock=()=>performance.now()/1000,rand=([a,b])=>a+Math.random()*(b-a)
 function stop(){active=-1;if(!rub)pid=null;tip=null} // 문지르는 손가락은 놓치지 않습니다
-// 난이도 규칙: 혼자 하기와 우리 반 게임이 같은 함수를 씁니다.
-function setLevel(k){if(levels[k])Object.assign(cfg,levels[k],{level:k})}
+// 게임 규칙: 혼자 하기와 우리 반 게임이 같은 함수를 씁니다.
 function planBoard(at,heat,last,random=Math.random){ // 끝이 가까울수록 짧아지고, 가끔 돌아섰다가 바로 다시 봅니다
  let double=at>0&&!last&&random()<cfg.double,[a,b]=cfg.board,end=at+(double?.9+.5*random():(a+(b-a)*random())*(1-cfg.ramp*heat))
  return {double,end,fake:!double&&random()<cfg.fakeChance?at+(end-at)*.5:-99}
@@ -424,7 +423,7 @@ for(let i=0;i<5;i++){let [x,y,w]=spots[i],p=g.progress[i];if(p===1){itemDone(i);
 ring(x,y-17,ringSize[i],p,active===i)
 c.save();c.translate(x,y-17);c.rotate((i%2?-.13:.12)+(active===i?.09*S(t*10):0));let d=w*(active===i?1.09+.04*S(t*13):1);c.shadowColor='#67331166';c.shadowBlur=11;c.shadowOffsetY=10;c.drawImage(pics[7],[0,512,1017,0,530][i],Math.floor(i/3)*512,[512,475,518,519,461][i],510,-d/2,-d/2,d,d);c.restore()
 itemName(i)}
-if(!(!studentMode&&g.waiting))if(!caught()||g.finished||g.pause)paintSteps(g.progress[5])
+if(!caught()||g.finished||g.pause)paintSteps(g.progress[5])
 if(!studentMode&&!caught()&&!g.pause&&!g.view&&!g.finished)btn(1400,826,164,52,'제출하기')
 if(caught()&&!g.finished&&!g.pause){
 c.save();c.translate(800,729);c.scale(1.16,1.16);raised(selected,g.time);c.scale(2.3,2.3);dizzy(bonkAge('me',g.release));c.restore()
@@ -577,7 +576,7 @@ let num=pupils.filter(p=>p.until).length,held2=[]
  let scale=Math.min([.67,.895,1.155][row],gap/189)
  if(m.shots)seatAt.set(p.id,[x,y,scale])
  let shift=(x-800)*[.043,.052,.058][row]/scale,depth=[29,37,45][row]
- const held=!!p.until,age=t+p.offset,act=held?-1:host?p.act:m.watch&&!p.slip&&u>.40&&p.act<5?-1:p.act
+ const held=!!p.until,age=t+p.offset,act=held?-1:host?p.act:m.watch&&!p.slip&&u>.40&&p.act<5?5:p.act
  c.save();c.translate(x,y);c.scale(scale,scale)
  setStyle(p);if(host&&!p.on)c.globalAlpha=.55
  underDesk(shift)
@@ -713,7 +712,7 @@ function makeClass(config,random=Math.random){
    if(watch&&!judged&&at>=stage+config.grace-1e-6)judge()
   }
  }
- function state(t){return {level:config.level,rushAt,phase,age:t-since,round,at,stage,end,turn,watch,fake,rank,players:[...seats.values()].filter(p=>p.on||p.in).map(({id,name,i,style,on,ready,act,points,until,pr,seq,...p})=>({id,name,i,style,on,ready,act,points,until,item:p.item,itemId:p.itemId,hit:p.hit&&{...p.hit},sent:p.sent,pr:pr.map(v=>Math.floor(v*10000)/10000),seq,in:p.in}))}}
+ function state(t){return {rushAt,phase,age:t-since,round,at,stage,end,turn,watch,fake,rank,players:[...seats.values()].filter(p=>p.on||p.in).map(({id,name,i,style,on,ready,act,points,until,pr,seq,...p})=>({id,name,i,style,on,ready,act,points,until,item:p.item,itemId:p.itemId,hit:p.hit&&{...p.hit},sent:p.sent,pr:pr.map(v=>Math.floor(v*10000)/10000),seq,in:p.in}))}}
  return {seats,shots,start,join,act,fire,wipe,leave,tick,state}
 }
 
@@ -776,7 +775,7 @@ function choose(){
 }
 function openRoom(){
  roomCode=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000)
- try{setLevel(localStorage.getItem('artlevel'))}catch{};levelButtons();game=makeClass(cfg);$('codeText').textContent=roomCode;$('smcode').textContent='방 '+roomCode
+ for(let el of document.querySelectorAll('.lvnote'))el.textContent=cfg.note;game=makeClass(cfg);$('codeText').textContent=roomCode;$('smcode').textContent='방 '+roomCode
  let url=new URL('student.html',location.href)
  if(testMode)url.search='?test'
  url.hash=new URLSearchParams({r:roomCode,h:owner,...(testMode?{}:{p:ref,k:key})})
@@ -870,7 +869,7 @@ function receive(d){
   if(!me){if(t-wireAt>1.2)announce();return}
   joined=true;sessionStorage.setItem('resume-'+myid,owner)
   if(!testMode)sessionStorage.setItem('artjoin',JSON.stringify({ref,key}))
-  packet=d.s;baseTime=t;msg('');if(packet.level!==cfg.level)setLevel(packet.level)
+  packet=d.s;baseTime=t;msg('')
   applyStudent(me)
  }
 }
@@ -905,7 +904,7 @@ function applyStudent(p){
  $('readyBtn').hidden=!lobby;$('readyBtn').textContent=p.ready?'준비 취소':'준비 완료'
  $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'선생님을 기다리는 중':'준비됐어?'):p.in?'모니터를 봐 줘!':'다음 판에 함께해!'
  if($('rule2'))$('rule2').textContent=lobby?cfg.note:''
- $('info').textContent=lobby?'난이도 '+cfg.name+' · '+n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':s.phase==='play'?'지금 판이 끝나면 자동으로 시작해.':(p.in?(s.rank.indexOf(myid)+1)+'등 · '+p.points+'점　':'')+'다음 판을 준비하고 있어.'
+ $('info').textContent=lobby?n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':s.phase==='play'?'지금 판이 끝나면 자동으로 시작해.':(p.in?(s.rank.indexOf(myid)+1)+'등 · '+p.points+'점　':'')+'다음 판을 준비하고 있어.'
 }
 function input(n){
  if(!connected||mode||!studentMode)return
@@ -922,10 +921,6 @@ function remoteTime(){
  }
 }
 function setStyle(p){sets.forEach(([,a],j)=>a[p.i]=p.style[j])}
-function levelButtons(){ // 선생님이 고르는 난이도. 게임 중에는 바뀌지 않습니다
- for(let box of document.querySelectorAll('.levels'))box.replaceChildren(...Object.entries(levels).map(([k,v])=>{let b=document.createElement('button');b.type='button';b.textContent=v.name;b.className=k===cfg.level?'on':'';b.onclick=()=>{if(packet?.phase==='play')return;setLevel(k);try{localStorage.setItem('artlevel',k)}catch{};dirty=true;levelButtons()};return b}))
- for(let el of document.querySelectorAll('.lvnote'))el.textContent=cfg.note
-}
 function hostView(s,t){
  let list=s.players.filter(p=>p.on)
  $('inQR').hidden=testMode||s.phase!=='play'
@@ -1004,12 +999,8 @@ audioButton.id='snd'
 audioButton.textContent='소리 켜기'
 audioButton.onclick=()=>{soundOn=!soundOn;audioButton.textContent=soundOn?'소리 끄기':'소리 켜기';if(soundOn)chime();else snd.pause()}
 if(bigScreen||solo)document.body.appendChild(audioButton);if(solo)audioButton.className='top'
-// 혼자 하기의 난이도 버튼: 시작 전, 잠깐 멈춤, 결과 화면에 나옵니다. 휴대폰에서도 누르기 쉬운 크기입니다
-let levelBar=null
-if(solo){levelBar=document.createElement('div');levelBar.id='lvbar';levelBar.hidden=true;for(let [k,v] of Object.entries(levels)){let b=document.createElement('button');b.type='button';b.textContent=v.name;b.onclick=()=>{setLevel(k);newRound();showLevelBar()};b.dataset.k=k;levelBar.append(b)}document.body.append(levelBar)}
-function showLevelBar(){if(!levelBar)return;levelBar.hidden=!(tabletMode&&!film&&(G.waiting||G.pause||G.finished&&!G.view));for(let b of levelBar.children)b.classList.toggle('on',b.dataset.k===cfg.level)}
 newRound();play.onclick=enterDesk;enterDesk()
 if(bigScreen)document.title='쉿! 선생님 몰래! · 모의 교실 시안 2'
 
 
-sync();initNet();if(solo)leaveDesk();seen=[0,9,10];let live=true;Promise.all([...pics.map(i=>i.decode()),...['20px Logo','20px LogoL','500 20px Got','700 20px Got','500 20px GotL','700 20px GotL','800 20px Ham','800 20px HamL'].map(f=>document.fonts.load(f,'선A').catch(()=>{}))]).then(()=>{let b=performance.now();function loop(){if(live){showLevelBar();network?networkFrame(clock()):bigScreen?monitor(clock()):tabletMode?desk(clock()):render((performance.now()-b)/1000);requestAnimationFrame(loop)}}loop();window.ready=true;document.getElementById('loading').remove()}).catch(()=>{document.getElementById('loading').innerHTML='그림을 불러오지 못했어요<br><button onclick="location.reload()">다시 열기</button>'})
+sync();initNet();if(solo)leaveDesk();seen=[0,9,10];let live=true;Promise.all([...pics.map(i=>i.decode()),...['20px Logo','20px LogoL','500 20px Got','700 20px Got','500 20px GotL','700 20px GotL','800 20px Ham','800 20px HamL'].map(f=>document.fonts.load(f,'선A').catch(()=>{}))]).then(()=>{let b=performance.now();function loop(){if(live){network?networkFrame(clock()):bigScreen?monitor(clock()):tabletMode?desk(clock()):render((performance.now()-b)/1000);requestAnimationFrame(loop)}}loop();window.ready=true;document.getElementById('loading').remove()}).catch(()=>{document.getElementById('loading').innerHTML='그림을 불러오지 못했어요<br><button onclick="location.reload()">다시 열기</button>'})

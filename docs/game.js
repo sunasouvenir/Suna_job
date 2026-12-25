@@ -662,14 +662,15 @@ function makeClass(config,random=Math.random){
   for(let p of team())p.act=-1
   phase='movie';since=t
  }
+ // 첫 판은 선생님이 시작하기를 눌러야 시작합니다. 준비한 친구만 들어가고 나머지는 다음 판에 함께합니다
+ const canStart=()=>online().filter(p=>p.ready).length>=2
+ function start(t){if(phase==='wait'&&canStart()){phase='count';since=t;return true}return false}
  function tick(t){
   let dt=Math.max(0,t-last);last=t
   for(let [id,p] of seats)if(!p.on&&!p.in&&t-p.left>25)seats.delete(id)
   let list=online()
   if(phase==='wait'||phase==='count'){
-   let all=list.length>=2&&list.every(p=>p.ready)
-   if(phase==='count'&&!all)phase='wait'
-   if(phase==='wait'&&all){phase='count';since=t}
+   if(phase==='count'&&!canStart())phase='wait'
    if(phase==='count'&&t-since>=3)begin(t)
    return
   }
@@ -713,7 +714,7 @@ function makeClass(config,random=Math.random){
   }
  }
  function state(t){return {level:config.level,rushAt,phase,age:t-since,round,at,stage,end,turn,watch,fake,rank,players:[...seats.values()].filter(p=>p.on||p.in).map(({id,name,i,style,on,ready,act,points,until,pr,seq,...p})=>({id,name,i,style,on,ready,act,points,until,item:p.item,itemId:p.itemId,hit:p.hit&&{...p.hit},sent:p.sent,pr:pr.map(v=>Math.floor(v*10000)/10000),seq,in:p.in}))}}
- return {seats,shots,join,act,fire,wipe,leave,tick,state}
+ return {seats,shots,start,join,act,fire,wipe,leave,tick,state}
 }
 
 const $=id=>document.getElementById(id), args=new URLSearchParams(location.search), hash=new URLSearchParams(location.hash.slice(1))
@@ -745,6 +746,7 @@ function initNet(){
    if(!cfgOK()){$('setupmsg').textContent='프로젝트 주소와 공개용 키를 확인해 주세요.';return}
    openRoom()
   }
+  $('startBtn').onclick=()=>{if(connected&&game?.start(clock()))dirty=true}
   $('resetRoom').onclick=()=>{if(confirm('이 방을 닫으면 이번 판의 기록이 사라져요. 닫을까요?'))location.href='index.html'}
   if(testMode||cfgOK())openRoom();else panelTo('setup') // 연결 정보가 있으면 바로 큐알코드를 띄웁니다
  }else{
@@ -901,7 +903,7 @@ function applyStudent(p){
  let lobby=s.phase==='wait'||s.phase==='count',n=s.players.filter(q=>q.on).length
  readyState=p.ready;if(!lobby)wantReady=null;else if(wantReady!==null&&p.ready!==wantReady&&clock()-readyAt>1){readyAt=clock();send('ready',{value:wantReady})} // 준비 신호가 사라지면 다시 보냅니다
  $('readyBtn').hidden=!lobby;$('readyBtn').textContent=p.ready?'준비 취소':'준비 완료'
- $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'친구들 기다리는 중':'준비됐어?'):p.in?'모니터를 봐 줘!':'다음 판에 함께해!'
+ $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'선생님을 기다리는 중':'준비됐어?'):p.in?'모니터를 봐 줘!':'다음 판에 함께해!'
  if($('rule2'))$('rule2').textContent=lobby?cfg.note:''
  $('info').textContent=lobby?'난이도 '+cfg.name+' · '+n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':s.phase==='play'?'지금 판이 끝나면 자동으로 시작해.':(p.in?(s.rank.indexOf(myid)+1)+'등 · '+p.points+'점　':'')+'다음 판을 준비하고 있어.'
 }
@@ -932,6 +934,9 @@ function hostView(s,t){
   $('linkin').hidden=!connected;$('qr').hidden=testMode||!connected;$('invite').hidden=!connected
   buttonText($('roomTitle'),!connected?'연결 중…':s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':'친구들을 기다려요')
   buttonText($('count'),'입장 '+list.length+' / 30　준비 '+list.filter(p=>p.ready).length+'명')
+  let yes=list.filter(p=>p.ready).length,late=list.length-yes
+  $('startBtn').disabled=!connected||s.phase==='count'||yes<2
+  buttonText($('rule'),s.phase==='count'?'준비한 친구 '+yes+'명이 시작해요.':yes<2?'두 명 이상 준비하면 시작할 수 있어요.':late?'아직 준비 안 한 친구가 '+late+'명 있어요. 지금 시작하면 다음 판부터 함께해요.':'모두 준비됐어요!')
   let key=list.map(p=>p.name+p.ready).join(',')
   if(key!==lastUi){lastUi=key;$('roll').replaceChildren(...list.map(p=>{let el=document.createElement('span');el.textContent=p.name+(p.ready?' ✓':'');el.className=p.ready?'ok':'';return el}))}
   return

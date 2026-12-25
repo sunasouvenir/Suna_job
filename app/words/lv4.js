@@ -1,52 +1,52 @@
 addWords(4, `
-reluctant|형용사|꺼리는, 마지못한|He was *reluctant* to admit his mistake.|그는 실수를 인정하기를 꺼렸다.|She gave a *reluctant* smile.|그녀는 마지못해 웃어 보였다.|be reluctant to ~ : ~하기를 꺼리다.
-inevitable|형용사|피할 수 없는|Change is *inevitable*.|변화는 피할 수 없다.|Mistakes are *inevitable* when you learn something new.|새로운 걸 배울 때 실수는 피할 수 없다.|in(부정) + evitable(피할 수 있는).
-perceive|동사|인지하다, 여기다|How do others *perceive* you?|다른 사람들은 너를 어떻게 보니?|Dogs can *perceive* sounds we cannot hear.|개는 우리가 들을 수 없는 소리를 감지할 수 있다.|명사 perception(인식). 철자는 c 뒤라서 ei.
-sufficient|형용사|충분한, 족한(격식)|We don't have *sufficient* evidence.|우리는 충분한 증거가 없다.|Is one week *sufficient* to finish the project?|프로젝트를 끝내기에 일주일이면 충분한가요?|enough의 격식 있는 말. 반대는 insufficient.
-deliberate|형용사|고의의, 신중한|It was a *deliberate* choice.|그것은 의도적인 선택이었다.|The fire was not an accident; it was *deliberate*.|그 화재는 사고가 아니라 고의였다.|deliberately = 일부러.
-abandon|동사|버리다, 포기하다|They *abandoned* the plan.|그들은 그 계획을 포기했다.|The puppy was *abandoned* on the street.|강아지는 길거리에 버려졌다.|사람·장소·계획 모두에 써요.
-emerge|동사|나타나다, 드러나다|New problems *emerged*.|새로운 문제들이 나타났다.|The sun *emerged* from behind the clouds.|해가 구름 뒤에서 나왔다.|emergency(비상사태)와 같은 뿌리: 갑자기 떠오르는 것.
-contradict|동사|모순되다, 반박하다|His actions *contradict* his words.|그의 행동은 그의 말과 모순된다.|Don't *contradict* your teacher in front of everyone.|모두 앞에서 선생님 말씀을 반박하지 마.|contra(반대) + dict(말하다).
-vulnerable|형용사|취약한|Children are *vulnerable* to the cold.|아이들은 추위에 취약하다.|Old computers are *vulnerable* to viruses.|오래된 컴퓨터는 바이러스에 취약하다.|be vulnerable to ~ : ~에 취약하다.
-substantial|형용사|상당한|She received a *substantial* raise.|그녀는 상당한 임금 인상을 받았다.|The storm caused *substantial* damage.|폭풍은 상당한 피해를 일으켰다.|substance(실체)에서 나와 "실속 있게 큰"이라는 느낌.
-interpret|동사|해석하다, 통역하다|How do you *interpret* this poem?|이 시를 어떻게 해석하니?|She *interpreted* for the foreign guests.|그녀는 외국 손님들을 위해 통역했다.|interpreter = 통역사. translator는 번역가.
-comprehensive|형용사|포괄적인, 종합적인|We offer *comprehensive* training.|우리는 종합적인 교육을 제공한다.|This is the most *comprehensive* guide to Seoul.|이것은 서울에 관한 가장 종합적인 안내서다.|comprehensible(이해할 수 있는)과 헷갈리지 마세요.
-alleviate|동사|완화하다|This medicine *alleviates* pain.|이 약은 통증을 완화한다.|New roads were built to *alleviate* traffic.|교통 체증을 완화하려고 새 도로를 지었다.|주로 고통·증상·문제를 덜어줄 때 써요.
-consistent|형용사|일관된, 꾸준한|Be *consistent* with your study.|꾸준히 공부해라.|His story is not *consistent* with the facts.|그의 이야기는 사실과 맞지 않는다.|be consistent with ~ : ~와 일치하다.
-ambiguous|형용사|모호한|The instructions were *ambiguous*.|설명이 모호했다.|Her answer was deliberately *ambiguous*.|그녀의 대답은 일부러 모호했다.|ambi(양쪽): 두 가지로 해석될 수 있는.
-accumulate|동사|축적하다, 쌓이다|Dust *accumulated* on the shelves.|선반에 먼지가 쌓였다.|He *accumulated* a lot of wealth.|그는 많은 재산을 모았다.|ac(~에) + cumul(쌓다). 명사 accumulation.
-acknowledge|동사|인정하다, 감사를 표하다|He *acknowledged* his mistake.|그는 자신의 실수를 인정했다.|I'd like to *acknowledge* everyone who helped.|도와주신 모든 분께 감사드립니다.|knowledge(지식)가 안에 들어 있어요: 알고 있다고 밝히다.
-advocate|동사|옹호하다, 지지하다|She *advocates* for animal rights.|그녀는 동물권을 옹호한다.|Many doctors *advocate* regular exercise.|많은 의사가 규칙적인 운동을 권장한다.|명사로는 "옹호자, 변호사".
-arbitrary|형용사|임의의, 제멋대로인|The rules seemed *arbitrary*.|그 규칙들은 제멋대로인 것 같았다.|Pick an *arbitrary* number between 1 and 10.|1에서 10 사이 아무 숫자나 골라.|이유나 원칙 없이 정한 것.
-assess|동사|평가하다|Teachers *assess* students in many ways.|교사들은 여러 방식으로 학생을 평가한다.|We need to *assess* the damage first.|먼저 피해를 평가해야 한다.|명사 assessment(평가).
-attribute|동사|~의 탓으로 돌리다|He *attributes* his success to hard work.|그는 성공을 노력 덕분으로 돌린다.|The delay was *attributed* to bad weather.|지연은 악천후 때문이었다.|attribute A to B : A를 B의 덕분·탓으로 보다.
-bias|명사|편견, 편향|The news report showed a clear *bias*.|그 뉴스 보도는 분명한 편향을 보였다.|We all have some *bias*.|우리 모두에겐 약간의 편견이 있다.|biased = 편향된.
-coherent|형용사|일관성 있는, 논리 정연한|Her essay was clear and *coherent*.|그녀의 에세이는 명확하고 논리 정연했다.|He was too tired to give a *coherent* answer.|그는 너무 피곤해서 조리 있게 대답하지 못했다.|co(함께) + here(붙다): 잘 붙어 있는.
-compensate|동사|보상하다, 만회하다|The company will *compensate* you for the loss.|회사가 손실을 보상해 줄 것이다.|She works hard to *compensate* for her lack of experience.|그녀는 경험 부족을 만회하려고 열심히 일한다.|compensate for ~. 명사 compensation(보상금).
-controversial|형용사|논란이 많은|It was a *controversial* decision.|그것은 논란이 많은 결정이었다.|The movie dealt with a *controversial* topic.|그 영화는 논쟁적인 주제를 다뤘다.|명사 controversy(논란).
-conventional|형용사|관습적인, 전통적인|She chose a *conventional* career.|그녀는 전형적인 직업을 택했다.|*Conventional* cars use gasoline.|기존 자동차는 휘발유를 쓴다.|convention(관습, 대회) + al.
-cultivate|동사|재배하다, 기르다|Farmers *cultivate* rice in this area.|이 지역 농부들은 쌀을 재배한다.|Reading helps *cultivate* imagination.|독서는 상상력을 기르는 데 도움이 된다.|culture(문화)와 같은 뿌리: 땅·마음을 일구다.
-deteriorate|동사|악화되다|His health began to *deteriorate*.|그의 건강이 나빠지기 시작했다.|The old bridge has *deteriorated* badly.|오래된 다리가 심하게 노후되었다.|스스로 나빠지는 것. 남을 악화시키는 건 worsen/exacerbate.
-diminish|동사|줄어들다, 약해지다|The pain *diminished* after an hour.|한 시간 뒤 통증이 줄었다.|Nothing can *diminish* her achievements.|그 무엇도 그녀의 업적을 깎아내릴 수 없다.|mini(작은)가 들어 있어요.
-distinguish|동사|구별하다|Can you *distinguish* the twins?|그 쌍둥이를 구별할 수 있어?|It's hard to *distinguish* fact from opinion.|사실과 의견을 구별하기는 어렵다.|distinguish A from B. distinguished = 저명한.
-dominant|형용사|지배적인, 우세한|English is the *dominant* language online.|영어는 인터넷에서 지배적인 언어다.|Which hand is your *dominant* hand?|너는 어느 손잡이야?|동사 dominate(지배하다).
-enhance|동사|향상시키다, 높이다|Good lighting *enhances* the room.|좋은 조명은 방을 돋보이게 한다.|The app *enhances* photo quality.|그 앱은 사진 화질을 높여 준다.|improve보다 "더 좋게 덧붙이는" 느낌.
-exaggerate|동사|과장하다|Don't *exaggerate*, it wasn't that bad.|과장하지 마, 그렇게 나쁘진 않았어.|He *exaggerated* the size of the fish he caught.|그는 잡은 물고기 크기를 과장했다.|g가 두 개: exa-GG-erate.
-explicit|형용사|명시적인, 분명한|The rules are *explicit*.|규칙이 명확하게 나와 있다.|She gave *explicit* instructions.|그녀는 분명한 지시를 내렸다.|반대는 implicit(암시적인).
-fluctuate|동사|변동하다|Prices *fluctuate* during the year.|가격은 한 해 동안 오르내린다.|Her mood *fluctuates* a lot.|그녀는 기분 변화가 심하다.|flu-(흐르다): 물결처럼 오르내리다.
-hypothesis|명사|가설|Scientists tested their *hypothesis*.|과학자들은 가설을 검증했다.|The data supports this *hypothesis*.|데이터가 이 가설을 뒷받침한다.|복수형은 hypotheses.
-implicit|형용사|암시적인, 내포된|There was an *implicit* threat in his words.|그의 말에는 은근한 위협이 담겨 있었다.|We had an *implicit* agreement.|우리 사이에는 암묵적인 합의가 있었다.|in(안에) + plic(접다): 안에 접혀 있는.
-inherent|형용사|내재된, 고유의|There are *inherent* risks in any sport.|모든 운동에는 내재된 위험이 있다.|Curiosity is *inherent* in children.|호기심은 아이들의 본성이다.|be inherent in ~ : ~에 내재하다.
-integrate|동사|통합하다|The app *integrates* with your calendar.|그 앱은 캘린더와 연동된다.|Immigrants try to *integrate* into society.|이민자들은 사회에 융화되려 노력한다.|integrate A into B. 명사 integration.
-manipulate|동사|조종하다, 조작하다|He tried to *manipulate* his friends.|그는 친구들을 조종하려 했다.|The photo had been *manipulated*.|그 사진은 조작된 것이었다.|mani(손): 손으로 다루다 → 교묘하게 조종하다.
-moderate|형용사|적당한, 온건한|*Moderate* exercise is good for you.|적당한 운동은 몸에 좋다.|The car was sold at a *moderate* price.|그 차는 적당한 가격에 팔렸다.|in moderation = 적당히.
-notion|명사|개념, 생각|I have no *notion* of what he means.|그가 무슨 뜻인지 전혀 모르겠다.|The *notion* that money brings happiness is common.|돈이 행복을 가져다준다는 생각은 흔하다.|idea, concept와 비슷.
-prevail|동사|우세하다, 널리 퍼져 있다|Justice will *prevail* in the end.|결국 정의가 이길 것이다.|This belief still *prevails* in some areas.|이 믿음은 일부 지역에 아직 널리 퍼져 있다.|prevalent = 널리 퍼진.
-profound|형용사|심오한, 깊은|The book had a *profound* effect on me.|그 책은 나에게 깊은 영향을 미쳤다.|She asked a *profound* question.|그녀는 심오한 질문을 했다.|deep의 격식 있는 말.
-reinforce|동사|강화하다|Steel bars *reinforce* the concrete.|철근은 콘크리트를 보강한다.|Practice *reinforces* what you learn.|연습은 배운 것을 강화한다.|re(다시) + in + force(힘).
-simultaneously|부사|동시에|Two events happened *simultaneously*.|두 사건이 동시에 일어났다.|She can speak and type *simultaneously*.|그녀는 말하면서 동시에 타이핑할 수 있다.|simultaneous interpretation = 동시통역.
-skeptical|형용사|회의적인|I'm *skeptical* about his promises.|나는 그의 약속에 회의적이다.|Scientists were *skeptical* of the claim.|과학자들은 그 주장에 회의적이었다.|be skeptical of/about ~.
-sustain|동사|지속시키다, 유지하다|We can't *sustain* this speed for long.|우리는 이 속도를 오래 유지할 수 없다.|Water is needed to *sustain* life.|생명을 유지하려면 물이 필요하다.|sustainable = 지속 가능한.
-trait|명사|특성, 특징|Honesty is her best *trait*.|정직함이 그녀의 가장 큰 장점이다.|Eye color is a genetic *trait*.|눈 색깔은 유전적 특성이다.|personality trait = 성격 특성.
-conversely|부사|반대로|Some people like summer; *conversely*, others prefer winter.|여름을 좋아하는 사람도 있고, 반대로 겨울을 더 좋아하는 사람도 있다.|Prices rose; *conversely*, sales fell.|가격은 올랐고, 반대로 판매량은 떨어졌다.|on the other hand보다 "정반대"를 강조해요.
+accommodate|동사|수용하다, 편의를 도모하다|The hall can *accommodate* 300 guests.|그 홀은 손님 300명을 수용할 수 있다.|We will try to *accommodate* your request.|요청을 들어드리도록 노력하겠습니다.|철자 주의: cc와 mm 둘 다 겹쳐요. 명사 accommodation(숙소).|토익
+reimburse|동사|(비용을) 상환하다, 환급하다|The company will *reimburse* your travel costs.|회사가 출장비를 환급해 드립니다.|Keep receipts to get *reimbursed*.|환급받으려면 영수증을 보관하세요.|re(다시)+im(안으로)+burse(지갑). 명사 reimbursement.|토익
+itinerary|명사|여행 일정표|I'll email you the *itinerary* for your trip.|출장 일정표를 이메일로 보내 드리겠습니다.|The *itinerary* includes two days in Paris.|일정표에는 파리에서의 이틀이 포함되어 있다.|출장 관련 지문의 단골.|토익
+comply|동사|준수하다|All staff must *comply* with safety rules.|전 직원은 안전 규정을 준수해야 한다.|The product *complies* with EU standards.|그 제품은 EU 기준을 충족한다.|comply with ~. 명사 compliance.|토익
+mandatory|형용사|의무적인|Attendance at the meeting is *mandatory*.|회의 참석은 의무입니다.|Safety training is *mandatory* for new hires.|신입 직원은 안전 교육을 반드시 받아야 한다.|compulsory, required와 같은 뜻. 반대말 optional.|토익
+implement|동사|시행하다, 실행하다|We will *implement* the new policy in June.|6월에 새 정책을 시행한다.|The plan was *implemented* successfully.|그 계획은 성공적으로 실행되었다.|명사 implementation.|토익
+allocate|동사|할당하다, 배분하다|We *allocated* more money to marketing.|마케팅에 더 많은 예산을 배정했다.|Each team is *allocated* a meeting room.|팀마다 회의실이 하나씩 배정된다.|명사 allocation. assign과 비슷.|토익
+compensation|명사|보상(금), 급여|The job offers good *compensation*.|그 일자리는 보수가 좋다.|He received *compensation* for the damage.|그는 피해에 대한 보상을 받았다.|동사 compensate. compensation package = 급여·복지 일체.|토익
+incentive|명사|장려책, 인센티브|Sales staff get a cash *incentive*.|영업 직원은 현금 인센티브를 받는다.|Lower taxes are an *incentive* to invest.|세금 인하는 투자 유인책이다.|사람을 움직이게 하는 보상.|토익
+amend|동사|(법·문서를) 수정하다|The contract was *amended* last week.|계약서는 지난주에 수정되었다.|We need to *amend* the rules.|규정을 수정해야 한다.|명사 amendment(개정, 수정 조항).|토익
+anticipate|동사|예상하다|We *anticipate* strong sales this year.|올해 매출이 좋을 것으로 예상한다.|We didn't *anticipate* such a long delay.|이렇게 오래 지연될 줄은 예상하지 못했다.|expect의 격식 있는 말. 명사 anticipation.|토익
+delegate|동사|(권한을) 위임하다|A good manager knows how to *delegate*.|좋은 관리자는 업무를 맡길 줄 안다.|She *delegated* the task to her assistant.|그녀는 그 일을 비서에게 맡겼다.|명사로는 "대표, 대의원".|토익
+expedite|동사|신속히 처리하다|Can you *expedite* my order?|제 주문을 빨리 처리해 주실 수 있나요?|We paid extra to *expedite* shipping.|배송을 앞당기려고 추가 요금을 냈다.|ex(밖으로)+ped(발): 발에 묶인 걸 풀어 빨리 가게.|토익
+facilitate|동사|용이하게 하다, 진행하다|The new software will *facilitate* teamwork.|새 소프트웨어는 협업을 수월하게 해 줄 것이다.|She *facilitated* the workshop.|그녀가 워크숍 진행을 맡았다.|facilitator = (회의) 진행자.|토익
+oversee|동사|감독하다|She *oversees* the entire project.|그녀가 프로젝트 전체를 총괄한다.|A manager will *oversee* the construction.|관리자가 공사를 감독할 것이다.|over(위에서)+see(보다). supervise와 비슷.|토익
+postpone|동사|연기하다|The meeting was *postponed* until Friday.|회의는 금요일로 연기되었다.|We had to *postpone* the launch.|출시를 미뤄야 했다.|put off와 같은 뜻. post(뒤로)+pone(놓다).|토익
+proficient|형용사|능숙한|Applicants must be *proficient* in English.|지원자는 영어에 능숙해야 한다.|She is *proficient* with design software.|그녀는 디자인 소프트웨어를 능숙하게 다룬다.|proficient in/at ~. 명사 proficiency.|토익
+warranty|명사|품질 보증(서)|The laptop comes with a two-year *warranty*.|그 노트북은 2년 품질 보증이 된다.|Is the repair covered by the *warranty*?|수리가 보증 범위에 포함되나요?|under warranty = 보증 기간 중인.|토익
+surplus|명사|흑자, 잉여|The country had a trade *surplus*.|그 나라는 무역 흑자를 냈다.|We sold the *surplus* stock at a discount.|남은 재고를 할인가에 팔았다.|sur(넘어)+plus(더). 반대말 deficit.|토익
+deficit|명사|적자, 부족액|The company is running a *deficit*.|회사는 적자를 보고 있다.|We need to reduce the budget *deficit*.|재정 적자를 줄여야 한다.|반대말 surplus(흑자).|토익
+terminate|동사|종료하다, 해지하다|The contract was *terminated* early.|계약은 조기에 해지되었다.|You can *terminate* the service at any time.|언제든 서비스를 해지할 수 있습니다.|terminal(종점)과 같은 뿌리. 명사 termination.|토익
+prospective|형용사|장래의, 잠재적인|We met with *prospective* clients.|잠재 고객들과 만났다.|*Prospective* students can visit the campus.|입학 예정 학생들은 캠퍼스를 방문할 수 있다.|prospect(전망, 가망)+ive.|토익
+tentative|형용사|잠정적인|We have a *tentative* date for the meeting.|회의 날짜는 잠정적으로 정해져 있다.|This is only a *tentative* plan.|이건 잠정적인 계획일 뿐이다.|아직 확정되지 않은. tentatively(잠정적으로).|토익
+feasible|형용사|실현 가능한|Is the plan *feasible* within our budget?|그 계획이 우리 예산으로 실현 가능한가요?|We are studying whether it is *feasible*.|그것이 실행 가능한지 검토하고 있다.|명사 feasibility. feasibility study = 타당성 조사.|토익
+preliminary|형용사|예비의, 사전의|The *preliminary* results look good.|예비 결과가 좋아 보인다.|We held a *preliminary* meeting.|사전 회의를 열었다.|pre(앞)+limin(문턱).|토익
+adhere|동사|고수하다, 지키다|Please *adhere* to the schedule.|일정을 꼭 지켜 주세요.|We *adhere* to strict quality standards.|저희는 엄격한 품질 기준을 지킵니다.|adhere to ~. 원래 뜻은 "들러붙다".|토익
+inquiry|명사|문의|Thank you for your *inquiry*.|문의해 주셔서 감사합니다.|We received many *inquiries* about the product.|제품에 대한 문의를 많이 받았다.|동사 inquire(문의하다). 토익 이메일 단골.|토익
+complimentary|형용사|무료의, 칭찬하는|Breakfast is *complimentary* for all guests.|조식은 모든 투숙객에게 무료다.|Guests receive a *complimentary* drink.|손님들은 무료 음료를 받는다.|free의 격식 있는 말. complementary(보완하는)와 철자 구별.|토익
+lease|명사·동사|임대차 계약, 임대하다|We signed a five-year *lease* on the office.|사무실을 5년 임대 계약했다.|The company *leases* its cars.|그 회사는 차량을 리스한다.|rent보다 장기·공식적인 임대.|토익
+premises|명사|부지, 구내|Smoking is not allowed on the *premises*.|구내에서는 흡연이 금지되어 있다.|Please leave the *premises* by 10 p.m.|오후 10시까지 건물에서 나가 주세요.|항상 복수형으로 써요.|토익
+tenant|명사|세입자|The new *tenant* moves in next week.|새 세입자가 다음 주에 입주한다.|*Tenants* must pay rent by the 5th.|세입자는 5일까지 월세를 내야 한다.|반대말 landlord(집주인).|토익
+renewal|명사|갱신|Your contract is up for *renewal*.|계약 갱신 시기가 되었습니다.|We sent a *renewal* notice to members.|회원들에게 갱신 안내를 보냈다.|동사 renew(갱신하다).|토익
+articulate|동사·형용사|분명히 표현하다, 말을 잘하는|She *articulated* her ideas clearly.|그녀는 자기 생각을 명확하게 표현했다.|He is a very *articulate* speaker.|그는 아주 조리 있게 말하는 연사다.|형용사 발음은 아티큘럿, 동사는 아티큘레이트.|스피치
+elaborate|동사|자세히 말하다|Could you *elaborate* on that point?|그 점을 좀 더 자세히 말씀해 주시겠어요?|Let me *elaborate* a little.|조금 더 자세히 설명하겠습니다.|elaborate on ~. 형용사로는 "정교한".|스피치
+coherent|형용사|일관성 있는, 조리 있는|Her argument was clear and *coherent*.|그녀의 주장은 명확하고 조리 있었다.|Make sure your slides tell a *coherent* story.|슬라이드가 하나의 일관된 이야기가 되게 하세요.|명사 coherence. co(함께)+here(붙다).|스피치
+concise|형용사|간결한|Keep your answers *concise*.|답변은 간결하게 하세요.|The report is short and *concise*.|보고서가 짧고 간결하다.|불필요한 말을 뺀. concisely(간결하게).|스피치
+compelling|형용사|설득력 있는, 강렬한|She made a *compelling* case for change.|그녀는 변화의 필요성을 설득력 있게 제시했다.|The speech told a *compelling* story.|그 연설은 강렬한 이야기를 들려주었다.|compel(강요하다)에서 왔어요: 믿지 않을 수 없게 만드는.|스피치
+rhetorical|형용사|수사적인|That was a *rhetorical* question.|그건 수사적인 질문이었어요(답을 바란 게 아니에요).|Good speakers use *rhetorical* devices.|좋은 연사는 수사 기법을 쓴다.|rhetoric(수사학, 화려한 말).|스피치
+anecdote|명사|일화|He opened his talk with a funny *anecdote*.|그는 재미있는 일화로 발표를 시작했다.|Personal *anecdotes* make a speech memorable.|개인적인 일화는 연설을 기억에 남게 한다.|짧은 실제 이야기. 발표 도입에 효과적.|스피치
+credible|형용사|믿을 만한|Use *credible* sources for your data.|데이터는 믿을 만한 출처에서 가져오세요.|The witness was not *credible*.|그 증인은 신뢰할 수 없었다.|명사 credibility(신뢰성). cred(믿다).|스피치
+transition|명사|전환, 넘어가기|Use a clear *transition* between topics.|주제 사이에 분명한 전환 표현을 쓰세요.|The company is in a period of *transition*.|회사는 과도기에 있다.|발표의 "자, 이제 ~로 넘어가죠" 부분.|스피치
+captivate|동사|사로잡다|Her story *captivated* the audience.|그녀의 이야기는 청중을 사로잡았다.|The show *captivated* viewers around the world.|그 쇼는 전 세계 시청자를 사로잡았다.|captive(포로)로 만들다.|스피치
+convey|동사|전달하다|Your tone *conveys* confidence.|말투가 자신감을 전해 줍니다.|It is hard to *convey* emotion in an email.|이메일로 감정을 전달하기는 어렵다.|생각·감정·메시지를 전하다.|스피치
+analogy|명사|비유, 유추|He used a sports *analogy* to explain teamwork.|그는 스포츠에 비유해 팀워크를 설명했다.|Let me draw an *analogy*.|비유를 하나 들어 보겠습니다.|draw an analogy = 비유하다.|스피치
+acknowledge|동사|인정하다, 감사를 표하다|I'd like to *acknowledge* the team's hard work.|팀의 노고에 감사를 표하고 싶습니다.|He *acknowledged* his mistake.|그는 자기 실수를 인정했다.|명사 acknowledgment. k는 소리 나지 않아요.|스피치
+assert|동사|주장하다, 단언하다|She *asserted* that the plan would work.|그녀는 그 계획이 성공할 거라고 단언했다.|He *asserts* his opinion with confidence.|그는 자신 있게 의견을 주장한다.|형용사 assertive(자기주장이 강한).|스피치
+refute|동사|반박하다|He *refuted* the claim with clear data.|그는 명확한 데이터로 그 주장을 반박했다.|It is hard to *refute* this evidence.|이 증거를 반박하기는 어렵다.|명사 refutation. 토론의 핵심 동사.|스피치
+objection|명사|이의, 반대|Are there any *objections* to the plan?|계획에 이의 있으신가요?|She raised an *objection* during the meeting.|그녀는 회의에서 반대 의견을 냈다.|동사 object(반대하다). raise an objection.|스피치
+spontaneous|형용사|즉흥적인, 자발적인|His joke was completely *spontaneous*.|그의 농담은 완전히 즉흥적이었다.|The crowd gave a *spontaneous* round of applause.|군중이 저절로 박수를 쳤다.|준비하지 않은, 저절로 나온.|스피치
+rehearse|동사|리허설하다, 예행연습하다|*Rehearse* your speech at least three times.|연설은 최소 세 번 예행연습하세요.|We *rehearsed* the presentation as a team.|팀으로 발표를 리허설했다.|명사 rehearsal.|스피치
 `);

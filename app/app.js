@@ -17,11 +17,16 @@ const lvName = n => (LV.find(l => l.lv === n) || LV[0]).name;
 // ── 상태
 const STAGES = ['새 단어', '학습 중', '익숙해짐', '장기 기억'];
 const SCOL = ['var(--line)', 'var(--sun)', 'var(--red)', '#2f6fdb'];
-const fresh = () => ({ v: 1, style: 'sent', answer: 'mix', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0 });
+const fresh = () => ({ v: 1, style: 'sent', answer: 'mix', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0, topic: 'all' });
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) S = Object.assign(fresh(), j); } catch (e) {}
 // 답하는 방식: random(고르기·쓰기 랜덤, 기본) · mix(단계별) · write(쓰기만)
-const fixPick = () => { if (!S.pick) S.pick = S.answer === 'write' ? 'write' : 'random'; };
+// 단어 목록이 바뀌면 사라진 단어의 기록은 정리해요
+const fixPick = () => {
+  if (!S.pick) S.pick = S.answer === 'write' ? 'write' : 'random';
+  if (!['all', '토익', '스피치'].includes(S.topic)) S.topic = 'all';
+  for (const k of ['cards', 'wrong']) for (const w of Object.keys(S[k])) if (!byW[w]) delete S[k][w];
+};
 fixPick();
 
 // ── 저장: 이 기기(localStorage) + 로그인 시 계정(db)
@@ -62,18 +67,26 @@ function mode() { const a = acc(); if (S.recent.length < 10) return 'mid'; retur
 function streakNow() { const k = dkey(), y = dkey(addDays(Date.now(), -1)); return S.lastDay === k || S.lastDay === y ? S.streak : 0; }
 function dueWords() {
   const now = Date.now();
-  return Object.entries(S.cards).filter(([, c]) => c.st === 'learn' || c.due <= now).sort((a, b) => a[1].due - b[1].due).map(([w]) => w);
+  return Object.entries(S.cards).filter(([w, c]) => byW[w] && (c.st === 'learn' || c.due <= now)).sort((a, b) => a[1].due - b[1].due).map(([w]) => w);
 }
 function newQuota() {
   const t = S.days[dkey()];
   const g = (S.slow ? Math.ceil(S.goal / 2) : S.goal) + (S.extra || 0);
   return Math.max(0, g - (t ? t.n : 0));
 }
+// 주제: all(전체) · 토익 · 스피치
+const inTopic = x => S.topic === 'all' || x.tag === S.topic;
 function nextNew(n) {
   const out = [];
   for (let lv = S.level || 1; lv <= 6 && out.length < n; lv++)
-    for (const x of shuffle(W.filter(y => y.lv === lv && !S.cards[y.w]))) if (out.length < n) out.push(x.w);
+    for (const x of shuffle(W.filter(y => y.lv === lv && inTopic(y) && !S.cards[y.w]))) if (out.length < n) out.push(x.w);
   return out;
+}
+// 레벨 진행: 지금 레벨에서 (고른 주제의) 아직 안 배운 단어 수
+function lvProgress() {
+  const all = W.filter(x => x.lv === S.level && inTopic(x));
+  const left = all.filter(x => !S.cards[x.w]).length;
+  return { total: all.length, left, done: all.length - left };
 }
 
 // ── 간격 반복 채점 (0 틀림 · 1 어려움 · 2 보통 · 3 쉬움)
@@ -224,6 +237,10 @@ function home() {
   const el = $('#v-home');
   const t = S.days[dkey()] || { xp: 0, n: 0, r: 0, c: 0, t: 0 };
   const due = dueWords().length, nq = Math.min(newQuota(), nextNew(99).length);
+  const pg = lvProgress(), perDay = S.slow ? Math.ceil(S.goal / 2) : S.goal;
+  const lvLine = !S.level ? '' : pg.left ? `<div class="lvup"><div><b>${pg.left}개</b> 더 배우면 ${S.level < 6 ? `레벨 업 → ${S.level + 1}레벨 ${esc(lvName(S.level + 1))}` : '모든 레벨 완주'}<span>하루 ${perDay}개면 약 ${Math.ceil(pg.left / perDay)}일</span></div>
+      <div class="bar"><i style="width:${pg.done / Math.max(1, pg.total) * 100}%"></i></div><small>${S.level}레벨 ${pg.done}/${pg.total}${S.topic === 'all' ? '' : ' · ' + esc(S.topic) + '만'}</small></div>`
+    : `<div class="lvup"><div><b>${S.level < 6 ? '다음 학습에서 레벨 업' : '6레벨까지 모두 배웠어요'}</b><span>${S.level < 6 ? '이 레벨 단어를 모두 배웠어요' : '이제 복습으로 기억을 굳혀요'}</span></div></div>`;
   const learned = Object.keys(S.cards).length, a = acc();
   const goalChips = [5, 10, 15, 20].map(g => `<button class="chip" data-goal="${g}" aria-pressed="${S.goal === g}">${g}개</button>`).join('');
   let hero;
@@ -246,6 +263,7 @@ function home() {
       </div>
       <div class="row">${doneToday ? '<button class="btn" id="b-more">새 단어 5개 더</button>' : '<button class="btn" id="b-start">학습 시작</button>'}
         <button class="btn ghost sm" id="b-place">레벨 다시 측정</button></div>
+      ${lvLine}
     </div>`;
   }
   // 7일 예보
@@ -273,6 +291,9 @@ function home() {
         <button class="chip" data-style="sent" aria-pressed="${S.style === 'sent'}">문장으로 배우기</button>
         <button class="chip" data-style="card" aria-pressed="${S.style !== 'sent'}">단어 카드로 배우기</button></div>
         <p class="note">${S.style === 'sent' ? '새 단어를 예문 빈칸에서 먼저 추측하고, 단어마다 예문 두 개로 빈칸 채우기를 하며 익혀요.' : '뜻과 예문 카드를 먼저 보고, 뜻·단어 고르기와 철자 쓰기로 익혀요.'}</p></div>
+      <div class="card"><h3>공부할 주제</h3><div class="row">
+        ${[['all', '전체'], ['토익', '토익만'], ['스피치', '스피치만']].map(([k, l]) => `<button class="chip" data-topic="${k}" aria-pressed="${S.topic === k}">${l}</button>`).join('')}</div>
+        <p class="note">${S.topic === '토익' ? '토익 빈출 업무 어휘(채용·계약·재무·회의)만 새로 배워요.' : S.topic === '스피치' ? '발표·연설·토론에서 쓰는 표현만 새로 배워요.' : '레벨마다 토익 32개, 스피치 18개를 섞어서 배워요.'} 이미 배운 단어의 복습은 주제와 상관없이 계속 나와요.</p></div>
       <div class="card"><h3>답하는 방식</h3><div class="row">
         <button class="chip" data-answer="random" aria-pressed="${S.pick === 'random'}">랜덤으로 섞기</button>
         <button class="chip" data-answer="mix" aria-pressed="${S.pick === 'mix'}">단계별</button>
@@ -360,7 +381,7 @@ function frame(inner) {
 const pattern = (w, n) => [...w].map((ch, i) => `<i${i < n ? ' class="on"' : ''}>${i < n ? esc(ch) : ''}</i>`).join('');
 // 단어 카드: 단어·뜻·예문 두 개·팁
 const wordCard = x => `<div class="word">${esc(x.w)}</div>
-  <div class="meta">${esc(x.pos)} · ${x.lv}레벨</div>
+  <div class="meta">${esc(x.pos)} · ${x.lv}레벨 · ${esc(x.tag)}</div>
   <div class="ko">${esc(x.ko)}</div>
   ${x.ss.map(s => `<p class="sent">${marked(s)}</p><p class="meta">${esc(s.ko)}</p>`).join('')}
   <div class="tip">${esc(x.tip)}</div>
@@ -582,25 +603,33 @@ function wrongView() {
 }
 
 // ── 단어장
-let lf = { q: '', lv: 0 };
+let lf = { q: '', lv: 0, tp: '' };
 function listView() {
   const el = $('#v-list');
   if (!el.dataset.ready) {
     el.innerHTML = `<div class="toolbar"><input id="lq" type="search" placeholder="단어나 뜻 검색" aria-label="검색">
-      <div class="row">${[0, ...LV.map(l => l.lv)].map(l => `<button class="chip" data-lv="${l}" aria-pressed="${lf.lv === l}">${l ? l + ' ' + esc(lvName(l)) : '전체'}</button>`).join('')}</div></div><div class="list" id="ll"></div>`;
+      <div class="row">${[0, ...LV.map(l => l.lv)].map(l => `<button class="chip" data-lv="${l}" aria-pressed="${lf.lv === l}">${l ? l + ' ' + esc(lvName(l)) : '전체'}</button>`).join('')}</div>
+      <div class="row">${[['', '모든 주제'], ['토익', '토익'], ['스피치', '스피치']].map(([k, l]) => `<button class="chip" data-tp="${k}" aria-pressed="${lf.tp === k}">${l}</button>`).join('')}</div></div><div class="list" id="ll"></div>`;
     el.dataset.ready = '1';
   }
   document.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.lv === lf.lv)));
+  document.querySelectorAll('[data-tp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tp === lf.tp)));
   const q = lf.q.toLowerCase();
-  const rows = W.filter(x => (!lf.lv || x.lv === lf.lv) && (!q || x.w.includes(q) || x.ko.includes(q)));
+  const rows = W.filter(x => (!lf.lv || x.lv === lf.lv) && (!lf.tp || x.tag === lf.tp) && (!q || x.w.includes(q) || x.ko.includes(q)));
   $('#ll').innerHTML = rows.length ? rows.map(x => { const c = S.cards[x.w], st = stage(c);
     const nx = c && c.st === 'review' ? Math.round((c.due - sod()) / 864e5) : null;
-    return `<div class="item"><h3>${esc(x.w)} <small>${x.lv}레벨</small></h3><p><b>${esc(x.ko)}</b> · ${esc(x.pos)}</p>
+    return `<div class="item"><h3>${esc(x.w)} <small>${x.lv}레벨 · ${esc(x.tag)}</small></h3><p><b>${esc(x.ko)}</b> · ${esc(x.pos)}</p>
       <p><span class="tag" style="${st ? `background:${SCOL[st]};color:${st === 1 ? '#1d1b3a' : '#fff'}` : ''}">${STAGES[st]}</span>
       ${nx != null ? `<span class="meta"> · ${nx <= 0 ? '오늘 복습' : nx + '일 뒤 복습'}</span>` : ''}</p></div>`; }).join('')
     : '<div class="empty"><b>찾는 단어가 없어요</b>검색어를 바꿔 보세요.</div>';
 }
-addEventListener('claude:export', e => e.detail.setRows('#ll', W.map(x => { const c = S.cards[x.w]; return { 단어: x.w, 레벨: x.lv, 품사: x.pos, 뜻: x.ko, 예문: x.ss.map(plain).join(' / '), 해석: x.ss.map(o => o.ko).join(' / '), 단계: STAGES[stage(c)], '다음 복습': c && c.st === 'review' ? dkey(c.due) : '' }; })));
+addEventListener('claude:export', e => e.detail.setRows('#ll', W.map(x => { const c = S.cards[x.w]; return { 단어: x.w, 레벨: x.lv, 주제: x.tag, 품사: x.pos, 뜻: x.ko, 예문: x.ss.map(plain).join(' / '), 해석: x.ss.map(o => o.ko).join(' / '), 단계: STAGES[stage(c)], '다음 복습': c && c.st === 'review' ? dkey(c.due) : '' }; })));
+
+// 좁은 화면에서 세로로 쌓이는 표: 각 칸에 열 제목을 붙여요
+document.querySelectorAll('table.stack').forEach(t => {
+  const h = [...t.querySelectorAll('thead th')].map(th => th.textContent);
+  t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { td.dataset.l = h[i] || ''; }));
+});
 
 // ── 이벤트
 document.addEventListener('click', e => {
@@ -609,6 +638,8 @@ document.addEventListener('click', e => {
   if (b.dataset.say) return speak(b.dataset.say);
   if (b.dataset.answer) { S.pick = b.dataset.answer; save(); return home(); }
   if (b.dataset.switch && sess && !sess.answered) { sess.q[sess.i].force = b.dataset.switch; return step(); }
+  if (b.dataset.topic) { S.topic = b.dataset.topic; save(); return home(); }
+  if (b.dataset.tp != null) { lf.tp = b.dataset.tp; return listView(); }
   if (b.dataset.style) { S.style = b.dataset.style; save(); return home(); }
   if (b.dataset.goal) { S.goal = +b.dataset.goal; save(); return home(); }
   if (b.dataset.lv != null) { lf.lv = +b.dataset.lv; return listView(); }

@@ -1,52 +1,52 @@
 addWords(1, `
-borrow|동사|빌리다|Can I *borrow* your pen?|펜 좀 빌려도 될까요?|She *borrowed* three books from the library.|그녀는 도서관에서 책 세 권을 빌렸다.|borrow는 "빌려 오다", lend는 "빌려 주다". 방향이 반대예요.
-decide|동사|결정하다|We *decided* to stay home.|우리는 집에 있기로 결정했다.|I can't *decide* what to wear.|뭘 입을지 못 정하겠어.|decide to + 동사원형. 명사는 decision(결정).
-early|형용사·부사|이른, 일찍|I woke up *early* today.|나는 오늘 일찍 일어났다.|We had an *early* dinner.|우리는 이른 저녁을 먹었다.|반대말은 late(늦은, 늦게).
-invite|동사|초대하다|She *invited* me to her party.|그녀는 나를 파티에 초대했다.|Thanks for *inviting* us!|초대해 줘서 고마워!|명사 invitation은 초대, 초대장.
-quiet|형용사|조용한|Please be *quiet* in the library.|도서관에서는 조용히 해 주세요.|It's very *quiet* here at night.|여기는 밤에 아주 조용하다.|quite(꽤)와 철자 혼동 주의. quiet는 e가 뒤에 와요.
-remember|동사|기억하다|I *remember* his name.|나는 그의 이름을 기억한다.|*Remember* to lock the door.|문 잠그는 거 기억해.|remember to ~(할 것을 기억하다) vs remember ~ing(한 것을 기억하다).
-strange|형용사|이상한, 낯선|I heard a *strange* noise.|나는 이상한 소리를 들었다.|It felt *strange* to be back home.|집에 돌아오니 기분이 묘했다.|stranger는 "낯선 사람".
-hungry|형용사|배고픈|I'm so *hungry*.|나 너무 배고파.|The kids were *hungry* after school.|아이들은 방과 후에 배가 고팠다.|hunger(배고픔) + y. angry(화난)와 헷갈리지 마세요.
-travel|동사|여행하다|They *travel* every summer.|그들은 매년 여름 여행한다.|I want to *travel* around Europe.|나는 유럽을 여행하고 싶다.|trip은 짧은 여행 한 번, travel은 여행하는 일 전반.
-enough|형용사|충분한|We have *enough* time.|우리는 시간이 충분하다.|Is there *enough* food for everyone?|모두가 먹을 만큼 음식이 충분해?|형용사를 꾸밀 땐 뒤에 붙어요: old enough(충분히 나이 든).
-forget|동사|잊다|Don't *forget* your umbrella.|우산 잊지 마.|I *forgot* her birthday.|나는 그녀의 생일을 잊어버렸다.|과거형 forgot, 과거분사 forgotten.
-heavy|형용사|무거운|This box is too *heavy*.|이 상자는 너무 무겁다.|My bag is *heavy* with books.|내 가방은 책 때문에 무겁다.|heavy rain(폭우)처럼 "심한"이라는 뜻도 있어요.
-worry|동사|걱정하다|Don't *worry* about it.|그건 걱정하지 마.|My mom *worries* when I come home late.|내가 늦게 오면 엄마가 걱정하신다.|worry about ~ : ~에 대해 걱정하다.
-famous|형용사|유명한|Paris is *famous* for the Eiffel Tower.|파리는 에펠탑으로 유명하다.|He wants to be a *famous* singer.|그는 유명한 가수가 되고 싶어 한다.|be famous for ~ : ~로 유명하다.
-practice|동사|연습하다|I *practice* the piano every day.|나는 매일 피아노를 연습한다.|You need to *practice* speaking more.|너는 말하기를 더 연습해야 해.|명사로도 쓰여요: Practice makes perfect.
-arrive|동사|도착하다|The train *arrived* on time.|기차가 제시간에 도착했다.|What time will you *arrive* in Busan?|부산에 몇 시에 도착해?|도시·나라 앞엔 arrive in, 건물·장소 앞엔 arrive at.
-believe|동사|믿다|I can't *believe* it!|믿을 수가 없어!|Do you *believe* in ghosts?|너는 귀신이 있다고 믿니?|believe in ~ : ~의 존재(가치)를 믿다.
-careful|형용사|조심하는, 신중한|Be *careful* with that knife.|그 칼 조심해.|She is a very *careful* driver.|그녀는 아주 조심스러운 운전자다.|care(주의) + ful(가득한). 반대는 careless.
-cheap|형용사|싼|This shirt was really *cheap*.|이 셔츠는 정말 쌌다.|Let's find a *cheap* hotel.|싼 호텔을 찾아보자.|반대는 expensive(비싼).
-choose|동사|고르다, 선택하다|You can *choose* any color.|아무 색이나 골라도 돼.|She *chose* the red dress.|그녀는 빨간 드레스를 골랐다.|choose-chose-chosen. 명사는 choice.
-comfortable|형용사|편안한|These shoes are very *comfortable*.|이 신발은 아주 편하다.|Make yourself *comfortable*.|편하게 계세요.|comfort(편안함) + able.
-dangerous|형용사|위험한|It's *dangerous* to swim here.|여기서 수영하는 건 위험하다.|Smoking is *dangerous* for your health.|흡연은 건강에 위험하다.|danger(위험) + ous.
-different|형용사|다른|We have *different* opinions.|우리는 의견이 다르다.|This city looks *different* at night.|이 도시는 밤에 달라 보인다.|be different from ~ : ~와 다르다.
-difficult|형용사|어려운|This test was *difficult*.|이 시험은 어려웠다.|It's *difficult* to say goodbye.|작별 인사를 하는 건 어렵다.|hard와 비슷. 명사는 difficulty.
-during|전치사|~ 동안|I fell asleep *during* the movie.|나는 영화 보는 동안 잠들었다.|Please turn off your phone *during* the class.|수업 중에는 휴대폰을 꺼 주세요.|during 뒤엔 명사, while 뒤엔 문장(주어+동사).
-empty|형용사|빈, 비어 있는|The fridge is *empty*.|냉장고가 텅 비었다.|The streets were *empty* early in the morning.|이른 아침이라 거리가 텅 비어 있었다.|반대는 full(가득 찬).
-finish|동사|끝내다|Did you *finish* your homework?|숙제 다 끝냈어?|I'll *finish* this report by Friday.|금요일까지 이 보고서를 끝낼게.|finish 뒤에는 -ing: finish reading.
-foreign|형용사|외국의|Can you speak a *foreign* language?|외국어 할 줄 알아?|Many *foreign* tourists visit Seoul.|많은 외국인 관광객이 서울을 방문한다.|foreigner는 외국인. g는 소리 나지 않아요.
-full|형용사|가득 찬, 배부른|The bus was *full* of students.|버스는 학생들로 가득 찼다.|No more for me, I'm *full*.|저는 그만 먹을게요, 배불러요.|be full of ~ : ~로 가득하다.
-happen|동사|일어나다, 발생하다|What *happened* to your leg?|다리 왜 그래?|Accidents can *happen* anywhere.|사고는 어디서나 일어날 수 있다.|happen to ~ : 우연히 ~하다.
-hurry|동사|서두르다|*Hurry* up, or we'll miss the bus!|서둘러, 안 그러면 버스 놓쳐!|There's no need to *hurry*.|서두를 필요 없어.|in a hurry = 급하게, 서둘러.
-kind|형용사|친절한|It's very *kind* of you to help.|도와주시다니 정말 친절하시네요.|The nurse was *kind* to everyone.|그 간호사는 모두에게 친절했다.|명사로는 "종류": what kind of ~?
-lose|동사|잃어버리다, 지다|I *lost* my keys again.|나 또 열쇠를 잃어버렸어.|Our team *lost* the game.|우리 팀이 경기에 졌다.|lose-lost-lost. loose(느슨한)와 철자 주의.
-mistake|명사|실수|Everyone makes *mistakes*.|누구나 실수를 한다.|I took your umbrella by *mistake*.|실수로 네 우산을 가져갔어.|make a mistake = 실수하다.
-often|부사|자주|I *often* go jogging in the park.|나는 공원에서 자주 조깅한다.|How *often* do you eat out?|외식은 얼마나 자주 해?|빈도부사는 보통 일반동사 앞, be동사 뒤.
-perfect|형용사|완벽한|The weather is *perfect* for a picnic.|소풍 가기에 날씨가 완벽하다.|Nobody is *perfect*.|완벽한 사람은 없다.|perfectly = 완벽하게.
-ready|형용사|준비된|Are you *ready* to go?|갈 준비 됐어?|Dinner is *ready*!|저녁 준비 다 됐어!|get ready for ~ : ~할 준비를 하다.
-safe|형용사|안전한|Keep your passport in a *safe* place.|여권은 안전한 곳에 보관해.|Is it *safe* to walk here at night?|여기 밤에 걸어 다녀도 안전해?|명사 safety(안전).
-save|동사|구하다, 저축하다|He *saved* a child from the fire.|그는 화재에서 아이를 구했다.|I'm *saving* money for a new laptop.|나는 새 노트북을 사려고 돈을 모으고 있다.|"시간·돈을 아끼다", "파일을 저장하다"의 뜻도 있어요.
-share|동사|나누다, 함께 쓰다|Let's *share* this pizza.|이 피자 나눠 먹자.|I *share* a room with my sister.|나는 여동생과 방을 같이 쓴다.|share A with B : A를 B와 나누다.
-special|형용사|특별한|Today is a *special* day for us.|오늘은 우리에게 특별한 날이다.|Is there anything *special* you want to eat?|특별히 먹고 싶은 거 있어?|especially = 특히.
-spend|동사|(돈·시간을) 쓰다|I *spent* too much money on clothes.|나는 옷에 돈을 너무 많이 썼다.|We *spent* the weekend at the beach.|우리는 주말을 해변에서 보냈다.|spend + 시간 + -ing : ~하며 시간을 보내다.
-tired|형용사|피곤한|I'm too *tired* to go out.|너무 피곤해서 못 나가겠어.|You look *tired* today.|너 오늘 피곤해 보여.|be tired of ~ : ~에 싫증 나다.
-together|부사|함께|Let's have lunch *together*.|같이 점심 먹자.|They have worked *together* for years.|그들은 수년간 함께 일했다.|to + get + her로 쪼개 외우면 철자가 쉬워요.
-visit|동사|방문하다|I *visited* my grandparents last week.|나는 지난주에 조부모님을 찾아뵈었다.|You should *visit* Jeju Island.|제주도에 꼭 가 봐.|visit 뒤엔 to 없이 바로: visit Seoul.
-wait|동사|기다리다|Please *wait* a moment.|잠시만 기다려 주세요.|I've been *waiting* for you for an hour.|한 시간째 너를 기다리고 있었어.|wait for ~ : ~를 기다리다.
-weather|명사|날씨|How's the *weather* today?|오늘 날씨 어때?|The *weather* was cold and rainy.|날씨가 춥고 비가 왔다.|whether(~인지)와 발음이 같아요. 철자 주의.
-healthy|형용사|건강한, 건강에 좋은|Eat *healthy* food.|건강에 좋은 음식을 먹어라.|My grandfather is still *healthy*.|우리 할아버지는 여전히 건강하시다.|health(건강) + y.
-busy|형용사|바쁜|I'm *busy* this weekend.|나 이번 주말에 바빠.|This street is always *busy*.|이 거리는 항상 붐빈다.|be busy -ing : ~하느라 바쁘다.
-lend|동사|빌려주다|Can you *lend* me some money?|돈 좀 빌려줄 수 있어?|I *lent* my bike to Minsu.|나는 민수에게 자전거를 빌려줬다.|lend-lent-lent. 빌려 "주는" 쪽이 lend.
+schedule|명사·동사|일정, 일정을 잡다|Let's check the *schedule* for next week.|다음 주 일정을 확인해 봅시다.|The meeting is *scheduled* for 3 p.m.|회의는 오후 3시로 잡혀 있다.|be scheduled for + 시간 = ~로 예정되어 있다. 토익 듣기 단골.|토익
+appointment|명사|약속, 예약|I have an *appointment* with a client at ten.|10시에 고객과 약속이 있다.|Please call to make an *appointment*.|예약하시려면 전화해 주세요.|make an appointment = 약속(예약)을 잡다.|토익
+deadline|명사|마감 기한|The *deadline* for the report is Friday.|보고서 마감은 금요일이다.|We worked late to meet the *deadline*.|마감을 맞추려고 늦게까지 일했다.|meet the deadline = 마감을 지키다.|토익
+client|명사|고객, 의뢰인|We are meeting a new *client* today.|오늘 새 고객을 만난다.|Our *clients* are mostly small businesses.|우리 고객은 대부분 소규모 업체다.|customer는 물건을 사는 손님, client는 서비스를 맡기는 고객.|토익
+employee|명사|직원|All *employees* must wear an ID badge.|모든 직원은 사원증을 착용해야 한다.|The company has over 500 *employees*.|그 회사에는 직원이 500명 넘게 있다.|employer는 고용주. -ee는 "받는 사람".|토익
+department|명사|부서|She works in the sales *department*.|그녀는 영업부에서 일한다.|Please contact the accounting *department*.|회계부에 문의해 주세요.|human resources(HR) department = 인사부.|토익
+document|명사|문서, 서류|Please sign the *document* at the bottom.|문서 하단에 서명해 주세요.|I'll email you the *documents* today.|오늘 서류를 이메일로 보내 드릴게요.|동사로는 "기록하다".|토익
+reserve|동사|예약하다|I'd like to *reserve* a table for four.|4명 자리를 예약하고 싶어요.|The conference room is *reserved* until noon.|회의실은 정오까지 예약되어 있다.|명사 reservation(예약). book과 같은 뜻.|토익
+cancel|동사|취소하다|The flight was *canceled* due to bad weather.|악천후로 항공편이 취소되었다.|I need to *cancel* my order.|주문을 취소해야 해요.|명사 cancellation(취소).|토익
+confirm|동사|확인하다, 확정하다|Please *confirm* your reservation by email.|이메일로 예약을 확정해 주세요.|Can you *confirm* the meeting time?|회의 시간을 확인해 줄 수 있나요?|명사 confirmation(확인). 토익 이메일 지문 단골.|토익
+attend|동사|참석하다|Ten people will *attend* the workshop.|10명이 워크숍에 참석할 예정이다.|I couldn't *attend* the meeting yesterday.|어제 회의에 참석하지 못했다.|attend 뒤에 to 없이 바로: attend the meeting.|토익
+contract|명사|계약(서)|Both sides signed the *contract*.|양측이 계약서에 서명했다.|The *contract* ends in June.|계약은 6월에 끝난다.|sign a contract = 계약을 맺다.|토익
+budget|명사|예산|We have a limited *budget* this year.|올해는 예산이 한정되어 있다.|The project went over *budget*.|그 프로젝트는 예산을 초과했다.|over budget = 예산 초과, within budget = 예산 내.|토익
+discount|명사|할인|Members get a 10% *discount*.|회원은 10% 할인을 받는다.|Is there a *discount* for large orders?|대량 주문에 할인이 있나요?|at a discount = 할인된 가격으로.|토익
+receipt|명사|영수증|Please keep your *receipt* for returns.|반품하시려면 영수증을 보관해 주세요.|I need a *receipt* for my expense report.|경비 보고서에 영수증이 필요하다.|p는 소리 나지 않아요: 리시트.|토익
+refund|명사|환불|You can get a full *refund* within 30 days.|30일 이내에 전액 환불받을 수 있다.|The customer asked for a *refund*.|그 고객은 환불을 요청했다.|동사로도 써요: refund the money.|토익
+deliver|동사|배달하다, (연설을) 하다|We *deliver* orders within two days.|주문은 이틀 안에 배송해 드립니다.|She *delivered* a speech at the conference.|그녀는 학회에서 연설을 했다.|deliver a speech/presentation = 연설·발표를 하다. 토익과 스피치 모두 단골.|토익
+available|형용사|이용 가능한, 시간이 되는|Is Mr. Kim *available* this afternoon?|김 씨가 오늘 오후에 시간이 되나요?|The product is *available* online.|그 제품은 온라인에서 구입할 수 있다.|사람은 "시간이 되는", 물건은 "구할 수 있는".|토익
+colleague|명사|동료|I had lunch with my *colleagues*.|동료들과 점심을 먹었다.|Let me introduce my *colleague*, Ms. Park.|제 동료 박 씨를 소개하겠습니다.|coworker와 같은 뜻.|토익
+hire|동사|고용하다|We plan to *hire* three new engineers.|신입 엔지니어 세 명을 채용할 계획이다.|She was *hired* last month.|그녀는 지난달 채용되었다.|new hire = 신입 사원.|토익
+apply|동사|지원하다, 적용하다|I *applied* for the marketing position.|나는 마케팅 직에 지원했다.|The discount *applies* to all items.|할인은 모든 품목에 적용된다.|apply for 일자리 / apply to 대상. 명사 application.|토익
+interview|명사|면접, 인터뷰|I have a job *interview* tomorrow.|내일 면접이 있다.|The *interview* lasted about an hour.|면접은 한 시간쯤 걸렸다.|interviewer(면접관), interviewee(면접자).|토익
+salary|명사|급여, 연봉|The *salary* depends on experience.|급여는 경력에 따라 다르다.|She asked for a higher *salary*.|그녀는 연봉 인상을 요구했다.|wage는 시급·주급처럼 짧은 단위의 임금.|토익
+delay|명사|지연|We apologize for the *delay*.|지연된 점 사과드립니다.|There was a two-hour *delay* at the airport.|공항에서 두 시간 지연이 있었다.|동사로도 써요: be delayed(지연되다).|토익
+purchase|동사|구매하다|You can *purchase* tickets online.|표는 온라인으로 구매할 수 있다.|The company *purchased* new computers.|회사는 새 컴퓨터를 구입했다.|buy의 격식 있는 말. 명사로도 써요.|토익
+branch|명사|지점|The bank opened a new *branch* downtown.|그 은행은 시내에 새 지점을 열었다.|She transferred to the Busan *branch*.|그녀는 부산 지점으로 전근했다.|branch office = 지사. 원래 뜻은 "나뭇가지".|토익
+repair|동사|수리하다|The technician *repaired* the printer.|기술자가 프린터를 수리했다.|The road will be *repaired* next week.|그 도로는 다음 주에 보수된다.|명사로도 써요: under repair(수리 중).|토익
+notice|명사|공지, 통지|Please read the *notice* on the board.|게시판의 공지를 읽어 주세요.|The office will be closed until further *notice*.|추후 공지가 있을 때까지 사무실은 문을 닫는다.|until further notice = 추후 공지가 있을 때까지.|토익
+supply|명사·동사|공급(품), 공급하다|We're running low on office *supplies*.|사무용품이 떨어져 간다.|The company *supplies* parts to carmakers.|그 회사는 자동차 업체에 부품을 공급한다.|office supplies = 사무용품.|토익
+director|명사|임원, 책임자|The marketing *director* approved the plan.|마케팅 이사가 계획을 승인했다.|She was promoted to *director* last year.|그녀는 작년에 이사로 승진했다.|board of directors = 이사회.|토익
+location|명사|위치, 장소|The new store has a great *location*.|새 매장은 위치가 아주 좋다.|We have *locations* in three cities.|우리는 세 도시에 매장이 있다.|동사 locate: be located in ~(~에 위치하다).|토익
+equipment|명사|장비|The lab bought new *equipment*.|연구실은 새 장비를 샀다.|Please return the *equipment* after use.|사용 후 장비를 반납해 주세요.|셀 수 없는 명사: equipments (X).|토익
+audience|명사|청중, 관객|The *audience* clapped after the speech.|연설이 끝나자 청중이 박수를 쳤다.|Know your *audience* before you speak.|말하기 전에 청중을 파악하라.|발표의 첫 원칙: 청중이 누구인지.|스피치
+introduce|동사|소개하다|Let me *introduce* myself.|제 소개를 하겠습니다.|I'd like to *introduce* today's speaker.|오늘의 연사를 소개하겠습니다.|발표 첫 문장: Let me introduce myself.|스피치
+topic|명사|주제|Today's *topic* is remote work.|오늘의 주제는 원격 근무입니다.|Let's move on to the next *topic*.|다음 주제로 넘어가겠습니다.|move on to ~ = ~로 넘어가다.|스피치
+explain|동사|설명하다|Let me *explain* how it works.|어떻게 작동하는지 설명하겠습니다.|Can you *explain* that again?|그거 다시 설명해 주실 수 있나요?|explain it to me (O), explain me (X).|스피치
+example|명사|예, 예시|Let me give you an *example*.|예를 하나 들어 보겠습니다.|For *example*, sales rose by 20%.|예를 들어 매출이 20% 늘었습니다.|for example = 예를 들어. 발표 필수 연결어.|스피치
+mention|동사|언급하다|As I *mentioned* earlier, costs are rising.|앞서 말씀드린 대로 비용이 오르고 있습니다.|I forgot to *mention* one thing.|한 가지 말씀드리는 걸 잊었네요.|as I mentioned = 앞서 말했듯이.|스피치
+share|동사|공유하다, 나누다|I'd like to *share* some good news.|좋은 소식을 하나 전해 드리고 싶습니다.|Please *share* your ideas with the team.|팀과 아이디어를 공유해 주세요.|share A with B.|스피치
+describe|동사|묘사하다, 설명하다|Let me *describe* our new service.|저희 새 서비스를 설명해 드리겠습니다.|How would you *describe* your role?|당신의 역할을 어떻게 설명하시겠어요?|명사 description.|스피치
+summary|명사|요약|Here is a short *summary* of the report.|보고서의 짧은 요약입니다.|In *summary*, the project was a success.|요약하면 그 프로젝트는 성공이었습니다.|in summary = 요약하면. 발표 마무리 표현.|스피치
+slide|명사|(발표) 슬라이드|Please look at the next *slide*.|다음 슬라이드를 봐 주세요.|This *slide* shows our sales results.|이 슬라이드는 판매 실적을 보여 줍니다.|As you can see on this slide = 이 슬라이드에서 보시다시피.|스피치
+prepare|동사|준비하다|I spent two days *preparing* the presentation.|발표를 준비하는 데 이틀이 걸렸다.|Be *prepared* for questions.|질문에 대비하세요.|be prepared for ~ = ~에 대비하다.|스피치
+practice|동사|연습하다|*Practice* your speech out loud.|연설을 소리 내어 연습하세요.|I *practiced* in front of a mirror.|나는 거울 앞에서 연습했다.|명사로도 써요: Practice makes perfect.|스피치
+nervous|형용사|긴장한, 떨리는|I always get *nervous* before a presentation.|나는 발표 전에 항상 긴장한다.|It's normal to feel *nervous* on stage.|무대에서 긴장하는 건 정상이다.|calm my nerves = 긴장을 풀다.|스피치
+confident|형용사|자신 있는|She sounded *confident* during the talk.|그녀는 발표 내내 자신감 있게 들렸다.|Good preparation makes you *confident*.|철저한 준비가 자신감을 준다.|명사 confidence(자신감).|스피치
+opinion|명사|의견|In my *opinion*, we should wait.|제 생각에는 기다리는 게 좋겠습니다.|Everyone shared their *opinion*.|모두가 자기 의견을 말했다.|In my opinion = 제 생각에는.|스피치
+agree|동사|동의하다|I completely *agree* with you.|전적으로 동의합니다.|Most people *agreed* with the proposal.|대부분의 사람들이 그 제안에 동의했다.|agree with 사람 / agree to 제안.|스피치
+suggest|동사|제안하다|I *suggest* we take a short break.|잠깐 쉬었다 가는 게 좋겠습니다.|The data *suggests* a different answer.|데이터는 다른 답을 시사한다.|suggest 뒤에는 -ing나 that절. suggest to do (X).|스피치
+conclusion|명사|결론|In *conclusion*, we need more time.|결론적으로 시간이 더 필요합니다.|Let me move to my *conclusion*.|결론으로 넘어가겠습니다.|in conclusion = 결론적으로. 발표 마무리 신호.|스피치
 `);

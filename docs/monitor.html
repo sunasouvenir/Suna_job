@@ -34,7 +34,7 @@ main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3p
 <section id=lobby hidden>
 <div><h2 class=logo><i>쉿!</i>선생님 몰래!</h2><canvas id=qr></canvas><p id=invite>카메라로 찍고 들어와!</p><div>방 코드 <strong id=codeText></strong></div>
 <a id=linkin target=_blank rel=noopener>학생 화면 열기</a></div>
-<div><h1 id=roomTitle>친구들을 기다려요</h1><p id=count></p><div id=roll></div><p id=rule>두 명 이상 모두 준비하면 3초 뒤 시작해요.</p><h2 class=lvh>난이도</h2><div class=levels></div><button id=resetRoom>방 닫기</button></div>
+<div><h1 id=roomTitle>친구들을 기다려요</h1><p id=count></p><div id=roll></div><p id=rule>두 명 이상 모두 준비하면 3초 뒤 시작해요.</p><h2 class=lvh>난이도</h2><div class=levels></div><p class=lvnote></p><button id=resetRoom>방 닫기</button></div>
 </section>
 <section id=student hidden><div><canvas width=500 height=555 id=doll></canvas><h2 id=who></h2><button id=hatbtn>모자</button><button id=eyebtn>안경</button><button id=neckbtn>목 장식</button></div>
 <div><h2>별명 입력하기</h2><div id=options hidden></div><button id=again type=button>다시 고르기</button>
@@ -42,7 +42,7 @@ main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3p
 <label>별명<input id=nick maxlength=5 required autocomplete=off placeholder="실명 대신 한글이나 숫자 다섯 글자"></label>
 <p class=err id=problem></p><button class=go id=joinBtn>교실 들어가기</button></form></div></section>
 <section id=waiting hidden><h2 id=myname></h2><h1 id=statusText></h1><p id=info></p><button id=readyBtn class=go>준비 완료</button><button id=outBtn>나가기</button></section>
-<section id=results hidden><h2 id=winner></h2><div id=ranking></div><p id=restart></p><div class=levels></div></section>
+<section id=results hidden><h2 id=winner></h2><div id=ranking></div><p id=restart></p><div class=levels></div><p class=lvnote></p></section>
 </div>
 <link rel="stylesheet" href="ui.css"><script src="connect.js"></script>
 <script src="settings.js"></script><script src="ui.js"></script><script src="game.js"></script></html>

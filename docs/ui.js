@@ -70,13 +70,13 @@ function closetPick(x,y){
 // 교실 모니터
 const countWord=n=>n===20?'스무':['','열','스물','서른'][Math.floor(n/10)]+['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'][n%10]
 function classHud(m,t,num,total,queued){
- logo(588,112,60,CHALK,'#ffb59f');chalk('도자기 채색 시간',588,168,19,{w:500,a:.85});chalk(total+'명 · '+cfg.name+(queued?' · 대기 '+queued+'명':''),588,198,19,{w:500,a:.85})
+ logo(588,121,56,CHALK,'#ffb59f');chalk('도자기 채색 시간',588,168,19,{w:500,a:.85});chalk(total+'명 · '+cfg.name+(queued?' · 대기 '+queued+'명':''),588,198,19,{w:500,a:.85})
  let rush=m.rushAt>=0;if(rush)rushGlow(t)
  chalk(timeText(Math.max(0,Math.ceil(cfg.limit-t))),1074,112,44,{h:1,...(rush?{fill:'#ffb08f'}:{})});chalk(rush?'집중 감시':'남은 시간',1074,150,18,{w:500,a:.9})
  if(rush&&!m.watch&&t-m.rushAt<2.6){panel(640,348,320,80,16,RED);T('집중 감시 시작!',800,390,40,{h:1,fill:PAPER})}
  if(!host){btn(1172,22,196,54,m.watch?'살펴보는 중':'돌아보게 하기',0,23);btn(1386,22,190,54,m.pause?'계속 보기':'잠깐 멈춤',0,23);btn(1386,88,190,54,'혼자 하기',0,23)}
 }
-function classCall(m,num){if(!m.watch)return;let s=!m.checked?'손 떼!':num?countWord(num)+' 명 들켰다':'아무도 안 들켰다';c.font=F(800,44,1);let w=c.measureText(s).width+56;panel(800-w/2-8,350,w+16,78,16,m.checked?0:RED);T(s,800,390,44,{h:1,fill:PAPER})}
+function classCall(m,num){if(!m.watch)return;let s=!m.checked?(cfg.pretend?'그림 그리는 척!':'손 떼!'):num?countWord(num)+' 명 들켰다':'아무도 안 들켰다';c.font=F(800,44,1);let w=c.measureText(s).width+56;panel(800-w/2-8,350,w+16,78,16,m.checked?0:RED);T(s,800,390,44,{h:1,fill:PAPER})}
 
 // 들키는 순간: 뿅망치를 맞고 머리 둘레에 별이 돕니다. (0,0)은 캐릭터 발끝, 크기는 책상에 앉은 캐릭터 기준
 const bonks=new Map()
@@ -105,3 +105,44 @@ function dizzy(age,seed=0){
 
 // 제목: '쉿!'은 작게 기울여 '선생님' 위에 얹습니다. x는 가운데
 function logo(x,y,size,col=PAPER,hush=RED){c.save();c.font=`400 ${size}px LogoL,Logo`;c.textAlign='left';c.textBaseline='alphabetic';let s='선생님 몰래!',w=c.measureText(s).width;c.translate(x-w/2,y+size*.24);c.fillStyle=col;c.fillText(s,0,0);c.translate(size*.13,-size*.66);c.rotate(-.19);c.font=`400 ${size*.54}px LogoL,Logo`;c.fillStyle=hush;c.fillText('쉿!',0,0);c.restore()}
+
+// 아이템: 1 분필 가루, 2 물감 폭탄, 3 종이비행기 떼
+const itemWord=['','분필 가루','물감 폭탄','종이비행기'],paints=['#e2574c','#f3b63c','#4d8fd6','#59a86a','#a56ac4']
+const hashN=i=>{let v=S(i*127.1+11.7)*43758.5;return v-Math.floor(v)}
+function puff(x,y,r,a){let q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(250,249,244,${a})`);q.addColorStop(.55,`rgba(243,241,234,${a*.82})`);q.addColorStop(1,'rgba(240,238,230,0)');c.fillStyle=q;c.fillRect(x-r,y-r,2*r,2*r)}
+function splat(x,y,r,col,seed){c.save();c.translate(x,y);let N=11,pt=[];for(let i=0;i<N*2;i++){let a=i*Math.PI/N+.25*(hashN(i+seed*5)-.5),d=r*(i%2?.8+.42*hashN(i+seed*9):.66+.06*hashN(i+seed));pt.push([d*Math.cos(a),d*S(a)])}
+ let q=c.createRadialGradient(-r*.3,-r*.38,r*.05,0,0,r*1.15);q.addColorStop(0,'#ffffff8c');q.addColorStop(.32,'#ffffff1c');q.addColorStop(.75,'#00000000');q.addColorStop(1,'#00000038')
+ c.shadowColor='#0004';c.shadowBlur=9;c.shadowOffsetY=4;c.fillStyle=col;c.beginPath();let m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];c.moveTo(...m(pt.at(-1),pt[0]));pt.forEach((p,i)=>c.quadraticCurveTo(...p,...m(p,pt[(i+1)%pt.length])))
+ c.closePath();for(let i=0;i<2;i++){let X=r*(-.34+.62*i+.1*hashN(seed+i)),L=r*(.75+.5*hashN(i+seed*3)),w=r*.085;c.moveTo(X-w*1.8,r*.3);c.quadraticCurveTo(X-w,r*.6,X-w,L);c.arc(X,L,w*1.35,Math.PI*.8,Math.PI*.2,true);c.quadraticCurveTo(X+w,r*.6,X+w*1.8,r*.3)}
+ c.fill();c.shadowColor='transparent';c.fillStyle=q;c.fill()
+ for(let i=0;i<3;i++){let a=6.28*hashN(i+seed*13),d=r*(1.15+.25*hashN(i+seed)),z=r*(.05+.07*hashN(i*3+seed));oval(d*Math.cos(a),d*S(a),z,z,col)}
+ c.globalAlpha*=.6;c.save();c.rotate(-.6);oval(-r*.12,-r*.46,r*.19,r*.055,'#fff');c.restore();c.restore()}
+function plane(x,y,k,a,flip=1){c.save();c.translate(x,y);c.scale(k*flip,k);c.rotate(a);c.shadowColor='#1b2b3050';c.shadowBlur=10;c.shadowOffsetY=6;let f=(col,...p)=>{c.fillStyle=col;c.beginPath();p.forEach(([X,Y])=>c.lineTo(X,Y));c.closePath();c.fill();c.shadowColor='transparent'};f('#fffdf6',[60,-6],[-58,-44],[-34,0]);f('#d9d6cc',[60,-6],[-34,0],[-40,26]);f('#f3f0e6',[60,-6],[-40,26],[-14,12]);f('#ebe7da',[60,-6],[-14,12],[-52,44],[-34,0]);c.restore()}
+function itemIcon(k,x,y,z){c.save();c.translate(x,y);c.scale(z,z)
+ if(k===1){puff(8,6,34,.95);puff(-14,12,24,.9);c.rotate(-.7);c.shadowColor='#0004';c.shadowBlur=5;box(-24,-8,48,16,5,grad(-8,16,'#ffffff','#d9d8cf'));c.shadowColor='transparent';oval(24,0,3.5,7.5,'#f7f6ef')}
+ else if(k===2){splat(0,-3,27,paints[0],1);oval(15,-15,8,8,paints[1]);oval(-17,12,6,6,paints[2])}
+ else plane(-2,2,.5,-.35)
+ c.restore()}
+// 맞은 태블릿: 선생님과 칠판 쪽만 가립니다. 문지르면 옅어집니다
+function blind(g){let h=g.hit,u=g.time-h.at,t=g.time,a=Math.min(1,u/.18)*Math.min(1,(h.end-t)/.5)*(1-g.wipe),x0=460,w=680
+ c.save();c.beginPath();c.rect(0,0,1600,268);c.clip();c.globalAlpha=a
+ if(h.k===1){for(let i=0;i<22;i++)puff(x0+w*hashN(i)+26*S(t*.9+i),18+235*hashN(i+40)+14*S(t*1.3+i*2),125+55*hashN(i+80),.7);for(let i=0;i<26;i++)oval(x0+w*hashN(i+9),(270*hashN(i+19)+t*38)%270,2+2*hashN(i),2+2*hashN(i),'#ffffffd0')}
+ else if(h.k===2){for(let i=0;i<14;i++){let pop=Math.min(1,Math.max(0,(u-i*.045)/.14));if(pop)splat(x0+30+(w-60)*((i*5%14)/13),(i%2?62:176)+36*hashN(i+5)+3*u,(104+26*hashN(i+30))*pop,paints[i%5],i+1)}}
+ else for(let i=0;i<34;i++){let v=230+150*hashN(i),X=((i*173+t*v)%1840)-120;plane(X,14+240*((i*7%34)/33)+16*S(t*3+i),1.55+.5*hashN(i+3),-.12+.18*S(t*2+i))}
+ c.restore()}
+function itemHud(g){
+ let has=g.item>0,now=clock(),z=has?1+.05*S(now*6):1
+ panel(36,776,246,84,18,has?PAPER:0);c.save();if(!has)c.globalAlpha=.4;itemIcon(g.item||3,84,818,.92*z);c.restore()
+ if(has){T(itemWord[g.item],128,802,22,{al:'left',fill:INK});T(studentMode&&wantFire===g.itemId?'날아가는 중':'눌러서 쏘기',128,833,19,{al:'left',fill:'#b5432a'})}
+ else{T('아이템 없음',128,803,19,{al:'left',fill:PAPER,a:.8});T('늦게 뗄수록 기회!',128,831,17,{al:'left',fill:SOFT,w:500})}
+ if(g.fly){let u=(now-g.fly.at)/.7;if(u<1){let e=1-(1-u)**2;c.save();c.translate(84+1000*e,818-640*e-150*S(Math.PI*u));c.rotate(u*5*(g.fly.k<3));itemIcon(g.fly.k,0,0,1.5-.6*u);c.restore()}else if(!studentMode&&u<3.2)for(let i=0;i<4;i++)star(1070+62*Math.cos(now*3+i*1.57),70+16*S(now*3+i*1.57),13,now*2+i,Math.min(1,3.2-u))}
+ if(g.toast){let u=now-g.toast.at;if(u<2){let a=Math.min(1,u/.15,(2-u)/.3);c.save();c.globalAlpha=a;c.font=F(700,27);let w=c.measureText(g.toast.s).width+54;panel(800-w/2,342+10*(1-a),w,58,15,PAPER);T(g.toast.s,800,372+10*(1-a),27,{fill:INK});c.restore()}}
+}
+// 교실 모니터: 날아가는 아이템과 맞은 친구 머리 위 표시
+let shotHeard=0
+function shotsHud(shots,pupils,t){
+ for(let p of pupils){let h=p.hit,s=seatAt.get(p.id);if(!h||!s||t<h.at||t>h.end)continue;let [x,y,k]=s;c.save();c.translate(x,y-150*k);c.scale(k,k);c.globalAlpha=Math.min(1,(h.end-t)/.4);if(h.k===1)for(let i=0;i<5;i++)puff(-44+22*i,20+9*S(t*2+i),44,.55);else if(h.k===2)for(let i=0;i<3;i++)splat(-34+34*i,16+12*(i%2),22,paints[i],i+2);else for(let i=0;i<3;i++)plane(64*Math.cos(t*2.6+i*2.1),14+16*S(t*2.6+i*2.1),.42,0,S(t*2.6+i*2.1)>0?-1:1);itemIcon(h.k,0,-22+4*S(t*5),.8);c.restore()}
+ for(let s of shots){let u=(t-s.at)/.8,a=seatAt.get(s.from),b=seatAt.get(s.to);if(u<0||u>=1||!a||!b)continue;if(s.at>shotHeard||s.at<shotHeard-20){shotHeard=s.at;chime(1.7)}
+  let x=a[0]+(b[0]-a[0])*u,A=a[1]-90*a[2],B=b[1]-110*b[2],y=A+(B-A)*u-190*S(Math.PI*u);for(let i=1;i<6;i++){let v=Math.max(0,u-i*.035);oval(a[0]+(b[0]-a[0])*v,A+(B-A)*v-190*S(Math.PI*v),9-i*1.4,9-i*1.4,`rgba(255,248,220,${.6-i*.1})`)}
+  c.save();c.translate(x,y);if(s.k<3)c.rotate(u*7);itemIcon(s.k,0,0,1.25);c.restore()}
+}

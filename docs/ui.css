@@ -47,3 +47,4 @@ body{background:#16262b}
 #lvbar{position:fixed;z-index:6;left:50%;bottom:max(2.5vh,8px);transform:translateX(-50%);display:flex;gap:6px;padding:7px;border-radius:18px;background:linear-gradient(160deg,var(--ink),var(--deep));border:1.5px solid var(--edge);box-shadow:0 8px 24px #0c1a1e80}
 #lvbar[hidden]{display:none}#lvbar button{min-width:clamp(88px,8.6vw,140px);min-height:clamp(46px,6.4vh,62px);padding:6px 12px;border:0;border-radius:12px;box-shadow:none;background:none;color:var(--soft);font-weight:700;font-size:clamp(18px,1.7vw,27px);cursor:pointer}#lvbar button.on{background:var(--paper);color:var(--ink)}
 @media(orientation:portrait){#lvbar{bottom:12vh}}
+#ui .lvnote{margin:-8px 0 14px;font-size:16px}#rule2:empty{display:none}

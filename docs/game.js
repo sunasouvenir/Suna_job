@@ -200,13 +200,10 @@ if(x<253&&y<108){leaveDesk();return}
 if(x>1410&&y<109&&!G.waiting&&!G.finished){G.pause=!G.pause;stop();return}
 if(G.finished&&(G.view||y>470&&y<546)){G.view=!G.view;return}if(G.finished||G.pause){if(x>510&&x<1090&&y>526&&y<701){if(G.finished)newRound(false);else G.pause=false}return}
 if(caught())return
-if(y>750&&x<532){if(y<818){if(G.progress[5]===1)return;if(x<204)free=false;else if(x<373)free=true;else strokes.pop()}else{if(G.progress[5]===1)return;pen=Math.max(0,Math.min(7,Math.round((x-57)/61)));free=true}return}
 let id=spots.findIndex(([a,b,w],i)=>Math.abs(x-a)<(i==5?244:w*.56)&&Math.abs(y-b)<(i==5?212:117))
 if(id<0||G.progress[id]>=1)return
 G.waiting=false;G.holdStart=G.time;active=id;pid=e.pointerId;cv.setPointerCapture(pid);if(studentMode)input(id);else detect()
-if(id===5&&free){tip=[x,y];strokes.push({color:colors[pen],pts:[tip]})}
 }
-cv.onpointermove=e=>{if(tabletMode&&e.pointerId===pid&&active===5&&free){step(clock());if(active!==5)return;let [x,y]=ptr(e);tip=[Math.max(601,Math.min(999,x)),Math.max(373,Math.min(711,y))];strokes.at(-1).pts.push(tip)}}
 function release(e){if(tabletMode&&e.pointerId===pid){step(clock());if(studentMode)input(-1);stop()}}
 cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=release
 function meter(x,y,w,p,color){box(x,y,w,12,6,'#152b4070');if(p>0)box(x,y,w*p,12,6,color)}
@@ -437,9 +434,6 @@ for(let i=0;i<5;i++){let [x,y,w]=spots[i],p=g.progress[i];if(p===1)continue
 c.save();c.translate(x,y-17);c.rotate((i%2?-.13:.12)+(active===i?.09*S(t*10):0));let d=w*(active===i?1.09+.04*S(t*13):1);c.shadowColor='#67331166';c.shadowBlur=11;c.shadowOffsetY=10;c.drawImage(pics[7],[0,512,1017,0,530][i],Math.floor(i/3)*512,[512,475,518,519,461][i],510,-d/2,-d/2,d,d);c.restore()
 let yy=y+(i==0||i==2?67:85);label(items[i]+'  '+percent(p),x,yy,26,i==active?'#0a806e':'#1b3549f5');meter(x-65,yy+25,130,p,'#ffdf64')}
 label('도자기  '+percent(g.progress[5]),800,805,34);meter(634,849,332,g.progress[5],'#2bb5ad')
-box(13,750,505,144,30,'#fff8e8f5')
-for(let [i,x] of [112,286,448].entries())label(['자동 그림','직접 그리기','한 획 취소'][i],x,786,24,i===Number(free)?'#ffda59':'#ede0c6','#173346')
-colors.forEach((col,i)=>{let x=57+i*61;if(free&&pen===i)oval(x,853,29,29,'#18394b');oval(x,853,24,24,'white');oval(x,853,21,21,col)})
 if(!studentMode&&!caught()&&!g.pause&&!g.view&&!g.finished)label('제출 장면 보기',1430,855,28,'#1a4c60')
 if(caught()&&!g.finished&&!g.pause){
 box(0,320,1600,580,0,'#15284140')

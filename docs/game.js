@@ -112,10 +112,21 @@ const colors=['#db4141','#294ea6','#f1bb18','#308b53','#79402c','#f77729','#2827
 let tabletMode=true,G,active=-1,pid=null,pen=0,free=false,strokes=[],tip=null
 const clock=()=>performance.now()/1000,rand=([a,b])=>a+Math.random()*(b-a)
 function stop(){active=-1;pid=null;tip=null}
-function nextBoard(at){G.facing=false;G.since=at;G.end=at+rand(cfg.board);G.fake=Math.random()<cfg.fakeChance?at+(G.end-at)*.5:-99}
-function newRound(wait=true){doneAt=[];stepSeen=-1;stop();strokes=[];G={auto:0,time:0,last:clock(),progress:[0,0,0,0,0,0],points:0,turns:0,release:0,waiting:wait,finished:false,pause:false};nextBoard(0)}
+// 난이도 규칙: 혼자 하기와 우리 반 게임이 같은 함수를 씁니다.
+function setLevel(k){if(levels[k])Object.assign(cfg,levels[k],{level:k})}
+function planBoard(at,heat,last,random=Math.random){ // 끝이 가까울수록 짧아지고, 가끔 돌아섰다가 바로 다시 봅니다
+ let double=at>0&&!last&&random()<cfg.double,[a,b]=cfg.board,end=at+(double?.9+.5*random():(a+(b-a)*random())*(1-cfg.ramp*heat))
+ return {double,end,fake:!double&&random()<cfg.fakeChance?at+(end-at)*.5:-99}
+}
+function heatOf(at,list){return Math.min(1,Math.max(at/cfg.limit,...list.map(pr=>pr.reduce((a,b)=>a+b,0)/6)))}
+const rushNow=(at,heat)=>cfg.limit-at<=60||heat>=.8
+function speed(n,h){let v=1;if(n<5)for(let [s,k] of boost)if(h>=s-1e-6)v=k;return v}
+function nextBoost(n,h){return n<5?boost.map(b=>b[0]).find(s=>s>h+1e-6)??Infinity:Infinity}
+function heldWork(n,h){if(n>4)return h;let sum=0;boost.forEach(([s,k],i)=>{let e=boost[i+1]?.[0]??Infinity;sum+=Math.max(0,Math.min(h,e)-s)*k});return sum}
+function nextBoard(at){let heat=at?heatOf(at,[G.progress]):0,p=planBoard(at,heat,G.double);G.facing=false;G.since=at;G.end=p.end;G.fake=p.fake;G.double=p.double}
+function newRound(wait=true){doneAt=[];stepSeen=-1;stop();strokes=[];G={auto:0,time:0,last:clock(),progress:[0,0,0,0,0,0],points:0,turns:0,release:0,waiting:wait,finished:false,pause:false,rushAt:-1,double:false};nextBoard(0)}
 function caught(){if(!G.release)bonks.delete('me');return G.release>0}
-function detect(){if(G.facing&&G.time>=G.since+cfg.grace&&active>=0&&active<5&&!caught()){G.caughtAt=G.time;G.points--;G.release=G.turns+1;stop()}}
+function detect(){if(G.facing&&G.time>=G.since+cfg.grace&&active>=0&&active<5&&!caught()){G.caughtAt=G.time;G.points--;G.progress[active]=Math.max(0,G.progress[active]-cfg.loss);G.release=G.turns+1;stop()}}
 function step(t){if(studentMode){remoteTime();return}if(film)return;
 let g=G,dt=Math.max(0,t-g.last);g.last=t
 if(g.waiting||g.pause||g.finished)return
@@ -123,9 +134,10 @@ let target=Math.min(cfg.limit,g.time+dt)
 while(g.time<target){
 detect()
 let boundary=g.facing&&g.time<g.since+cfg.grace?g.since+cfg.grace:g.end
-let to=Math.min(target,boundary),id=active
-if(id===5&&!free)g.auto=Math.min(1,g.auto+(to-g.time)/cfg.paint);if(id>=0){let d=id==5?cfg.paint:cfg.fun;g.progress[id]=Math.min(1,g.progress[id]+(to-g.time)/d);if(g.progress[id]>=1-1e-9){g.progress[id]=1;stop()}}
-g.time=to
+let to=Math.min(target,boundary),id=active,held=g.time-g.holdStart
+if(id>=0)to=Math.min(to,g.holdStart+nextBoost(id,held))
+if(id===5&&!free)g.auto=Math.min(1,g.auto+(to-g.time)/cfg.paint);if(id>=0){let d=id==5?cfg.paint:cfg.fun;g.progress[id]=Math.min(1,g.progress[id]+(to-g.time)*speed(id,held)/d);if(g.progress[id]>=1-1e-9){g.progress[id]=1;stop()}}
+g.time=to;if(g.rushAt<0&&rushNow(to,heatOf(to,[g.progress])))g.rushAt=to
 if(g.progress.every(x=>x>=1)||to>=cfg.limit){g.finished=true;stop();if(g.progress.every(x=>x===1))showEnd(true);break}
 if(to>=g.end){if(g.facing){if(g.release===g.turns)g.release=0;nextBoard(to)}else{g.facing=true;g.turns++;g.since=to;g.end=to+rand(cfg.watch)}}
 detect()
@@ -158,6 +170,7 @@ if(x<253&&y<108){leaveDesk();return}
 if(x>1410&&y<109&&!G.waiting&&!G.finished){G.pause=!G.pause;stop();return}
 if(G.finished&&(G.view||y>470&&y<546)){G.view=!G.view;return}if(G.finished||G.pause){if(x>510&&x<1090&&y>526&&y<701){if(G.finished)newRound(false);else G.pause=false}return}
 if(caught())return
+if(!studentMode&&G.waiting&&y>770&&y<860&&x>560&&x<1040){setLevel(Object.keys(levels)[Math.min(2,Math.floor((x-560)/160))]);newRound();return}
 let id=spots.findIndex(([a,b,w],i)=>Math.abs(x-a)<(i==5?244:w*.56)&&Math.abs(y-b)<(i==5?212:117))
 if(id<0||G.progress[id]>=1)return
 G.waiting=false;G.holdStart=G.time;active=id;pid=e.pointerId;cv.setPointerCapture(pid);if(studentMode)input(id);else detect()
@@ -382,14 +395,14 @@ c.drawImage(pics[6],0,0,1600,900);breeze(t);friend(t)
 c.save();c.beginPath();c.rect(550,0,500,272);c.clip();c.strokeStyle='#fffdeaac';c.lineWidth=4;c.beginPath();c.ellipse(922,119,40,29,0,0,Math.min(6.28,g.time*2.2));c.stroke();c.translate(800,345);c.scale(.94,.94);c.translate(-800,-463);rabbit(g.facing?2:(f>=0&&f<.48||g.end-g.time<.17)?1:0,g.time,e);c.restore()
 let secs=Math.max(0,Math.ceil(cfg.limit-g.time)),cnt=g.progress.slice(0,5).filter(v=>v>=1).length
 if(!caught()||g.finished||g.pause)portrait(selected,g.time,false)
-let hint=g.finished?'결과 보기':g.waiting?'접시나 간식을 꾹 눌러 봐':caught()?'들켰다. 1점 감점':g.facing?(u<cfg.grace?'손 떼!':'그림은 그려도 돼'):active>=0?['사탕 먹는 중','과자 먹는 중','게임 중','만화 읽는 중','젤리 먹는 중','그림 그리는 중'][active]:'선생님이 칠판 보는 중'
+let hint=g.finished?'결과 보기':g.waiting?'접시나 간식을 꾹 눌러 봐':caught()?(cfg.loss?'들켰다! 게이지도 줄었어':'들켰다. 1점 감점'):g.facing?(u<cfg.grace?'손 떼!':'그림은 그려도 돼'):g.rushAt>=0&&g.time-g.rushAt<2.5?'집중 감시 시작!':active>=0?['사탕 먹는 중','과자 먹는 중','게임 중','만화 읽는 중','젤리 먹는 중','그림 그리는 중'][active]:'선생님이 칠판 보는 중'
 deskHud(g,hint,secs)
 dish(t)
 for(let i=0;i<5;i++){let [x,y,w]=spots[i],p=g.progress[i];if(p===1){itemDone(i);continue}
 ring(x,y-17,ringSize[i],p,active===i)
 c.save();c.translate(x,y-17);c.rotate((i%2?-.13:.12)+(active===i?.09*S(t*10):0));let d=w*(active===i?1.09+.04*S(t*13):1);c.shadowColor='#67331166';c.shadowBlur=11;c.shadowOffsetY=10;c.drawImage(pics[7],[0,512,1017,0,530][i],Math.floor(i/3)*512,[512,475,518,519,461][i],510,-d/2,-d/2,d,d);c.restore()
 itemName(i)}
-if(!caught()||g.finished||g.pause)paintSteps(g.progress[5])
+if(!studentMode&&g.waiting)levelPick();else if(!caught()||g.finished||g.pause)paintSteps(g.progress[5])
 if(!studentMode&&!caught()&&!g.pause&&!g.view&&!g.finished)btn(1400,826,164,52,'제출하기')
 if(caught()&&!g.finished&&!g.pause){
 c.save();c.translate(800,729);c.scale(1.16,1.16);raised(selected,g.time);c.scale(2.3,2.3);dizzy(bonkAge('me',g.release));c.restore()
@@ -513,7 +526,8 @@ function monitor(t){
 }
 let lastLook=false
 function classroom(m,t,pupils,total,queued){
- if(m.watch&&!lastLook)chime(.85)
+ if(m.watch&&!lastLook)chime(m.rushAt>=0?1.1:.85)
+ if(m.rushAt>=0&&!m.pause)heartbeat(t)
  lastLook=m.watch
 let u=t-m.since,f=t-m.fake,half=!m.watch&&(m.next-t<.19||f>=0&&f<.48)
 let num=pupils.filter(p=>p.until).length,held2=[]
@@ -559,7 +573,7 @@ let num=pupils.filter(p=>p.until).length,held2=[]
 const page=decodeURIComponent(location.pathname.split('/').pop()),demo=page==='모니터미리보기.html',solo=page==='태블릿미리보기.html';const bigScreen=demo||page==='monitor.html'||location.hash==='#monitor'
 function makeClass(config,random=Math.random){
  const seats=new Map(),pick=([a,b])=>a+(b-a)*random(),zero=()=>[0,0,0,0,0,0]
- let phase='wait',since=0,last=0,at=0,stage=0,end=0,turn=0,watch=false,fake=-10,round=0,rank=[],again=false
+ let phase='wait',since=0,last=0,at=0,stage=0,end=0,turn=0,watch=false,fake=-10,round=0,rank=[],rushAt=-1,double=false
  const online=()=>[...seats.values()].filter(p=>p.on), team=()=>[...seats.values()].filter(p=>p.in)
  function join(id,data,time){
   let p=seats.get(id)
@@ -575,23 +589,23 @@ function makeClass(config,random=Math.random){
  }
  function leave(id,time){let p=seats.get(id);if(p){p.on=false;p.left=time;p.act=-1}}
  function board(){
-  watch=false;stage=at;end=at+pick(config.board);fake=random()<config.fakeChance?at+(end-at)*.5:-10
+  let p=planBoard(at,at?heatOf(at,team().map(p=>p.pr)):0,double,random);watch=false;stage=at;end=p.end;fake=p.fake;double=p.double
   for(let p of team())if(p.until<=turn)p.until=0
  }
  function begin(t){
-  round++;phase='play';since=t;at=0;turn=0;rank=[]
+  round++;phase='play';since=t;at=0;turn=0;rank=[];rushAt=-1;double=false
   for(let p of seats.values())Object.assign(p,{in:p.on&&p.ready,act:-1,points:0,pr:zero(),until:0,seq:0})
   board()
  }
  function catchOne(p){
   if(watch&&at>=stage+config.grace&&p.act>=0&&p.act<5&&!p.until){
-   p.until=turn+1;p.act=-1;p.points--
+   p.until=turn+1;p.pr[p.act]=Math.max(0,p.pr[p.act]-config.loss);p.act=-1;p.points--
   }
  }
  function act(id,n,seq,r,t){
   let p=seats.get(id)
   if(!p?.in||!p.on||phase!=='play'||r!==round||!Number.isSafeInteger(seq)||seq<=p.seq||!Number.isInteger(n)||n< -1||n>5)return
-  p.seq=seq;p.act=p.until||p.pr[n]===1?-1:n;p.expires=t+4
+  p.seq=seq;p.act=p.until||p.pr[n]===1?-1:n;p.held=at;p.expires=t+4
   catchOne(p)
  }
  function finish(t){
@@ -631,24 +645,24 @@ function makeClass(config,random=Math.random){
     catchOne(p)
     if(p.act!==-1){
      const n=p.act,d=n===5?config.paint:config.fun
-     next=Math.min(next,at+(1-p.pr[n])*d)
+     next=Math.min(next,at+(1-p.pr[n])*d/speed(n,at-p.held),p.held+nextBoost(n,at-p.held))
      if(p.expires<=t-(goal-at))p.act=-1
      else next=Math.min(next,goal+p.expires-t)
     }
    }
    for(let p of players)if(p.act!==-1){
     const n=p.act,d=n===5?config.paint:config.fun
-    p.pr[n]+=Math.max(0,next-at)/d
+    p.pr[n]+=Math.max(0,next-at)*speed(n,at-p.held)/d
     if(p.pr[n]>=1-1e-8){p.pr[n]=1;p.act=-1}
     if(p.expires<=t-(goal-next)+1e-7)p.act=-1
    }
-   at=next
+   at=next;if(rushAt<0&&rushNow(at,heatOf(at,players.map(p=>p.pr))))rushAt=at
    if(players.some(p=>p.pr.every(v=>v===1))||at>=config.limit){finish(t);return}
    if(at>=end){if(watch)board();else{watch=true;turn++;stage=at;end=at+pick(config.watch);fake=-10}}
    for(let p of players)catchOne(p)
   }
  }
- function state(t){return {phase,age:t-since,round,at,stage,end,turn,watch,fake,rank,players:[...seats.values()].filter(p=>p.on||p.in).map(({id,name,i,style,on,ready,act,points,until,pr,seq,...p})=>({id,name,i,style,on,ready,act,points,until,pr:pr.map(v=>Math.floor(v*10000)/10000),seq,in:p.in}))}}
+ function state(t){return {level:config.level,rushAt,phase,age:t-since,round,at,stage,end,turn,watch,fake,rank,players:[...seats.values()].filter(p=>p.on||p.in).map(({id,name,i,style,on,ready,act,points,until,pr,seq,...p})=>({id,name,i,style,on,ready,act,points,until,pr:pr.map(v=>Math.floor(v*10000)/10000),seq,in:p.in}))}}
  return {seats,join,act,leave,tick,state}
 }
 
@@ -710,7 +724,7 @@ function choose(){
 }
 function openRoom(){
  roomCode=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000)
- game=makeClass(cfg);$('codeText').textContent=roomCode;$('smcode').textContent='방 '+roomCode
+ try{setLevel(localStorage.getItem('artlevel'))}catch{};levelButtons();game=makeClass(cfg);$('codeText').textContent=roomCode;$('smcode').textContent='방 '+roomCode
  let url=new URL('student.html',location.href)
  if(testMode)url.search='?test'
  url.hash=new URLSearchParams({r:roomCode,h:owner,...(testMode?{}:{p:ref,k:key})})
@@ -802,7 +816,7 @@ function receive(d){
   if(!me){if(t-wireAt>1.2)announce();return}
   joined=true;sessionStorage.setItem('resume-'+myid,owner)
   if(!testMode)sessionStorage.setItem('artjoin',JSON.stringify({ref,key}))
-  packet=d.s;baseTime=t;msg('')
+  packet=d.s;baseTime=t;msg('');if(packet.level!==cfg.level)setLevel(packet.level)
   applyStudent(me)
  }
 }
@@ -818,7 +832,7 @@ function applyStudent(p){
  if(s.phase==='play'&&p.in){
   panelTo('');let g=G
   if(p.until&&!g.release)g.caughtAt=s.at
-  Object.assign(g,{waiting:false,progress:p.pr.slice(),points:p.points,turns:s.turn,release:p.until,facing:s.watch,time:s.at,since:s.stage,end:s.end,fake:s.fake})
+  Object.assign(g,{waiting:false,progress:p.pr.slice(),points:p.points,turns:s.turn,release:p.until,facing:s.watch,time:s.at,since:s.stage,end:s.end,fake:s.fake,rushAt:s.rushAt})
   if(!free)g.auto=p.pr[5]
   if(p.until||p.seq>=seq&&p.act===-1)stop()
   if(p.act>=0&&active<0&&p.seq>=seq)input(-1)
@@ -831,7 +845,7 @@ function applyStudent(p){
  readyState=p.ready;if(!lobby)wantReady=null;else if(wantReady!==null&&p.ready!==wantReady&&clock()-readyAt>1){readyAt=clock();send('ready',{value:wantReady})} // 준비 신호가 사라지면 다시 보냅니다
  $('readyBtn').hidden=!lobby;$('readyBtn').textContent=p.ready?'준비 취소':'준비 완료'
  $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'친구들 기다리는 중':'준비됐어?'):p.in?'모니터를 봐 줘!':'다음 판에 함께해!'
- $('info').textContent=lobby?n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':s.phase==='play'?'지금 판이 끝나면 자동으로 시작해.':(p.in?(s.rank.indexOf(myid)+1)+'등 · '+p.points+'점　':'')+'다음 판을 준비하고 있어.'
+ $('info').textContent=lobby?'난이도 '+cfg.name+' · '+n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':s.phase==='play'?'지금 판이 끝나면 자동으로 시작해.':(p.in?(s.rank.indexOf(myid)+1)+'등 · '+p.points+'점　':'')+'다음 판을 준비하고 있어.'
 }
 function input(n){
  if(!connected||mode||!studentMode)return
@@ -842,11 +856,15 @@ function remoteTime(){
  G.time=Math.min(packet.end,packet.at+Math.max(0,clock()-baseTime))
  if(active>=0){
   let p=packet.players.find(x=>x.id===myid)
-  G.progress[active]=Math.min(1,p.pr[active]+Math.max(0,G.time-Math.max(packet.at,G.holdStart))/(active===5?cfg.paint:cfg.fun))
+  let h=Math.max(0,G.time-G.holdStart),h0=Math.max(0,packet.at-G.holdStart)
+  G.progress[active]=Math.min(1,p.pr[active]+Math.max(0,heldWork(active,h)-heldWork(active,h0))/(active===5?cfg.paint:cfg.fun))
   if(active===5&&!free)G.auto=G.progress[5]
  }
 }
 function setStyle(p){sets.forEach(([,a],j)=>a[p.i]=p.style[j])}
+function levelButtons(){ // 선생님이 고르는 난이도. 게임 중에는 바뀌지 않습니다
+ for(let box of document.querySelectorAll('.levels'))box.replaceChildren(...Object.entries(levels).map(([k,v])=>{let b=document.createElement('button');b.type='button';b.textContent=v.name;b.className=k===cfg.level?'on':'';b.onclick=()=>{if(packet?.phase==='play')return;setLevel(k);try{localStorage.setItem('artlevel',k)}catch{};dirty=true;levelButtons()};return b}))
+}
 function hostView(s,t){
  let list=s.players.filter(p=>p.on)
  $('inQR').hidden=testMode||s.phase!=='play'
@@ -875,7 +893,7 @@ function hostView(s,t){
  }
  film=null
  let players=s.players.filter(p=>p.in)
- let m={watch:s.watch,turn:s.turn,next:s.end,checked:s.at-s.stage>=cfg.grace,since:s.stage,fake:s.fake}
+ let m={watch:s.watch,turn:s.turn,next:s.end,checked:s.at-s.stage>=cfg.grace,since:s.stage,fake:s.fake,rushAt:s.rushAt}
  classroom(m,s.at,players.map((p,j)=>({...p,offset:j*.68,score:p.points})),list.length, list.filter(p=>!p.in).length)
 }
 function networkFrame(t){
@@ -913,6 +931,9 @@ if(host)setInterval(()=>{if(document.hidden&&game)networkFrame(clock())},100)
 const snd=new Audio(cueFile)
 let soundOn=false
 function chime(rate=1){if(!soundOn)return;snd.volume=.22;snd.playbackRate=rate;snd.currentTime=0;snd.play().catch(()=>{})}
+// 집중 감시 시간에는 심장 소리가 납니다. 파일 없이 직접 만듭니다
+let beatCtx,lastBeat=-1
+function heartbeat(t){let n=Math.floor(t/.85);if(!soundOn||n===lastBeat)return;lastBeat=n;beatCtx??=new AudioContext();for(let d of [0,.17]){let a=beatCtx.currentTime+.02+d,o=beatCtx.createOscillator(),v=beatCtx.createGain();o.frequency.setValueAtTime(95,a);o.frequency.exponentialRampToValueAtTime(42,a+.13);v.gain.setValueAtTime(d?.22:.34,a);v.gain.exponentialRampToValueAtTime(.001,a+.16);o.connect(v).connect(beatCtx.destination);o.start(a);o.stop(a+.18)}}
 let audioButton=document.createElement('button')
 audioButton.id='snd'
 audioButton.textContent='소리 켜기'

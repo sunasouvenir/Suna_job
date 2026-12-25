@@ -15,7 +15,11 @@ function faceIcon(i,x,y,r){c.save();c.translate(x,y);oval(0,0,r,r,'#e9dcc4');c.b
 const timeText=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 // 작은 자막
 function label(s,x,y,size){c.font=F(700,size);let w=c.measureText(s).width+size*1.7,h=size*2;panel(x-w/2,y-h/2,w,h,Math.min(14,h*.26));T(s,x,y+1,size,{fill:PAPER})}
+// 집중 감시: 화면 가장자리가 심장 박동처럼 은은하게 달아오릅니다
+function rushGlow(t){let a=.3+.25*Math.max(0,S(t*7.4)),q=(x,y,X,Y,...b)=>{let k=c.createLinearGradient(x,y,X,Y);k.addColorStop(0,'#d9482b');k.addColorStop(1,'#d9482b00');c.fillStyle=k;c.fillRect(...b)};c.save();c.globalAlpha=a;q(0,0,70,0,0,0,70,900);q(1600,0,1530,0,1530,0,70,900);q(0,0,0,50,0,0,1600,50);q(0,900,0,850,0,850,1600,50);c.restore()}
+function levelPick(){panel(560,770,480,90,18);Object.entries(levels).forEach(([k,v],i)=>{let x=570+i*156,on=k===cfg.level;if(on){c.fillStyle=PAPER;c.beginPath();c.roundRect(x,780,148,70,12);c.fill()}T(v.name,x+74,816,26,{fill:on?INK:SOFT})})}
 function deskHud(g,hint,secs){
+ let rush=g.rushAt>=0&&!g.finished;if(rush)rushGlow(g.time)
  for(let [x,y,R] of [[0,0,330],[1600,0,300]]){let q=c.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,'#14242ac0');q.addColorStop(.55,'#14242a6c');q.addColorStop(1,'#14242a00');c.fillStyle=q;c.fillRect(x-R,0,2*R,R)}
  let name=studentMode?profile?.name||packet.players.find(p=>p.id===myid).name:animals[selected]
  if(!studentMode)chev(46,56,-1,11)
@@ -23,13 +27,14 @@ function deskHud(g,hint,secs){
  if(studentMode)T(roomCode+'번 방',1564,57,24,{fill:PAPER,al:'right',sh:'#0009'})
  else if(g.pause){c.fillStyle=PAPER;c.beginPath();c.moveTo(1536,41);c.lineTo(1560,56);c.lineTo(1536,71);c.fill()}
  else if(!g.waiting){c.fillStyle=PAPER;c.fillRect(1536,42,6,28);c.fillRect(1550,42,6,28)}
- chalk(timeText(secs),640,92,62,{h:1,ls:1});chalk('남은 시간',640,139,19,{w:500,a:.85})
+ chalk(timeText(secs),640,92,62,{h:1,ls:1,...(rush?{fill:'#ffb08f'}:{})});chalk(rush?'집중 감시':'남은 시간',640,139,19,{w:500,a:.9})
  if(!g.view){let red=g.facing||caught();c.font=F(700,28);let w=c.measureText(hint).width+58,x=800-w/2;panel(x-26,266,w+52,60,14,red?RED:0);eye(x+21,296,1,red,PAPER);T(hint,x+58,297,27,{al:'left',fill:PAPER})}
 }
 const ringSize=[98,112,118,120,98]
 let doneAt=[]
 function itemDone(i){let at=doneAt[i]??=clock(),u=clock()-at;if(u<.9){let [X,Y]=spots[i];for(let q=0;q<8;q++){let a=q*Math.PI/4+.3,R=40+70*Math.sqrt(u/.9);star(X+R*Math.cos(a),Y-14+R*S(a),14*(1-u/.9),u*3,1,q%2)}}let [x,y]=spots[i];ring(x,y-14,52,1,false);c.save();c.strokeStyle='#1b2b30d0';c.lineWidth=5;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(x-17,y-13);c.lineTo(x-4,y);c.lineTo(x+20,y-27);c.stroke();c.restore();T(items[i],x,y+62,22,{a:.75})}
-function itemName(i){doneAt[i]=undefined;let [x,y]=spots[i],r=ringSize[i];T(items[i],i===3?x-70:x,y-17+r+(i===3?16:24),25,{fill:active===i?RED:INK})}
+function itemName(i){doneAt[i]=undefined;let [x,y]=spots[i],r=ringSize[i];T(items[i],i===3?x-70:x,y-17+r+(i===3?16:24),25,{fill:active===i?RED:INK})
+ if(active===i&&G.holdStart>=0){let h=G.time-G.holdStart,v=speed(i,h);if(v>1){let at=boost.find(b=>b[1]===v)[0],k=1+.35*Math.max(0,1-(h-at)/.25);c.save();c.translate(x+r*.72,y-17-r*.78);c.scale(k,k);panel(-44,-25,88,50,14,RED);T('×'+v,0,1,27,{fill:PAPER});c.restore()}}}
 let stepSeen=-1,stepAt=-9
 function paintSteps(q){let X=590,W=420,cut=[0,.3,.75,1],cur=q>=1?3:q<.3?0:q<.75?1:2,now=clock();if(cur!==stepSeen){if(stepSeen>=0&&cur===stepSeen+1)stepAt=now;stepSeen=cur}
  panel(X-28,774,W+56,82,16);['스케치','채색','라인'].forEach((n,i)=>{let a=X+W*cut[i]+(i?5:0),b=X+W*cut[i+1]-(i<2?5:0),p=Math.max(0,Math.min(1,(q-cut[i])/(cut[i+1]-cut[i])));c.fillStyle='#f1e6d02b';c.beginPath();c.roundRect(a,794,b-a,8,4);c.fill();if(p>0){c.fillStyle=i===cur?'#e88a63':PAPER;c.beginPath();c.roundRect(a,794,Math.max(8,(b-a)*p),8,4);c.fill()}T(n,(a+b)/2,829,21,{fill:i===cur?PAPER:SOFT,a:i>cur?.6:1,w:i===cur?700:500})})
@@ -66,8 +71,10 @@ function closetPick(x,y){
 // 교실 모니터
 const countWord=n=>n===20?'스무':['','열','스물','서른'][Math.floor(n/10)]+['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'][n%10]
 function classHud(m,t,num,total,queued){
- logo(588,112,60,CHALK,'#ffb59f');chalk('도자기 채색 시간',588,168,19,{w:500,a:.85});chalk(total+'명'+(queued?' · 대기 '+queued+'명':''),588,198,19,{w:500,a:.85})
- chalk(timeText(Math.max(0,Math.ceil(cfg.limit-t))),1074,112,44,{h:1});chalk('남은 시간',1074,150,18,{w:500,a:.85})
+ logo(588,112,60,CHALK,'#ffb59f');chalk('도자기 채색 시간',588,168,19,{w:500,a:.85});chalk(total+'명 · '+cfg.name+(queued?' · 대기 '+queued+'명':''),588,198,19,{w:500,a:.85})
+ let rush=m.rushAt>=0;if(rush)rushGlow(t)
+ chalk(timeText(Math.max(0,Math.ceil(cfg.limit-t))),1074,112,44,{h:1,...(rush?{fill:'#ffb08f'}:{})});chalk(rush?'집중 감시':'남은 시간',1074,150,18,{w:500,a:.9})
+ if(rush&&!m.watch&&t-m.rushAt<2.6){panel(640,348,320,80,16,RED);T('집중 감시 시작!',800,390,40,{h:1,fill:PAPER})}
  if(!host){btn(1172,22,196,54,m.watch?'살펴보는 중':'돌아보게 하기',0,23);btn(1386,22,190,54,m.pause?'계속 보기':'잠깐 멈춤',0,23);btn(1386,88,190,54,'혼자 하기',0,23)}
 }
 function classCall(m,num){if(!m.watch)return;let s=!m.checked?'손 떼!':num?countWord(num)+' 명 들켰다':'아무도 안 들켰다';c.font=F(800,44,1);let w=c.measureText(s).width+56;panel(800-w/2-8,350,w+16,78,16,m.checked?0:RED);T(s,800,390,44,{h:1,fill:PAPER})}

@@ -214,6 +214,7 @@ const spkBtn = (text, label = '발음 듣기') => canSpeak() ? `<button class="s
 let tab = 'home', sess = null, pt = null;
 function show(v) {
   for (const s of ['home', 'learn', 'wrong', 'list', 'guide']) $('#v-' + s).classList.toggle('hide', s !== v);
+  document.body.dataset.v = v;
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.tab === v)));
   scrollTo(0, 0);
 }
@@ -223,12 +224,30 @@ let tt = 0;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(() => el.classList.add('hide'), 3200); }
 
 // ── 홈
+const IC = {
+  flame: '<path d="M12 3c.8 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-1.9.9-3.2 1.9-4.2.3 1.6 1 2.5 2 2.8-.6-2.8-.1-5.6.6-8.1z"/>',
+  leaf: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l7-7"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20"/>',
+  text: '<path d="M4 6h16M4 11h16M4 16h10"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  gauge: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  check: '<path d="M6 12.5l4 4 8-9"/>',
+  play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>'
+};
+const ic = (k, c = 'ic') => `<i class="${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></i>`;
+const ring = p => { const r = 52, C = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" class="tr"/>${p > 0 ? `<circle cx="60" cy="60" r="${r}" class="pr" stroke-dasharray="${(C * Math.min(1, p)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ''}</svg>`; };
+const md = t => { const d = new Date(t); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; };
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
 const ART = `<svg class="art" viewBox="0 0 300 260" aria-hidden="true">
-  <ellipse cx="165" cy="244" rx="120" ry="12" fill="#000" opacity=".28"/>
-  <g transform="rotate(-16 150 150)"><rect x="70" y="56" width="150" height="190" rx="18" fill="#e8b818"/><rect x="70" y="50" width="150" height="190" rx="18" fill="#ffd23f"/></g>
-  <g transform="rotate(7 160 150)"><rect x="92" y="62" width="150" height="190" rx="18" fill="#d9d5ee"/><rect x="92" y="56" width="150" height="190" rx="18" fill="#fff"/>
-    <text x="167" y="140" text-anchor="middle" font-family="Gothic A1,sans-serif" font-weight="900" font-size="46" fill="#1d1b3a">Aa</text>
-    <rect x="122" y="168" width="90" height="10" rx="5" fill="#ff5a36"/><rect x="132" y="190" width="70" height="8" rx="4" fill="#d9d5ee"/></g>
+  <ellipse cx="165" cy="244" rx="110" ry="10" fill="#1d1b3a" opacity=".1"/>
+  <g transform="rotate(-16 150 150)"><rect x="70" y="56" width="150" height="190" rx="18" fill="#e9ad1c"/><rect x="70" y="50" width="150" height="190" rx="18" fill="#ffc83d"/></g>
+  <g transform="rotate(7 160 150)"><rect x="92" y="62" width="150" height="190" rx="18" fill="#d9d2ca"/><rect x="92" y="56" width="150" height="190" rx="18" fill="#fff" stroke="#e6dfd8" stroke-width="2"/>
+    <text x="167" y="140" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="48" fill="#1d1b3a">Aa</text>
+    <rect x="122" y="168" width="90" height="10" rx="5" fill="#ff5a36"/><rect x="132" y="190" width="70" height="8" rx="4" fill="#e6dfd8"/></g>
   <path d="M196 20h80a16 16 0 0 1 16 16v34a16 16 0 0 1-16 16h-44l-22 18v-18h-14a16 16 0 0 1-16-16V36a16 16 0 0 1 16-16z" fill="#ff5a36"/>
   <path d="M206 60c8-12 16-12 24 0s16 12 24 0s12-8 18-4" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
 </svg>`;
@@ -238,73 +257,108 @@ function home() {
   const t = S.days[dkey()] || { xp: 0, n: 0, r: 0, c: 0, t: 0 };
   const due = dueWords().length, nq = Math.min(newQuota(), nextNew(99).length);
   const pg = lvProgress(), perDay = S.slow ? Math.ceil(S.goal / 2) : S.goal;
-  const lvLine = !S.level ? '' : pg.left ? `<div class="lvup"><div><b>${pg.left}개</b> 더 배우면 ${S.level < 6 ? `레벨 업 → ${S.level + 1}레벨 ${esc(lvName(S.level + 1))}` : '모든 레벨 완주'}<span>하루 ${perDay}개면 약 ${Math.ceil(pg.left / perDay)}일</span></div>
-      <div class="bar"><i style="width:${pg.done / Math.max(1, pg.total) * 100}%"></i></div><small>${S.level}레벨 ${pg.done}/${pg.total}${S.topic === 'all' ? '' : ' · ' + esc(S.topic) + '만'}</small></div>`
-    : `<div class="lvup"><div><b>${S.level < 6 ? '다음 학습에서 레벨 업' : '6레벨까지 모두 배웠어요'}</b><span>${S.level < 6 ? '이 레벨 단어를 모두 배웠어요' : '이제 복습으로 기억을 굳혀요'}</span></div></div>`;
-  const learned = Object.keys(S.cards).length, a = acc();
-  const goalChips = [5, 10, 15, 20].map(g => `<button class="chip" data-goal="${g}" aria-pressed="${S.goal === g}">${g}개</button>`).join('');
-  let hero;
-  if (!S.level) {
-    hero = `<div class="hero">${ART}
-      <h1>레벨부터 찾아볼까요?</h1>
-      <p>10문제로 시작 레벨을 정해요. 맞히면 더 어려운 단어, 틀리면 더 쉬운 단어가 나와요.</p>
-      <div class="plan"><div class="pill"><b>10</b><span>문제</span></div><div class="pill"><b>6</b><span>단계 레벨</span></div><div class="pill"><b>${W.length}</b><span>단어</span></div></div>
-      <div class="row"><button class="btn" id="b-place">레벨 테스트 시작</button><button class="btn ghost sm" id="b-l1">기초부터 바로 시작</button></div>
-    </div>`;
-  } else {
-    const doneToday = !due && !nq;
-    hero = `<div class="hero">${ART}
-      <h1>${doneToday ? '오늘 학습을 마쳤어요' : `오늘 복습 ${due}개, 새 단어 ${nq}개`}</h1>
-      <p>${doneToday ? '내일 복습할 단어가 기다리고 있어요. 더 하고 싶다면 새 단어 5개를 추가해요.' : (S.style === 'sent' ? '복습을 먼저 풀고, 새 단어는 예문 빈칸에서 추측한 뒤 다른 예문으로 익혀요.' : '복습을 먼저 풀고, 새 단어는 소개 카드를 본 다음 퀴즈로 익혀요.')}</p>
-      <div class="plan">
-        <div class="pill"><b>${streakNow()}일</b><span>연속 학습</span></div>
-        <div class="pill"><b>${t.n}/${S.slow ? Math.ceil(S.goal / 2) : S.goal}</b><span>오늘 새 단어</span></div>
-        <div class="pill"><b>${S.level}</b><span>${esc(lvName(S.level))} 레벨</span></div>
-      </div>
-      <div class="row">${doneToday ? '<button class="btn" id="b-more">새 단어 5개 더</button>' : '<button class="btn" id="b-start">학습 시작</button>'}
-        <button class="btn ghost sm" id="b-place">레벨 다시 측정</button></div>
-      ${lvLine}
-    </div>`;
-  }
+  const learned = Object.keys(S.cards).length, a = acc(), nWrong = Object.keys(S.wrong).length;
+  const hr = new Date().getHours();
+  const hello = hr < 11 ? '좋은 아침이에요' : hr < 17 ? '좋은 오후예요' : '좋은 저녁이에요';
   // 7일 예보
   const fc = [];
   for (let i = 0; i < 7; i++) {
     const end = addDays(Date.now(), i + 1);
     const n = Object.values(S.cards).filter(c => (i === 0 ? true : c.due >= addDays(Date.now(), i)) && c.due < end && c.st !== 'learn').length + (i === 0 ? Object.values(S.cards).filter(c => c.st === 'learn').length : 0);
-    fc.push({ n, l: i === 0 ? '오늘' : ['일', '월', '화', '수', '목', '금', '토'][new Date(end - 1).getDay()] });
+    fc.push({ n, l: i === 0 ? '오늘' : WD[new Date(end - 1).getDay()] });
   }
   const mx = Math.max(1, ...fc.map(f => f.n));
   const cnt = [0, 0, 0, 0];
   for (const x of W) cnt[stage(S.cards[x.w])]++;
-  const heat = [];
-  for (let i = 13; i >= 0; i--) { const d = S.days[dkey(addDays(Date.now(), -i))]; const v = d ? Math.min(1, d.t / 30) : 0; heat.push(v ? `<i style="background:var(--red);opacity:${(.3 + v * .7).toFixed(2)}" title="${d.t}문제"></i>` : '<i></i>'); }
-  el.innerHTML = `<div class="grid"><div>${hero}
-      <div class="stats">
-        <div class="stat"><b>${S.xp.toLocaleString()}</b><span>경험치</span></div>
-        <div class="stat"><b>${learned}<small style="font-size:16px">/${W.length}</small></b><span>배운 단어</span></div>
-        <div class="stat"><b>${a == null ? '–' : Math.round(a * 100) + '%'}</b><span>최근 20문제 정답률</span></div>
+  // 지난 7일
+  const week = [];
+  for (let i = 6; i >= 0; i--) { const d = addDays(Date.now(), -i), r = S.days[dkey(d)]; week.push({ l: WD[new Date(d).getDay()], t: r ? r.t : 0, now: i === 0 }); }
+  const wmx = Math.max(1, ...week.map(d => d.t)), wsum = week.reduce((s, d) => s + d.t, 0), wdays = week.filter(d => d.t).length;
+  const seg = (attr, cur, items) => `<div class="seg">${items.map(([k, l]) => `<button class="chip" data-${attr}="${k}" aria-pressed="${String(cur) === String(k)}">${l}</button>`).join('')}</div>`;
+
+  let main;
+  if (!S.level) {
+    main = `<div class="card today">
+      <p class="hello">${hello}</p>
+      <h1>레벨부터 찾아볼까요?</h1>
+      <p class="sub">토익 500점대부터 고득점까지, 6단계 중 내 자리를 먼저 찾아요.</p>
+      <div class="gauge">
+        <div class="rg">${ring(0)}<div><b>?</b><span>시작 레벨</span></div></div>
+        <div class="gl"><strong>10문제면 정해져요</strong><span>맞히면 더 어려운 단어, 틀리면 더 쉬운 단어가 나와요.</span></div>
+        ${ART}
+      </div>
+      <div class="quad">
+        <div>${ic('target')}<b>10문제</b><span>레벨 테스트</span></div>
+        <div>${ic('flag')}<b>6단계</b><span>레벨</span></div>
+        <div>${ic('book')}<b>${W.length}개</b><span>단어</span></div>
+        <div>${ic('tag')}<b>2가지</b><span>토익·스피치</span></div>
+      </div>
+      <div class="go"><span>레벨 테스트 · 약 2분</span><h2>내 수준에 맞는 단어부터</h2>
+        <p>결과 레벨의 단어부터 하루 ${S.goal}개씩 배워요.</p>
+        <div class="row"><button class="btn" id="b-place">레벨 테스트 시작 →</button><button class="btn ghost sm" id="b-l1">기초부터 바로 시작</button></div></div>
+    </div>`;
+  } else {
+    const doneToday = !due && !nq;
+    const p = pg.done / Math.max(1, pg.total);
+    const mins = Math.max(1, Math.round((due + nq * 4) * 10 / 60));
+    const tl = [
+      { on: !due, b: due ? `복습 ${due}개` : '복습 끝', s: due ? '잊기 직전의 단어부터 풀어요' : '오늘 복습할 단어를 다 풀었어요', go: due ? 'b-start' : '' },
+      { on: !nq, b: nq ? `새 단어 ${nq}개` : '새 단어 끝', s: nq ? (S.style === 'sent' ? '예문 빈칸에서 먼저 추측해요' : '소개 카드를 보고 퀴즈로 익혀요') : `오늘 ${t.n}개를 배웠어요 · 5개 더 하기`, go: nq ? 'b-start' : 'b-more' },
+      { on: false, b: '오답 연습', s: nWrong ? `오답노트 ${nWrong}개 · 복습 일정은 그대로예요` : '아직 틀린 단어가 없어요', go: nWrong ? 'b-wp' : '' },
+      { on: false, b: '내일 복습', s: `${fc[1].n}개가 기다리고 있어요`, go: '' }
+    ];
+    main = `<div class="card today">
+      <p class="hello">${hello}</p>
+      <h1>${doneToday ? '오늘 학습을 마쳤어요' : `오늘 복습 ${due}개, 새 단어 ${nq}개`}</h1>
+      <p class="sub">${doneToday ? '내일 복습할 단어가 기다리고 있어요.' : '복습을 먼저 풀고 새 단어로 넘어가요.'}</p>
+      <div class="gauge">
+        <div class="rg">${ring(p)}<div><b>${Math.round(p * 100)}<small>%</small></b><span>${S.level}레벨 진도</span></div></div>
+        <div class="gl">${pg.left ? `<strong>${pg.left}개 더 배우면 ${S.level < 6 ? '레벨 업' : '완주'}</strong><span>${S.level < 6 ? `다음은 ${S.level + 1}레벨 ${esc(lvName(S.level + 1))} · ` : ''}하루 ${perDay}개면 약 ${Math.ceil(pg.left / perDay)}일</span>`
+          : `<strong>${S.level < 6 ? '다음 학습에서 레벨 업' : '6레벨까지 모두 배웠어요'}</strong><span>${S.level < 6 ? '이 레벨 단어를 모두 배웠어요' : '이제 복습으로 기억을 굳혀요'}</span>`}
+          <span class="lvn">${esc(lvName(S.level))} · ${pg.done}/${pg.total}${S.topic === 'all' ? '' : ' · ' + esc(S.topic) + '만'}</span></div>
+        ${ART}
+      </div>
+      <div class="quad">
+        <div>${ic('flame')}<b>${streakNow()}일</b><span>연속 학습</span></div>
+        <div>${ic('leaf')}<b>${t.n}/${perDay}</b><span>오늘 새 단어</span></div>
+        <div>${ic('target')}<b>${a == null ? '–' : Math.round(a * 100) + '%'}</b><span>최근 정답률</span></div>
+        <div>${ic('book')}<b>${learned}</b><span>배운 단어</span></div>
       </div>
       ${S.slow ? '<p class="note">천천히 모드: 최근 정답률이 60%보다 낮아서 새 단어를 절반으로 줄이고 복습에 집중하고 있어요.</p>' : ''}
-    </div>
-    <div class="side">
-      <div class="card"><h3>학습 방식</h3><div class="row">
-        <button class="chip" data-style="sent" aria-pressed="${S.style === 'sent'}">문장으로 배우기</button>
-        <button class="chip" data-style="card" aria-pressed="${S.style !== 'sent'}">단어 카드로 배우기</button></div>
-        <p class="note">${S.style === 'sent' ? '새 단어를 예문 빈칸에서 먼저 추측하고, 단어마다 예문 두 개로 빈칸 채우기를 하며 익혀요.' : '뜻과 예문 카드를 먼저 보고, 뜻·단어 고르기와 철자 쓰기로 익혀요.'}</p></div>
-      <div class="card"><h3>공부할 주제</h3><div class="row">
-        ${[['all', '전체'], ['토익', '토익만'], ['스피치', '스피치만']].map(([k, l]) => `<button class="chip" data-topic="${k}" aria-pressed="${S.topic === k}">${l}</button>`).join('')}</div>
-        <p class="note">${S.topic === '토익' ? '토익 빈출 업무 어휘(채용·계약·재무·회의)만 새로 배워요.' : S.topic === '스피치' ? '발표·연설·토론에서 쓰는 표현만 새로 배워요.' : '레벨마다 토익 32개, 스피치 18개를 섞어서 배워요.'} 이미 배운 단어의 복습은 주제와 상관없이 계속 나와요.</p></div>
-      <div class="card"><h3>답하는 방식</h3><div class="row">
-        <button class="chip" data-answer="random" aria-pressed="${S.pick === 'random'}">랜덤으로 섞기</button>
-        <button class="chip" data-answer="mix" aria-pressed="${S.pick === 'mix'}">단계별</button>
-        <button class="chip" data-answer="write" aria-pressed="${S.pick === 'write'}">직접 쓰기만</button></div>
-        <p class="note">${S.pick === 'write' ? '처음 보는 단어를 추측할 때만 고르고, 나머지는 모두 직접 써요. 글자 칸 힌트를 열 수 있지만 쓰면 복습이 빨리 돌아와요.' : S.pick === 'mix' ? '처음에는 보기에서 고르고, 복습이 쌓이면 직접 쓰는 문제로 바뀌어요.' : '고르는 문제와 쓰는 문제가 랜덤으로 섞여 나와요.'} 문제를 풀다가 "직접 쓰기로"나 "보기에서 고르기"를 누르면 그 문제만 바로 바뀌어요.</p></div>
-      <div class="card"><h3>하루 새 단어 목표</h3><div class="row">${goalChips}</div></div>
-      <div class="card"><h3>복습 예보</h3><div class="fc">${fc.map(f => `<div><em>${f.n}</em><i style="height:${f.n / mx * 80}%"></i>${f.l}</div>`).join('')}</div></div>
-      <div class="card"><h3>암기 단계</h3>
+      <div class="go"><span>오늘의 학습 · 약 ${doneToday ? 3 : mins}분</span>
+        <h2>${doneToday ? '새 단어 5개 더 배워 볼까요?' : `복습 ${due}개 + 새 단어 ${nq}개`}</h2>
+        <p>${doneToday ? '목표는 채웠어요. 더 하면 레벨 업이 빨라져요.' : `${S.style === 'sent' ? '예문 빈칸' : '단어 카드'} · ${S.pick === 'write' ? '직접 쓰기' : S.pick === 'mix' ? '단계별' : '고르기·쓰기 랜덤'}`}</p>
+        ${doneToday ? '<button class="btn" id="b-more">새 단어 5개 더 →</button>' : '<button class="btn" id="b-start">학습 시작 →</button>'}</div>
+      <div class="hd"><h3>오늘</h3><span>${md(Date.now())} ${WD[new Date().getDay()]}요일</span></div>
+      <div class="tl">${tl.map(r => `<button ${r.go ? `data-go="${r.go}"` : 'disabled'}><i class="ck${r.on ? ' on' : ''}">${r.on ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IC.check}</svg>` : ''}</i><span><b>${r.b}</b><small>${r.s}</small></span>${r.go ? ic('chev', 'ic chev') : '<i></i>'}</button>`).join('')}</div>
+    </div>`;
+  }
+
+  // 오늘의 단어: 배운 단어 중에서 날마다 하나 (없으면 지금 레벨 단어)
+  const pool = learned ? Object.keys(S.cards).sort() : W.filter(x => x.lv === (S.level || 1)).map(x => x.w);
+  const tw = byW[pool[Math.floor(sod() / 864e5) % pool.length]];
+
+  el.innerHTML = `<div class="grid"><div class="side">${main}
+      <div class="card"><div class="hd"><h3>기억 현황</h3><span>${learned}/${W.length}</span></div>
+        <div class="fc">${fc.map(f => `<div><em>${f.n}</em><i style="height:${f.n / mx * 80}%"></i>${f.l}</div>`).join('')}</div>
+        <p class="note">앞으로 7일 동안의 복습 예보</p>
         <div class="mast">${cnt.map((n, i) => `<i style="width:${n / W.length * 100}%;background:${SCOL[i]}"></i>`).join('')}</div>
         <div class="legend">${cnt.map((n, i) => `<span><i style="background:${SCOL[i]}"></i>${STAGES[i]} ${n}</span>`).join('')}</div></div>
-      <div class="card"><h3>최근 14일</h3><div class="heat">${heat.join('')}</div></div>
+    </div>
+    <div class="side">
+      <div class="card"><div class="hd"><h3>이번 주</h3><span>${md(addDays(Date.now(), -6))} – ${md(Date.now())}</span></div>
+        <div class="wk">${week.map(d => `<div class="${d.now ? 'now' : ''}"><small>${d.l}</small><i class="ck${d.t ? ' on' : ''}">${d.t ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IC.check}</svg>` : ''}</i><span class="col"><b style="height:${Math.max(8, d.t / wmx * 100)}%"></b></span><em>${d.t}</em></div>`).join('')}</div>
+        <p class="note">${wsum ? `이번 주 ${wsum}문제 · ${wdays}일 공부했어요` : '이번 주 첫 학습을 시작해 보세요'}</p></div>
+      <div class="card deep"><div class="hd"><h3>오늘의 단어</h3><span>${tw.lv}레벨 · ${esc(tw.tag)}</span></div>
+        <div class="dw"><div><div class="w">${esc(tw.w)}</div><p>${esc(tw.pos)} · ${esc(tw.ko)}</p></div>${canSpeak() ? `<button class="play" data-say="${esc(tw.w)}" aria-label="${esc(tw.w)} 발음 듣기">${IC.play.replace('<path', '<svg viewBox="0 0 24 24" aria-hidden="true"><path') + '</svg>'}</button>` : ''}</div>
+        <p class="ex">${marked(tw.ss[0])}</p><p class="exk">${esc(tw.ss[0].ko)}</p>
+        ${canSpeak() ? `<button class="spk lt" data-say="${esc(plain(tw.ss[0]))}">${ICON}예문 듣기</button>` : ''}</div>
+      <div class="card"><div class="hd"><h3>설정</h3><span>말문을 내 방식대로</span></div>
+        <div class="srow">${ic('text')}<div><b>학습 방식</b><span>${S.style === 'sent' ? '새 단어를 예문 빈칸에서 먼저 추측해요' : '뜻과 예문 카드를 먼저 보고 퀴즈로 익혀요'}</span>${seg('style', S.style === 'sent' ? 'sent' : 'card', [['sent', '문장으로'], ['card', '단어 카드로']])}</div></div>
+        <div class="srow">${ic('pen')}<div><b>답하는 방식</b><span>${S.pick === 'write' ? '추측할 때만 고르고 나머지는 직접 써요' : S.pick === 'mix' ? '처음엔 고르고, 익숙해지면 써요' : '고르기와 쓰기가 랜덤으로 섞여요'} · 문제마다 바꿀 수 있어요</span>${seg('answer', S.pick, [['random', '랜덤'], ['mix', '단계별'], ['write', '쓰기만']])}</div></div>
+        <div class="srow">${ic('tag')}<div><b>공부할 주제</b><span>${S.topic === '토익' ? '토익 빈출 업무 어휘만 새로 배워요' : S.topic === '스피치' ? '발표·연설·토론 표현만 새로 배워요' : '레벨마다 토익 64개, 스피치 36개를 섞어요'} · 복습은 주제와 상관없이 나와요</span>${seg('topic', S.topic, [['all', '전체'], ['토익', '토익만'], ['스피치', '스피치만']])}</div></div>
+        <div class="srow">${ic('flag')}<div><b>하루 새 단어</b><span>목표가 클수록 레벨이 빨리 올라요</span>${seg('goal', S.goal, [5, 10, 15, 20].map(g => [g, g + '개']))}</div></div>
+        ${S.level ? `<button class="srow" id="b-place">${ic('gauge')}<div><b>레벨 다시 측정</b><span>10문제 · 지금 ${S.level}레벨 ${esc(lvName(S.level))}</span></div>${ic('chev', 'ic chev')}</button>` : ''}</div>
     </div></div>`;
 }
 
@@ -655,7 +709,7 @@ document.addEventListener('click', e => {
     return $('#ti').focus();
   }
   if (b.hasAttribute('data-skip') && sess) { if (dict) dict.stop().catch(() => {}); sess.q[sess.i].force = S.style === 'sent' ? 'clozeType' : 'spell'; return step(); }
-  switch (b.id) {
+  switch (b.dataset.go || b.id) {
     case 'b-place': return startPlace();
     case 'b-l1': S.level = 1; save(); return startSession();
     case 'b-start': return startSession();

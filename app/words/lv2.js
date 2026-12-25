@@ -50,3 +50,55 @@ inform|동사|알리다|I'm pleased to *inform* you that you've been selected.|�
 clarify|동사|명확히 하다|Let me *clarify* what I meant.|제가 말한 뜻을 분명히 하겠습니다.|Could you *clarify* your question?|질문을 좀 더 명확히 해 주시겠어요?|clear(분명한)에서 왔어요. 명사 clarification.|스피치
 discuss|동사|논의하다|Today we will *discuss* the new plan.|오늘은 새 계획을 논의하겠습니다.|Let's *discuss* this after the meeting.|이건 회의 끝나고 논의합시다.|discuss about (X). 바로 목적어. 명사 discussion.|스피치
 `);
+addWords(2, `
+account|명사|계좌, 계정|I opened a new bank *account*.|새 은행 계좌를 개설했다.|Please log in to your *account*.|계정에 로그인해 주세요.|accountant = 회계사.|토익
+balance|명사|잔액, 균형|Please check your account *balance*.|계좌 잔액을 확인해 주세요.|It's hard to keep a work-life *balance*.|일과 삶의 균형을 지키기는 어렵다.|remaining balance = 남은 잔액.|토익
+charge|동사·명사|(요금을) 청구하다, 요금|We don't *charge* for delivery.|배송비는 받지 않습니다.|There is an extra *charge* for breakfast.|조식은 별도 요금이 있다.|free of charge = 무료로. in charge of = ~을 맡은.|토익
+membership|명사|회원 자격, 회원권|Your *membership* expires next month.|회원 자격이 다음 달에 만료됩니다.|*Membership* includes free parking.|회원권에는 무료 주차가 포함된다.|member(회원)+ship.|토익
+subscribe|동사|구독하다, 가입하다|I *subscribe* to a business magazine.|나는 경제 잡지를 구독한다.|Click here to *subscribe* to our newsletter.|소식지를 구독하려면 여기를 누르세요.|subscribe to ~. 명사 subscription.|토익
+route|명사|경로, 노선|This bus *route* goes downtown.|이 버스 노선은 시내로 간다.|We changed the delivery *route*.|배송 경로를 바꿨다.|발음: 루트 또는 라우트.|토익
+commute|동사·명사|통근하다, 통근|I *commute* to work by subway.|나는 지하철로 출퇴근한다.|My daily *commute* takes an hour.|매일 출퇴근에 한 시간이 걸린다.|commuter = 통근자.|토익
+cafeteria|명사|구내식당|Lunch is served in the *cafeteria*.|점심은 구내식당에서 제공된다.|The *cafeteria* is on the first floor.|구내식당은 1층에 있다.|회사·학교의 셀프서비스 식당.|토익
+manual|명사|설명서|Please read the user *manual* first.|먼저 사용 설명서를 읽어 주세요.|The *manual* explains how to set it up.|설명서에 설치 방법이 나와 있다.|형용사로는 "손으로 하는, 수동의".|토익
+install|동사|설치하다|A technician will *install* the new software.|기술자가 새 소프트웨어를 설치할 것이다.|We *installed* cameras in the lobby.|로비에 카메라를 설치했다.|명사 installation.|토익
+device|명사|기기, 장치|Please turn off all electronic *devices*.|모든 전자 기기를 꺼 주세요.|This *device* measures air quality.|이 장치는 공기 질을 측정한다.|mobile device = 휴대 기기.|토익
+upgrade|동사|업그레이드하다, 개선하다|We *upgraded* our computers last year.|작년에 컴퓨터를 업그레이드했다.|Would you like to *upgrade* to business class?|비즈니스석으로 업그레이드하시겠어요?|up(위로)+grade(등급).|토익
+technician|명사|기술자|A *technician* is fixing the copier.|기술자가 복사기를 고치고 있다.|Call a *technician* if the machine stops.|기계가 멈추면 기술자를 부르세요.|technical(기술의)+ian.|토익
+property|명사|부동산, 재산|The company owns *property* in three cities.|그 회사는 세 도시에 부동산을 소유하고 있다.|Please don't damage company *property*.|회사 재산을 훼손하지 마세요.|intellectual property = 지식 재산.|토익
+resident|명사|거주자, 주민|Parking is for *residents* only.|주차는 거주자만 가능하다.|Local *residents* attended the meeting.|지역 주민들이 회의에 참석했다.|reside(거주하다). residential = 주거의.|토익
+construction|명사|공사, 건설|The road is closed for *construction*.|도로가 공사로 폐쇄되었다.|*Construction* will finish in May.|공사는 5월에 끝난다.|under construction = 공사 중.|토익
+annual|형용사|연례의, 매년의|Our *annual* meeting is in March.|연례 회의는 3월에 열린다.|The *annual* fee is 100 dollars.|연회비는 100달러다.|annually = 매년.|토익
+regular|형용사|정기적인, 단골의|We hold *regular* team meetings.|우리는 정기적으로 팀 회의를 한다.|She is one of our *regular* customers.|그녀는 우리 단골손님 중 한 명이다.|regularly = 정기적으로.|토익
+supervisor|명사|감독관, 상사|Please ask your *supervisor* for approval.|상사에게 승인을 받으세요.|He was promoted to *supervisor*.|그는 감독관으로 승진했다.|supervise(감독하다)+or.|토익
+intern|명사|인턴, 수습 직원|We hire three *interns* every summer.|우리는 매년 여름 인턴 세 명을 뽑는다.|The *intern* helped with the survey.|인턴이 설문 조사를 도왔다.|internship = 인턴 기간.|토익
+workshop|명사|워크숍, 연수회|I attended a writing *workshop*.|글쓰기 워크숍에 참석했다.|The *workshop* lasts two days.|워크숍은 이틀 동안 열린다.|원래 뜻은 "작업장".|토익
+session|명사|(특정 활동) 시간, 회의|The morning *session* starts at nine.|오전 세션은 9시에 시작한다.|We had a long planning *session*.|긴 기획 회의를 했다.|training session = 연수 시간.|토익
+reception|명사|접수처, 환영회|Please wait at *reception*.|접수처에서 기다려 주세요.|A *reception* will follow the ceremony.|기념식 후에 환영회가 이어진다.|receptionist = 접수 담당자.|토익
+catering|명사|출장 음식 제공|Who is handling the *catering* for the event?|행사 음식은 누가 맡고 있나요?|The *catering* company brought lunch.|출장 요리 업체가 점심을 가져왔다.|cater(음식을 공급하다)+ing.|토익
+banquet|명사|연회|The awards *banquet* is on Friday night.|시상식 연회는 금요일 밤이다.|Over 300 guests attended the *banquet*.|300명이 넘는 손님이 연회에 참석했다.|banquet hall = 연회장.|토익
+award|명사·동사|상, 수여하다|She won an *award* for her design.|그녀는 디자인으로 상을 받았다.|The contract was *awarded* to our firm.|그 계약은 우리 회사가 따냈다.|awards ceremony = 시상식.|토익
+nominate|동사|(후보로) 지명하다|He was *nominated* for Employee of the Year.|그는 올해의 직원 후보로 지명되었다.|Please *nominate* a team leader.|팀장 후보를 추천해 주세요.|명사 nomination.|토익
+contribute|동사|기여하다, 기부하다|Everyone *contributed* to the project's success.|모두가 프로젝트 성공에 기여했다.|She *contributes* articles to the newsletter.|그녀는 소식지에 글을 기고한다.|contribute to ~. 명사 contribution.|토익
+volunteer|명사·동사|자원봉사자, 자원하다|We need *volunteers* for the event.|행사에 자원봉사자가 필요하다.|He *volunteered* to lead the project.|그는 프로젝트를 이끌겠다고 자원했다.|voluntary = 자발적인.|토익
+donate|동사|기부하다|The company *donated* computers to the school.|회사는 학교에 컴퓨터를 기부했다.|You can *donate* online.|온라인으로 기부할 수 있다.|명사 donation.|토익
+charity|명사|자선 단체, 자선|All money goes to *charity*.|모든 돈은 자선 단체로 간다.|We held a *charity* run.|자선 달리기 대회를 열었다.|charitable = 자선의.|토익
+sponsor|동사·명사|후원하다, 후원자|A local bank *sponsored* the festival.|지역 은행이 축제를 후원했다.|We are looking for *sponsors*.|후원자를 찾고 있다.|sponsorship = 후원.|토익
+presentation|명사|발표|I'm giving a *presentation* tomorrow.|내일 발표를 한다.|Her *presentation* was clear and short.|그녀의 발표는 명확하고 짧았다.|give a presentation = 발표하다.|스피치
+prove|동사|증명하다|These numbers *prove* that the plan works.|이 수치들이 계획이 효과 있음을 증명합니다.|The idea *proved* very popular.|그 아이디어는 아주 인기가 있는 것으로 드러났다.|명사 proof(증거).|스피치
+support|동사|뒷받침하다, 지지하다|The data *supports* my point.|데이터가 제 주장을 뒷받침합니다.|Thank you for *supporting* our team.|저희 팀을 응원해 주셔서 감사합니다.|supporting evidence = 뒷받침하는 증거.|스피치
+express|동사|표현하다|I want to *express* my thanks to the team.|팀에 감사의 마음을 전하고 싶습니다.|It's hard to *express* this in words.|이건 말로 표현하기 어렵다.|명사 expression.|스피치
+reflect|동사|반영하다, 되돌아보다|The results *reflect* our hard work.|결과는 우리의 노력을 반영한다.|Let's *reflect* on what we learned.|배운 것을 되돌아봅시다.|명사 reflection.|스피치
+achieve|동사|달성하다|We *achieved* our sales goal.|우리는 매출 목표를 달성했다.|What do we want to *achieve* this year?|올해 무엇을 이루고 싶은가요?|명사 achievement(성취).|스피치
+challenge|명사|도전, 어려운 과제|Our biggest *challenge* is time.|가장 큰 과제는 시간입니다.|I see this as a *challenge*, not a problem.|저는 이걸 문제가 아니라 도전으로 봅니다.|challenging = 힘들지만 해 볼 만한.|스피치
+solution|명사|해결책|We found a simple *solution*.|간단한 해결책을 찾았습니다.|Let me suggest three *solutions*.|세 가지 해결책을 제안하겠습니다.|동사 solve(풀다).|스피치
+benefit|명사|이익, 혜택|What are the *benefits* of this plan?|이 계획의 이점은 무엇일까요?|Employees get health *benefits*.|직원들은 의료 혜택을 받는다.|benefit from ~ = ~로부터 득을 보다.|스피치
+vision|명사|비전, 미래상|Let me share our *vision* for the company.|회사에 대한 저희의 비전을 말씀드리겠습니다.|A leader needs a clear *vision*.|리더에게는 분명한 비전이 필요하다.|원래 뜻은 "시력".|스피치
+impact|명사|영향, 충격|This change will have a big *impact*.|이 변화는 큰 영향을 미칠 것입니다.|Let's look at the *impact* on sales.|매출에 미친 영향을 봅시다.|have an impact on ~ = ~에 영향을 주다.|스피치
+improve|동사|개선하다, 나아지다|We need to *improve* our service.|서비스를 개선해야 합니다.|Sales *improved* in the spring.|봄에 매출이 나아졌다.|명사 improvement.|스피치
+increase|동사|증가하다, 늘리다|Sales *increased* by 20%.|매출이 20% 증가했습니다.|We plan to *increase* the budget.|예산을 늘릴 계획입니다.|명사로도 써요: an increase in ~.|스피치
+decrease|동사|감소하다, 줄이다|Costs *decreased* last quarter.|지난 분기에 비용이 감소했습니다.|We must *decrease* waste.|낭비를 줄여야 합니다.|반대말 increase.|스피치
+trend|명사|추세, 경향|This chart shows a clear *trend*.|이 차트는 뚜렷한 추세를 보여 줍니다.|Online shopping is a growing *trend*.|온라인 쇼핑은 커지는 추세다.|trendy = 유행하는.|스피치
+graph|명사|그래프|The *graph* shows sales by month.|그래프는 월별 매출을 보여 줍니다.|As you can see in this *graph*, costs fell.|이 그래프에서 보시듯 비용이 줄었습니다.|line graph = 꺾은선그래프.|스피치
+applause|명사|박수갈채|The speech ended with loud *applause*.|연설은 큰 박수와 함께 끝났다.|Let's give her a round of *applause*.|그녀에게 박수를 보내 주세요.|동사 applaud(박수 치다).|스피치
+handout|명사|유인물|Please look at page two of the *handout*.|유인물 2쪽을 봐 주세요.|I'll pass out the *handouts* now.|지금 유인물을 나눠 드리겠습니다.|hand(손)+out(나눠 주다).|스피치
+`);

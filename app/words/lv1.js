@@ -50,3 +50,55 @@ agree|동사|동의하다|I completely *agree* with you.|전적으로 동의합�
 suggest|동사|제안하다|I *suggest* we take a short break.|잠깐 쉬었다 가는 게 좋겠습니다.|The data *suggests* a different answer.|데이터는 다른 답을 시사한다.|suggest 뒤에는 -ing나 that절. suggest to do (X).|스피치
 conclusion|명사|결론|In *conclusion*, we need more time.|결론적으로 시간이 더 필요합니다.|Let me move to my *conclusion*.|결론으로 넘어가겠습니다.|in conclusion = 결론적으로. 발표 마무리 신호.|스피치
 `);
+addWords(1, `
+order|명사·동사|주문, 주문하다|Your *order* will ship tomorrow.|주문하신 상품은 내일 발송됩니다.|I'd like to *order* 20 more chairs.|의자 20개를 더 주문하고 싶어요.|place an order = 주문하다.|토익
+manager|명사|관리자, 매니저|I'll ask my *manager* about it.|그건 매니저에게 물어볼게요.|She is the store *manager*.|그녀는 매장 관리자다.|manage(관리하다)+er.|토익
+product|명사|제품|We're launching a new *product* next month.|다음 달에 신제품을 출시한다.|This *product* sells well in Japan.|이 제품은 일본에서 잘 팔린다.|produce(생산하다)에서 왔어요.|토익
+report|명사·동사|보고서, 보고하다|I finished the sales *report*.|판매 보고서를 끝냈다.|Please *report* any problems to IT.|문제가 있으면 IT팀에 알려 주세요.|annual report = 연례 보고서.|토익
+invite|동사|초대하다|We *invited* all our clients to the party.|모든 고객을 파티에 초대했다.|You are *invited* to our opening event.|저희 개업 행사에 초대합니다.|명사 invitation(초대장).|토익
+staff|명사|직원들, 인력|The hotel *staff* were very helpful.|호텔 직원들이 무척 친절했다.|We need more *staff* on weekends.|주말에는 인력이 더 필요하다.|직원 전체를 한 덩어리로 부르는 말.|토익
+package|명사|소포, 꾸러미|A *package* arrived for you.|소포가 도착했어요.|The *package* includes a hotel and flights.|그 패키지에는 호텔과 항공편이 포함된다.|pack(싸다)+age.|토익
+fee|명사|요금, 수수료|There is no *fee* for cancellation.|취소 수수료는 없습니다.|The registration *fee* is 50 dollars.|등록비는 50달러다.|서비스·입장·가입에 내는 돈.|토익
+rent|명사·동사|집세, 임대하다|The *rent* is due on the first of the month.|집세는 매달 1일에 내야 한다.|We *rented* a car at the airport.|공항에서 차를 빌렸다.|rental(임대, 대여).|토익
+guest|명사|손님, 투숙객|All *guests* must check out by 11 a.m.|모든 투숙객은 오전 11시까지 체크아웃해야 한다.|We have a special *guest* today.|오늘은 특별한 손님이 오셨습니다.|guest speaker = 초청 연사.|토익
+flight|명사|항공편|My *flight* leaves at 7 a.m.|내 비행기는 오전 7시에 출발한다.|The *flight* was delayed by an hour.|항공편이 한 시간 지연되었다.|fly(날다)의 명사.|토익
+luggage|명사|짐, 수하물|Please don't leave your *luggage* unattended.|짐을 방치하지 마세요.|You can store your *luggage* at the front desk.|프런트에 짐을 맡길 수 있습니다.|셀 수 없는 명사. baggage와 같은 뜻.|토익
+price|명사|가격|The *price* includes tax.|가격에는 세금이 포함되어 있다.|*Prices* will go up next month.|다음 달에 가격이 오른다.|price list = 가격표.|토익
+sale|명사|판매, 할인 판매|The house is for *sale*.|그 집은 매물로 나와 있다.|The store is having a big *sale* this week.|그 매장은 이번 주에 대규모 할인을 한다.|for sale = 판매 중, on sale = 할인 중.|토익
+ship|동사|배송하다, 발송하다|We *ship* orders within 24 hours.|주문은 24시간 안에 발송해 드립니다.|The items were *shipped* yesterday.|상품은 어제 발송되었다.|배가 아니어도 ship. 명사 shipping(배송).|토익
+return|동사|반품하다, 돌아오다|You can *return* the item within 14 days.|14일 이내에 반품할 수 있습니다.|He will *return* from Paris on Monday.|그는 월요일에 파리에서 돌아온다.|return policy = 반품 규정.|토익
+exchange|동사|교환하다|Can I *exchange* this for a larger size?|이걸 더 큰 사이즈로 교환할 수 있나요?|We *exchanged* business cards.|우리는 명함을 주고받았다.|exchange rate = 환율.|토익
+arrange|동사|준비하다, 마련하다|I'll *arrange* a meeting with the client.|고객과의 회의를 잡아 둘게요.|Lunch has been *arranged* for all guests.|모든 손님을 위해 점심이 마련되었다.|명사 arrangement(준비, 배치).|토익
+organize|동사|조직하다, 기획하다|She *organized* the company picnic.|그녀가 회사 야유회를 기획했다.|Please *organize* the files by date.|파일을 날짜순으로 정리해 주세요.|organizer = 주최자.|토익
+update|명사·동사|최신 정보, 갱신하다|I'll send you an *update* tomorrow.|내일 진행 상황을 알려 드릴게요.|Please *update* your contact details.|연락처 정보를 갱신해 주세요.|up(최신으로)+date(날짜).|토익
+contact|동사|연락하다|Please *contact* us if you have questions.|문의 사항이 있으면 연락 주세요.|I'll *contact* the supplier today.|오늘 공급 업체에 연락하겠다.|contact 뒤에 to 없이: contact me.|토익
+form|명사|양식, 서식|Please fill out this *form*.|이 양식을 작성해 주세요.|The application *form* is online.|지원서 양식은 온라인에 있다.|fill out a form = 양식을 작성하다.|토익
+sign|동사|서명하다|Please *sign* here.|여기에 서명해 주세요.|Both managers *signed* the agreement.|두 매니저가 합의서에 서명했다.|명사 signature(서명). sign up = 가입하다.|토익
+print|동사|인쇄하다|Could you *print* ten copies?|열 부 인쇄해 주시겠어요?|The tickets will be *printed* at the counter.|표는 카운터에서 인쇄된다.|printer(프린터).|토익
+career|명사|직업, 경력|She started her *career* in sales.|그녀는 영업직으로 사회생활을 시작했다.|The training helps your *career*.|그 연수는 경력에 도움이 된다.|career fair = 취업 박람회.|토익
+experience|명사|경험, 경력|Do you have *experience* in marketing?|마케팅 경력이 있으신가요?|It was a great learning *experience*.|아주 좋은 배움의 경험이었다.|experienced = 경험 많은.|토익
+training|명사|교육, 연수|New employees get two weeks of *training*.|신입 직원은 2주간 교육을 받는다.|The *training* session starts at nine.|연수는 9시에 시작한다.|train(가르치다)+ing.|토익
+floor|명사|층, 바닥|The meeting room is on the fifth *floor*.|회의실은 5층에 있다.|Please keep the *floor* clear.|바닥에 물건을 두지 마세요.|ground floor = 1층(영국식).|토익
+parking|명사|주차|Free *parking* is available for guests.|손님은 무료로 주차할 수 있다.|The *parking* lot is behind the building.|주차장은 건물 뒤에 있다.|parking lot = 주차장.|토익
+advertise|동사|광고하다|We *advertise* on social media.|저희는 소셜 미디어에 광고합니다.|The job was *advertised* online.|그 일자리는 온라인에 공고되었다.|명사 advertisement(광고), 줄여서 ad.|토익
+local|형용사|지역의, 현지의|We buy from *local* farmers.|우리는 지역 농부들에게서 산다.|The meeting starts at 10 a.m. *local* time.|회의는 현지 시각 오전 10시에 시작한다.|local time = 현지 시각.|토익
+factory|명사|공장|The *factory* produces 500 cars a day.|그 공장은 하루에 자동차 500대를 생산한다.|We toured the *factory* last week.|지난주에 공장을 견학했다.|plant도 "공장"이라는 뜻이 있어요.|토익
+welcome|동사|환영하다|*Welcome* to today's seminar.|오늘 세미나에 오신 것을 환영합니다.|We *welcome* your questions.|질문을 환영합니다.|발표 첫마디: Welcome, everyone.|스피치
+question|명사|질문|Are there any *questions*?|질문 있으신가요?|That's a great *question*.|아주 좋은 질문입니다.|Q&A = questions and answers.|스피치
+point|명사|요점, 논점|My first *point* is about cost.|제 첫 번째 요점은 비용에 관한 것입니다.|That's a good *point*.|좋은 지적입니다.|key point = 핵심.|스피치
+idea|명사|생각, 아이디어|I have an *idea* to save time.|시간을 아낄 아이디어가 있습니다.|Let me share the main *idea*.|핵심 생각을 말씀드리겠습니다.|main idea = 중심 생각.|스피치
+main|형용사|주요한, 중심의|There are three *main* reasons.|주요한 이유가 세 가지 있습니다.|The *main* goal is to grow sales.|핵심 목표는 매출 성장입니다.|mainly = 주로.|스피치
+begin|동사|시작하다|Let's *begin* with a quick story.|짧은 이야기로 시작하겠습니다.|The talk *began* at two o'clock.|강연은 두 시에 시작했다.|begin - began - begun.|스피치
+speaker|명사|연사, 발표자|Our next *speaker* is Dr. Lee.|다음 연사는 이 박사님입니다.|The *speaker* answered every question.|발표자는 모든 질문에 답했다.|keynote speaker = 기조 연설자.|스피치
+listen|동사|듣다, 귀 기울이다|Thank you for *listening*.|들어 주셔서 감사합니다.|Good speakers also *listen* well.|좋은 연사는 잘 듣기도 한다.|listen to ~. hear는 저절로 들리는 것.|스피치
+voice|명사|목소리|Speak in a clear *voice*.|또렷한 목소리로 말하세요.|Her *voice* was calm and strong.|그녀의 목소리는 차분하고 힘 있었다.|raise your voice = 목소리를 높이다.|스피치
+clear|형용사|분명한, 명확한|Is that *clear*?|이해되셨나요?|Use *clear* and simple words.|분명하고 쉬운 말을 쓰세요.|clearly = 분명히.|스피치
+simple|형용사|간단한, 쉬운|The answer is *simple*.|답은 간단합니다.|Keep your slides *simple*.|슬라이드는 단순하게 만드세요.|simply = 간단히, 그저.|스피치
+important|형용사|중요한|This is the most *important* point.|이게 가장 중요한 점입니다.|It's *important* to arrive early.|일찍 도착하는 것이 중요하다.|명사 importance.|스피치
+reason|명사|이유|There are two *reasons* for this change.|이 변화에는 두 가지 이유가 있습니다.|What's the *reason* for the delay?|지연된 이유가 뭔가요?|for this reason = 이런 이유로.|스피치
+result|명사|결과|The *results* were better than expected.|결과는 예상보다 좋았습니다.|As a *result*, costs went down.|그 결과 비용이 줄었습니다.|as a result = 그 결과.|스피치
+story|명사|이야기|Let me tell you a short *story*.|짧은 이야기를 하나 들려 드릴게요.|Every great speech tells a *story*.|훌륭한 연설은 모두 이야기를 담고 있다.|true story = 실화.|스피치
+imagine|동사|상상하다|*Imagine* a world without email.|이메일이 없는 세상을 상상해 보세요.|I can't *imagine* working without my team.|팀 없이 일하는 건 상상할 수 없다.|청중을 끌어들이는 첫마디: Imagine...|스피치
+thank|동사|감사하다|I'd like to *thank* everyone for coming.|와 주신 모든 분께 감사드립니다.|*Thank* you for your time.|시간 내 주셔서 감사합니다.|thank 사람 for ~.|스피치
+finally|부사|마지막으로, 마침내|*Finally*, let's look at next year's plan.|마지막으로 내년 계획을 보겠습니다.|We *finally* finished the project.|우리는 마침내 프로젝트를 끝냈다.|First, Second, Finally로 순서를 표시해요.|스피치
+`);

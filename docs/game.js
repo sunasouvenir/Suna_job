@@ -114,7 +114,7 @@ const clock=()=>performance.now()/1000,rand=([a,b])=>a+Math.random()*(b-a)
 function stop(){active=-1;pid=null;tip=null}
 function nextBoard(at){G.facing=false;G.since=at;G.end=at+rand(cfg.board);G.fake=Math.random()<cfg.fakeChance?at+(G.end-at)*.5:-99}
 function newRound(wait=true){stop();strokes=[];G={auto:0,time:0,last:clock(),progress:[0,0,0,0,0,0],points:0,turns:0,release:0,waiting:wait,finished:false,pause:false};nextBoard(0)}
-function caught(){return G.release>0}
+function caught(){if(!G.release)bonks.delete('me');return G.release>0}
 function detect(){if(G.facing&&G.time>=G.since+cfg.grace&&active>=0&&active<5&&!caught()){G.caughtAt=G.time;G.points--;G.release=G.turns+1;stop()}}
 function step(t){if(studentMode){remoteTime();return}if(film)return;
 let g=G,dt=Math.max(0,t-g.last);g.last=t
@@ -392,7 +392,7 @@ itemName(i)}
 if(!caught()||g.finished||g.pause)paintSteps(g.progress[5])
 if(!studentMode&&!caught()&&!g.pause&&!g.view&&!g.finished)btn(1400,826,164,52,'제출하기')
 if(caught()&&!g.finished&&!g.pause){
-c.save();c.translate(800,729);c.scale(1.16,1.16);raised(selected,g.time);c.restore()
+c.save();c.translate(800,729);c.scale(1.16,1.16);raised(selected,g.time);c.scale(2.3,2.3);dizzy(bonkAge('me',g.release));c.restore()
 label(g.turns===g.release?'칠판을 보시면 다시 시작!':'다음 감시가 끝날 때까지 손 들기',800,801,31)
 }
 if(g.finished&&g.view){label('화면을 누르면 결과로 돌아가요',800,288,30);return}if(g.finished||g.pause){let line='도자기 '+percent(g.progress[5])+'   딴짓 '+cnt+'개   감점 '+(-g.points);if(g.pause)sheet('잠깐 쉬는 중',line,'계속하기');else{sheet(g.progress.every(v=>v===1)?(g.points?'작품 완성':'들키지 않고 완성'):'시간이 다 됐다',line,'한 판 더','내 작품 보기');btn(1400,826,164,52,'제출하기')}}
@@ -516,7 +516,7 @@ function classroom(m,t,pupils,total,queued){
  if(m.watch&&!lastLook)chime(.85)
  lastLook=m.watch
 let u=t-m.since,f=t-m.fake,half=!m.watch&&(m.next-t<.19||f>=0&&f<.48)
-let num=pupils.filter(p=>p.until).length
+let num=pupils.filter(p=>p.until).length,held2=[]
  c.drawImage(pics[12],0,0,1600,900)
  c.save();c.scale(.83,.7);breeze(t);c.restore()
  footprint(800,331,115,20)
@@ -551,8 +551,9 @@ let num=pupils.filter(p=>p.until).length
   if(act>=0)work(p.i,act,age,host?p.pr[act]:.16)
  }
  c.restore()
- bench(shift,depth,p,held,j,act,scale);c.restore()
+ bench(shift,depth,p,held,j,act,scale);if(held)held2.push([x,y,scale,p,j]);c.restore()
  })
+ for(let [x,y,k,p,j] of held2){c.save();c.translate(x,y);c.scale(k,k);dizzy(bonkAge(p.id||p.name,p.until),j);c.restore()}
  classCall(m,num)
 }
 const page=decodeURIComponent(location.pathname.split('/').pop()),demo=page==='모니터미리보기.html',solo=page==='태블릿미리보기.html';const bigScreen=demo||page==='monitor.html'||location.hash==='#monitor'
@@ -667,7 +668,7 @@ function msg(s){$('notice').textContent=s;$('notice').hidden=!s}
 function buttonText(el,v){if(el.textContent!==v)el.textContent=v}
 function initNet(){
  if(!network)return
- document.title=host?'선생님 몰래 · 실시간 교실':'선생님 몰래 · 학생 입장'
+ document.title=host?'쉿! 선생님 몰래! · 실시간 교실':'쉿! 선생님 몰래! · 학생 입장'
  $('inQR').onclick=()=>$('inQR').classList.toggle('large')
  let saved=JSON.parse((studentMode?sessionStorage.getItem('artjoin'):null)||localStorage.getItem('artpublic')||'{}')
  const preset=(String(room_connection.address).match(/^https:\/\/([a-z0-9]+)\.supabase\.co\/?$/)||[])[1]||''
@@ -917,7 +918,7 @@ audioButton.textContent='소리 켜기'
 audioButton.onclick=()=>{soundOn=!soundOn;audioButton.textContent=soundOn?'소리 끄기':'소리 켜기';if(soundOn)chime();else snd.pause()}
 if(bigScreen||solo)document.body.appendChild(audioButton);if(solo)audioButton.className='top'
 newRound();play.onclick=enterDesk;enterDesk()
-if(bigScreen)document.title='선생님 몰래 · 모의 교실 시안 2'
+if(bigScreen)document.title='쉿! 선생님 몰래! · 모의 교실 시안 2'
 
 
 sync();initNet();if(solo)leaveDesk();seen=[0,9,10];let live=true;Promise.all([...pics.map(i=>i.decode()),...['500 20px Got','700 20px Got','500 20px GotL','700 20px GotL','800 20px Ham','800 20px HamL'].map(f=>document.fonts.load(f,'가A').catch(()=>{}))]).then(()=>{let b=performance.now();function loop(){if(live){network?networkFrame(clock()):bigScreen?monitor(clock()):tabletMode?desk(clock()):render((performance.now()-b)/1000);requestAnimationFrame(loop)}}loop();window.ready=true;document.getElementById('loading').remove()}).catch(()=>{document.getElementById('loading').innerHTML='그림을 불러오지 못했어요<br><button onclick="location.reload()">다시 열기</button>'})

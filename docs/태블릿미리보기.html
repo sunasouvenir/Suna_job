@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>선생님 몰래 · 태블릿 체험</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>쉿! 선생님 몰래! · 태블릿 체험</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#16324a;color:white;font: bold 16px system-ui;text-align:center}main{max-width:min(1200px,160vh);margin:auto}canvas{width:100%;display:block;border-radius:0 0 18px 18px;cursor:pointer}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}button{font:inherit;font-size:clamp(12px,1.5vw,17px);padding:10px 14px;border:0;border-radius:15px;color:#17344a;background:#ecf5fb;box-shadow:0 3px #92b4c8;cursor:pointer}button.on{background:#ffdb61;box-shadow:0 3px #cf9030}button:active{transform:translateY(2px)}small{color:#b3d8ea} 
 main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3px 8px 12px}#clearAll{background:none;color:#ffe59b;box-shadow:none;font-size:14px}nav{gap:7px}button{padding:8px 11px}body.desk{height:100dvh;display:grid;place-items:center;overflow:hidden}body.desk main{width:min(100vw,177.77dvh);max-width:none;padding:0}body.desk main>:not(canvas){display:none}body.desk canvas{border-radius:0;touch-action:none;user-select:none;-webkit-touch-callout:none}#play{background:#ffda59}</style><main><div id="loading" style="display:block;position:fixed;inset:0;background:#16324a;z-index:3;padding-top:35vh;font-size:21px">교실을 준비하고 있어요…</div><canvas width=1600 height=900 id=cv></canvas>
@@ -21,7 +21,7 @@ main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3p
 <div id=notice hidden></div><div id=inQR hidden><canvas id=smallqr></canvas><span id=smcode></span></div>
 <div id=ui hidden>
 <section id=setup hidden>
-<h1>선생님 몰래</h1><p>우리 반 실시간 교실</p>
+<h1>쉿! 선생님 몰래!</h1><p>우리 반 실시간 교실</p>
 <form id=hostForm>
 <label>수파베이스 프로젝트 주소<input id=addr required autocomplete=off placeholder="프로젝트 주소 붙여넣기"></label>
 <label>공개용 키<input id=pubkey required autocomplete=off placeholder="공개용 키만 붙여넣기"></label>
@@ -32,7 +32,7 @@ main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3p
 <p><a href="?demo">가상 학생 25명 보기</a>　<a href="?test">한 기기에서 시험</a></p>
 </section>
 <section id=lobby hidden>
-<div><h2>선생님 몰래</h2><canvas id=qr></canvas><p id=invite>카메라로 찍고 들어와!</p><div>방 코드 <strong id=codeText></strong></div>
+<div><h2>쉿! 선생님 몰래!</h2><canvas id=qr></canvas><p id=invite>카메라로 찍고 들어와!</p><div>방 코드 <strong id=codeText></strong></div>
 <a id=linkin target=_blank rel=noopener>학생 화면 열기</a></div>
 <div><h1 id=roomTitle>친구들을 기다려요</h1><p id=count></p><div id=roll></div><p id=rule>두 명 이상 모두 준비하면 3초 뒤 시작해요.</p><button id=resetRoom>방 닫기</button></div>
 </section>

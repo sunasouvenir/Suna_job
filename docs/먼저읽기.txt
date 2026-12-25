@@ -32,7 +32,7 @@
 6  수정용 파일
 settings.js에서 진행 시간, 그림 파일 경로, 소리 경로를 바꿀 수 있어요. 그림 모음은 기존 크기와 칸 배치를 유지하세요.
 game.js는 전체 게임 코드, connect.js는 큐알코드와 실시간 연결용 묶음입니다. licenses 폴더도 함께 보관하세요.
-plate는 접시에 그려지는 그림, art1·art2·looks는 동물, art3은 선생님, art4는 게시판, art5는 오리, art6은 책상, art7은 물건, art8은 벌서는 모습입니다. 교실시안2는 교실, 장식은 꾸미기, finale와 hall은 엔딩입니다.
+plate-sketch·plate-color·plate-line은 접시 그림의 스케치·채색·라인, art1·art2·looks는 동물, art3은 선생님, art4는 게시판, art5는 오리, art6은 책상, art7은 물건, art8은 벌서는 모습입니다. 교실시안2는 교실, 장식은 꾸미기, finale와 hall은 엔딩입니다.
 
 공식 안내
 https://supabase.com/docs/guides/getting-started/api-keys

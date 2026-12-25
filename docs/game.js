@@ -216,18 +216,19 @@ c.save();c.translate(x,y);c.scale(k,k*.86);c.shadowColor='#6c390c66';c.shadowBlu
 }
 function dish(t,sample=false){
 drawDish(800,542,1);c.save();c.beginPath();c.roundRect(602,371,396,342,40);c.clip()
-let p=G.progress[5],q=sample?1:G.auto,bx=800,by=542
+let p=G.progress[5],q=sample?1:G.auto,bx=800,by=542,tint='#256988'
 if(sample||!free||G.auto>0){
-// 접시 그림: 처음에는 연한 밑그림, 칠할수록 위에서부터 진하게 나타납니다.
-const art=pics[14],ph=336,pw=ph*art.naturalWidth/art.naturalHeight*1.16,px=800-pw/2,py=374
+// 접시 그림: 스케치(0~30%) → 채색(30~75%) → 마지막 라인(75~100%) 순서로, 단계마다 위에서부터 나타납니다.
+const ph=336,pw=ph*pics[14].naturalWidth/pics[14].naturalHeight*1.16,px=800-pw/2,py=374
+const steps=[[0,.3],[.3,.75],[.75,1]].map(([a,b])=>Math.max(0,Math.min(1,(q-a)/(b-a)))),now=q<.3?0:q<.75?1:2
+function layer(n,from,to,alpha=1){if(to<=from)return;c.save();c.beginPath();c.rect(px,py+ph*from,pw,ph*(to-from));c.clip();c.globalAlpha=alpha;c.drawImage(pics[14+n],px,py,pw,ph);c.restore()}
 c.save();c.globalCompositeOperation='multiply'
-c.globalAlpha=.16;c.drawImage(art,px,py,pw,ph)
-c.save();c.beginPath();c.rect(px,py,pw,ph*Math.min(1,q*1.04));c.clip();c.globalAlpha=1;c.drawImage(art,px,py,pw,ph);
-c.restore();c.restore();bx=800+125*S(t*6);by=384+320*q
+layer(0,steps[2],steps[0]);layer(1,0,steps[1]);layer(2,0,steps[2])
+c.restore();bx=800+105*S(t*6);by=py+ph*steps[now];tint=['#6b6862','#7f9fd6','#8a5527'][now]
 }
 for(let a of strokes){let [x,y]=a.pts[0];c.strokeStyle=a.color;c.lineJoin=c.lineCap='round';c.lineWidth=10;c.beginPath();c.moveTo(x,y);for(let v of a.pts)c.lineTo(...v);c.stroke();oval(x,y,5,5,a.color)}
 c.restore()
-if(active==5){if(tip)[bx,by]=tip;line(bx+23,by-26,bx+150,by-155,13,'#70291d');line(bx+13,by-15,bx+42,by-46,14,'#b6c8cf');line(bx,by,bx+16,by-18,11,free?colors[pen]:'#256988')}
+if(active==5){if(tip)[bx,by]=tip;line(bx+23,by-26,bx+150,by-155,13,'#70291d');line(bx+13,by-15,bx+42,by-46,14,'#b6c8cf');line(bx,by,bx+16,by-18,11,free?colors[pen]:tint)}
 }
 function portrait(i,t,penalty){
  const g=G,age=Math.max(0,g.time-(g.caughtAt||0)),p=penalty?1-Math.pow(1-Math.min(1,age/.36),3):0

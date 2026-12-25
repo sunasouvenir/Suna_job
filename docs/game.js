@@ -672,8 +672,9 @@ function makeClass(config,random=Math.random){
   let list=online()
   if(phase==='intro'){if(t-since>=intro)endIntro(t);return} // 잠깐 끊겨도 영상은 이어지고, 두 명이 안 되면 숫자를 셀 때 대기 화면으로 돌아갑니다
   if(phase==='wait'||phase==='count'){
-   if(phase==='count'&&!canStart())phase='wait'
-   if(phase==='count'&&t-since>=3)begin(t)
+   // 숫자를 세는 동안 잠깐 끊긴 친구는 4초까지 기다려 줍니다
+   if(phase==='count'&&[...seats.values()].filter(p=>p.ready&&(p.on||t-p.left<4)).length<2)phase='wait'
+   if(phase==='count'&&t-since>=3&&canStart())begin(t)
    return
   }
   if(phase==='movie'){if(t-since>=11.5){phase='rank';since=t}return}
@@ -906,6 +907,7 @@ function applyStudent(p){
  $('myname').textContent=p.name+' · '+animals[p.i]+' · '+roomCode+'번 방'
  let lobby=s.phase==='wait'||s.phase==='count'||s.phase==='intro',n=s.players.filter(q=>q.on).length
  readyState=p.ready;if(!lobby||s.phase==='intro')wantReady=null;else if(wantReady!==null&&p.ready!==wantReady&&clock()-readyAt>1){readyAt=clock();send('ready',{value:wantReady})} // 준비 신호가 사라지면 다시 보냅니다
+ $('outBtn').hidden=!lobby&&p.in // 접시를 누르던 손가락이 나가기를 누르지 않게, 방금 한 판을 한 친구에게는 숨깁니다
  $('readyBtn').hidden=!lobby;$('readyBtn').textContent=p.ready?'준비 취소':'준비 완료'
  $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'선생님을 기다리는 중':'준비됐어?'):p.in?'모니터를 봐 줘!':'다음 판에 함께해!'
  if($('rule2'))$('rule2').textContent=lobby?cfg.note:''

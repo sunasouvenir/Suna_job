@@ -1,0 +1,14 @@
+/* 첫 화면: 선생님(index.html)과 학생(student.html)이 함께 씁니다. */
+@font-face{font-family:Got;font-weight:500;src:url(fonts/g-korean-500.woff2)}
+@font-face{font-family:Got;font-weight:700;src:url(fonts/b-korean.woff2)}
+@font-face{font-family:GotL;font-weight:500;src:url(fonts/g-latin-500.woff2)}
+@font-face{font-family:GotL;font-weight:700;src:url(fonts/b-latin.woff2)}
+@font-face{font-family:Logo;src:url(fonts/t-korean.woff2)}
+@font-face{font-family:LogoL;src:url(fonts/t-latin.woff2)}
+#cover,#cover *{box-sizing:border-box}#cover[hidden]{display:none}body{margin:0;background:#16262b}
+#cover{position:fixed;inset:0;z-index:20;overflow:auto;text-align:left;color:#f1e6d0;font:500 clamp(17px,2.1vw,32px)/1.4 GotL,Got,sans-serif;background:linear-gradient(90deg,#1b2b30fa,#1f3438e0 36%,#25413f00 78%),#16262b url(title.jpg) 60% center/cover;display:flex;align-items:center}
+#cover .in{max-width:none;margin:0;padding:24px 6vw}#cover h1{font:400 clamp(84px,min(17vw,38dvh),300px)/.8 LogoL,Logo,cursive;margin:0;position:relative;display:inline-block;padding-top:.36em;white-space:nowrap}#cover h1 i{font-style:normal;position:absolute;left:.12em;top:0;font-size:.5em;line-height:1;color:#e88a63;transform:rotate(-11deg)}#cover p{margin:1.1em 0 1.7em;color:#dfdcb6;line-height:1.75;font-size:clamp(16px,1.75vw,27px)}
+#cover .start{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:60px;padding:.62em 1.5em;font-weight:700;font-size:clamp(21px,2.1vw,34px);border-radius:16px;background:#f1e6d0;color:#1b2b30;box-shadow:0 10px 30px #0c1a1e66}
+#cover .start:hover{background:#fff6e2}#cover .start:active{opacity:.8}#cover .start:focus-visible{outline:3px solid #e88a63;outline-offset:4px}
+@media(max-width:640px){#cover{background:linear-gradient(0deg,#1b2b30fa 34%,#25413f40),#16262b url(title.jpg) 62% center/cover;align-items:flex-end}}
+@media(max-height:420px){#cover p{margin:.5em 0 .8em;line-height:1.5}#cover .start{min-height:48px}#cover h1{font-size:min(17vw,34dvh)}}

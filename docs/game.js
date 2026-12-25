@@ -681,8 +681,8 @@ function initNet(){
    if(!cfgOK()){$('setupmsg').textContent='프로젝트 주소와 공개용 키를 확인해 주세요.';return}
    openRoom()
   }
-  $('resetRoom').onclick=()=>{if(confirm('이 방을 닫으면 이번 판의 기록이 사라져요. 닫을까요?'))location.href='monitor.html'}
-  if(testMode)openRoom();else panelTo('setup')
+  $('resetRoom').onclick=()=>{if(confirm('이 방을 닫으면 이번 판의 기록이 사라져요. 닫을까요?'))location.href='index.html'}
+  if(testMode||cfgOK())openRoom();else panelTo('setup') // 연결 정보가 있으면 바로 큐알코드를 띄웁니다
  }else{
   if(!testMode&&!cfgOK()){$('problem').textContent='먼저 모니터의 큐알코드를 찍어 줘.';$('joinBtn').disabled=true}
   $('again').onclick=()=>panelTo('closet');$('roomNo').value=hash.get('r')||''
@@ -698,7 +698,7 @@ function initNet(){
   }
   $('readyBtn').onclick=()=>{wantReady=!readyState;readyAt=clock();send('ready',{value:wantReady});$('readyBtn').disabled=true;setTimeout(()=>$('readyBtn').disabled=false,650)}
   $('outBtn').onclick=()=>{send('leave');sessionStorage.removeItem(uidKey);location.reload()}
-  if(hash.get('r')&&(testMode||cfgOK())&&sessionStorage.getItem('resume-'+myid)===owner){
+  if(hash.get('r')&&(testMode||cfgOK())&&sessionStorage.getItem('resume-'+myid)===owner){$('cover').hidden=true;
    profile={resume:true};roomCode=hash.get('r');$('joinBtn').disabled=true;connect()
   }
  }

@@ -598,7 +598,7 @@ let num=pupils.filter(p=>p.until).length,held2=[]
 const page=decodeURIComponent(location.pathname.split('/').pop()),demo=page==='모니터미리보기.html',solo=page==='태블릿미리보기.html';const bigScreen=demo||page==='monitor.html'||location.hash==='#monitor'
 function makeClass(config,random=Math.random){
  const seats=new Map(),pick=([a,b])=>a+(b-a)*random(),zero=()=>[0,0,0,0,0,0]
- let phase='wait',since=0,last=0,at=0,stage=0,end=0,turn=0,watch=false,fake=-10,round=0,rank=[],rushAt=-1,double=false
+ let phase='wait',since=0,last=0,at=0,stage=0,end=0,turn=0,watch=false,fake=-10,round=0,rank=[],rushAt=-1,double=false,intro=0
  const noItem=()=>({item:0,gift:0,gifted:false,hit:null,safe:0,esc:-1,sent:null}),shots=[]
  let judged=true,baitOk=0,hits=0,shotOk=0
  const online=()=>[...seats.values()].filter(p=>p.on), team=()=>[...seats.values()].filter(p=>p.in)
@@ -663,11 +663,14 @@ function makeClass(config,random=Math.random){
  }
  // 첫 판은 선생님이 시작하기를 눌러야 시작합니다. 준비한 친구만 들어가고 나머지는 다음 판에 함께합니다
  const canStart=()=>online().filter(p=>p.ready).length>=2
- function start(t){if(phase==='wait'&&canStart()){phase='count';since=t;return true}return false}
+ // 설명 영상 길이를 주면 영상부터 보고, 그동안 교실에 있던 친구는 모두 준비한 것으로 칩니다
+ function start(t,film=0){if(phase==='wait'&&canStart()){intro=film;phase=film?'intro':'count';since=t;return true}return false}
+ function endIntro(t){if(phase!=='intro')return;for(let p of seats.values())if(p.on)p.ready=true;phase='count';since=t}
  function tick(t){
   let dt=Math.max(0,t-last);last=t
   for(let [id,p] of seats)if(!p.on&&!p.in&&t-p.left>25)seats.delete(id)
   let list=online()
+  if(phase==='intro'){if(t-since>=intro)endIntro(t);return} // 잠깐 끊겨도 영상은 이어지고, 두 명이 안 되면 숫자를 셀 때 대기 화면으로 돌아갑니다
   if(phase==='wait'||phase==='count'){
    if(phase==='count'&&!canStart())phase='wait'
    if(phase==='count'&&t-since>=3)begin(t)
@@ -713,7 +716,7 @@ function makeClass(config,random=Math.random){
   }
  }
  function state(t){return {rushAt,phase,age:t-since,round,at,stage,end,turn,watch,fake,rank,players:[...seats.values()].filter(p=>p.on||p.in).map(({id,name,i,style,on,ready,act,points,until,pr,seq,...p})=>({id,name,i,style,on,ready,act,points,until,item:p.item,itemId:p.itemId,hit:p.hit&&{...p.hit},sent:p.sent,pr:pr.map(v=>Math.floor(v*10000)/10000),seq,in:p.in}))}}
- return {seats,shots,start,join,act,fire,wipe,leave,tick,state}
+ return {seats,shots,start,endIntro,join,act,fire,wipe,leave,tick,state}
 }
 
 const $=id=>document.getElementById(id), args=new URLSearchParams(location.search), hash=new URLSearchParams(location.hash.slice(1))
@@ -745,7 +748,8 @@ function initNet(){
    if(!cfgOK()){$('setupmsg').textContent='프로젝트 주소와 공개용 키를 확인해 주세요.';return}
    openRoom()
   }
-  $('startBtn').onclick=()=>{if(connected&&game?.start(clock()))dirty=true}
+  $('startBtn').onclick=()=>{if(connected&&!guideWait()&&game?.start(clock(),$('guideOn').checked?guideFilm.length:0))dirty=true}
+  $('guideOn').onchange=()=>{dirty=true;if($('guideOn').checked)loadGuide()}
   $('resetRoom').onclick=()=>{if(confirm('이 방을 닫으면 이번 판의 기록이 사라져요. 닫을까요?'))location.href='index.html'}
   if(testMode||cfgOK())openRoom();else panelTo('setup') // 연결 정보가 있으면 바로 큐알코드를 띄웁니다
  }else{
@@ -880,6 +884,7 @@ function applyStudent(p){
   const lines=strokes.slice(-350).map(a=>[colors.indexOf(a.color),a.pts.filter((v,i)=>i%Math.ceil(a.pts.length/160)===0||i===a.pts.length-1).map(([x,y])=>[Math.round(x),Math.round(y)])])
   send('plate',{lines,auto:G.auto,round:s.round});sharedRound=s.round
  }
+ if(s.guide)loadGuide()
  selected=p.i;sets.forEach(([,a],j)=>a[selected]=p.style[j])
  if(savedRound!==s.round){newRound();savedRound=s.round;seq=p.seq;free=false}
  if(s.phase==='play'&&p.in){
@@ -899,8 +904,8 @@ function applyStudent(p){
  }
  stop();panelTo('waiting')
  $('myname').textContent=p.name+' · '+animals[p.i]+' · '+roomCode+'번 방'
- let lobby=s.phase==='wait'||s.phase==='count',n=s.players.filter(q=>q.on).length
- readyState=p.ready;if(!lobby)wantReady=null;else if(wantReady!==null&&p.ready!==wantReady&&clock()-readyAt>1){readyAt=clock();send('ready',{value:wantReady})} // 준비 신호가 사라지면 다시 보냅니다
+ let lobby=s.phase==='wait'||s.phase==='count'||s.phase==='intro',n=s.players.filter(q=>q.on).length
+ readyState=p.ready;if(!lobby||s.phase==='intro')wantReady=null;else if(wantReady!==null&&p.ready!==wantReady&&clock()-readyAt>1){readyAt=clock();send('ready',{value:wantReady})} // 준비 신호가 사라지면 다시 보냅니다
  $('readyBtn').hidden=!lobby;$('readyBtn').textContent=p.ready?'준비 취소':'준비 완료'
  $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'선생님을 기다리는 중':'준비됐어?'):p.in?'모니터를 봐 줘!':'다음 판에 함께해!'
  if($('rule2'))$('rule2').textContent=lobby?cfg.note:''
@@ -920,18 +925,49 @@ function remoteTime(){
   if(active===5&&!free)G.auto=G.progress[5]
  }
 }
+// 설명 영상, 3·2·1, START! 를 보여주는 막. 시간은 모니터가 정하고 태블릿은 거기에 맞춥니다
+let guideSrc='',guideBusy=false,guideBad=false,guideBox,guideSeek=0,guideTry=0
+const guideWait=()=>$('guideOn').checked&&!guideSrc
+function loadGuide(){
+ if(guideSrc||guideBusy||guideBad&&!host)return
+ guideBusy=true;guideBad=false
+ fetch(host?guideFilm.teacher:guideFilm.student).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{guideSrc=URL.createObjectURL(b)}).catch(()=>{guideBad=true;if(host)$('guideOn').checked=false}).finally(()=>{guideBusy=false;dirty=true})
+}
+function guideFrame(s,t,wait){
+ let age=wait?0:s.phase==='play'?s.at+(host?0:t-baseTime):s.age+(host?0:t-baseTime)
+ let step=wait||!s?'':s.phase==='intro'?'film':s.phase==='count'?'count':s.phase==='play'&&age<1.1&&(host||!mode)?'go':''
+ if(!step&&!guideBox)return
+ if(!guideBox){
+  guideBox=document.createElement('div');guideBox.id='film';guideBox.innerHTML='<video playsinline disablepictureinpicture></video><b></b><p></p><button type=button>영상 건너뛰기</button>'
+  document.body.append(guideBox);let v=guideBox.firstChild;v.muted=!host
+  guideBox.lastChild.hidden=!host;guideBox.lastChild.onclick=()=>{game.endIntro(clock());dirty=true}
+  guideBox.onclick=()=>{if(guideBox.className==='film'&&v.paused)v.play().catch(()=>{})}
+ }
+ let v=guideBox.firstChild,big=guideBox.children[1],note=guideBox.children[2]
+ if(guideBox.className!==step){
+  guideBox.className=step
+  if(step==='film'){v.src=guideSrc||(host?guideFilm.teacher:guideFilm.student);guideSeek=guideTry=0}
+  else if(v.src){v.pause();v.removeAttribute('src');v.load()}
+ }
+ if(step==='film'){
+  if(v.paused&&!v.ended&&!v.error&&t-guideTry>1){guideTry=t;v.play().catch(e=>{if(host&&e.name==='NotAllowedError')v.muted=true})}
+  if(v.readyState&&!v.ended&&Math.abs(v.currentTime-age)>.8&&t-guideSeek>2.5){guideSeek=t;v.currentTime=Math.min(age,guideFilm.length-.1)}
+  buttonText(note,v.error?(host?'영상을 틀 수 없어요. 건너뛰기를 눌러 주세요.':'앞의 큰 화면을 봐 줘!'):v.paused&&!v.ended&&age>2.5?(host?'화면을 누르면 영상이 나와요':'화면을 톡 누르면 영상이 나와!'):'')
+ }else buttonText(note,step==='count'?'곧 시작해요':'')
+ buttonText(big,step==='count'?String(Math.max(1,Math.ceil(3-age))):step==='go'?'START!':'')
+}
 function setStyle(p){sets.forEach(([,a],j)=>a[p.i]=p.style[j])}
 function hostView(s,t){
  let list=s.players.filter(p=>p.on)
  $('inQR').hidden=testMode||s.phase!=='play'
- if(s.phase==='wait'||s.phase==='count'){
+ if(s.phase==='wait'||s.phase==='count'||s.phase==='intro'){
   panelTo('lobby')
   $('linkin').hidden=!connected;$('qr').hidden=testMode||!connected;$('invite').hidden=!connected
   buttonText($('roomTitle'),!connected?'연결 중…':s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':'친구들을 기다려요')
   buttonText($('count'),'입장 '+list.length+' / 30　준비 '+list.filter(p=>p.ready).length+'명')
   let yes=list.filter(p=>p.ready).length,late=list.length-yes
-  $('startBtn').disabled=!connected||s.phase==='count'||yes<2
-  buttonText($('rule'),s.phase==='count'?'준비한 친구 '+yes+'명이 시작해요.':yes<2?'두 명 이상 준비하면 시작할 수 있어요.':late?'아직 준비 안 한 친구가 '+late+'명 있어요. 지금 시작하면 다음 판부터 함께해요.':'모두 준비됐어요!')
+  $('startBtn').disabled=!connected||s.phase!=='wait'||yes<2||guideWait();$('guideOn').disabled=s.phase!=='wait'
+  buttonText($('rule'),s.phase==='count'?'준비한 친구 '+yes+'명이 시작해요.':yes<2?'두 명 이상 준비하면 시작할 수 있어요.':guideWait()?'설명 영상을 준비하고 있어요…':guideBad?'설명 영상을 불러오지 못했어요. 다시 체크하거나 영상 없이 시작하세요.':$('guideOn').checked?'영상을 다 보면 들어와 있는 친구 모두 함께 시작해요.':late?'아직 준비 안 한 친구가 '+late+'명 있어요. 지금 시작하면 다음 판부터 함께해요.':'모두 준비됐어요!')
   let key=list.map(p=>p.name+p.ready).join(',')
   if(key!==lastUi){lastUi=key;$('roll').replaceChildren(...list.map(p=>{let el=document.createElement('span');el.textContent=p.name+(p.ready?' ✓':'');el.className=p.ready?'ok':'';return el}))}
   return
@@ -955,6 +991,7 @@ function hostView(s,t){
  let m={watch:s.watch,turn:s.turn,next:s.end,checked:s.at-s.stage>=cfg.grace,since:s.stage,fake:s.fake,rushAt:s.rushAt,shots:game.shots}
  classroom(m,s.at,players.map((p,j)=>({...p,offset:j*.68,score:p.points})),list.length, list.filter(p=>!p.in).length)
 }
+function studentGuide(t){if(packet&&joined)guideFrame(packet,t);else if(guideBox)guideFrame(null,t,true)}
 function networkFrame(t){
  if(host){
   if(!game)return
@@ -962,14 +999,14 @@ function networkFrame(t){
    if(testMode)for(let p of game.seats.values())if(p.on&&t-localPeers.get(p.id)>8)game.leave(p.id,t)
    game.tick(t)
   }
-  let s=game.state(t)
+  let s=game.state(t);s.guide=$('guideOn').checked&&!guideBusy
   let edge=!packet||s.phase!==lastPhase||s.turn!==packet.turn||s.watch!==packet.watch||s.players.some((p,i)=>p.until!==packet.players[i]?.until||p.act!==packet.players[i]?.act||p.item!==packet.players[i]?.item||p.hit?.n!==packet.players[i]?.hit?.n)
   const critical=!packet||s.phase!==lastPhase||s.turn!==packet.turn||s.watch!==packet.watch
   if(connected&&(critical||t-prevShot>(edge?.12:dirty?.28:s.phase==='count'?.35:1.1))){
     packet=s;send('state',{s,rev:++revision});dirty=false;prevShot=t
   }
-  hostView(s,t);lastPhase=s.phase
- }else if(mode==='closet'){closetScene(t)}else if(mode==='student'){
+  hostView(s,t);guideFrame(s,t);lastPhase=s.phase
+ }else if(studentGuide(t),mode==='closet'){closetScene(t)}else if(mode==='student'){
   c.clearRect(0,0,1600,900);animal(selected,250,519,1.04,t)
   const ctx=$('doll').getContext('2d');ctx.clearRect(0,0,500,555);ctx.drawImage(cv,0,0,500,555,0,0,500,555)
  }else if(!mode&&packet)desk(t)

@@ -45,3 +45,16 @@ body{background:#16262b}
 #ui .lvnote{margin:14px 0;color:var(--paper);font-size:16px}#rule2:empty{display:none}
 #ui #startBtn{font-size:clamp(24px,2.3vw,36px);padding:16px 48px;border-radius:16px;margin:12px 0 2px}#ui #startBtn:disabled{opacity:.35;cursor:default}
 #ui #lobby #roll{max-height:28vh}@media(max-height:820px){#ui #lobby h1{margin:0 0 .2em}#ui #lobby p{margin:5px 0}#ui #lobby{padding:20px 28px}#ui #startBtn{padding:11px 44px;margin:8px 0 0}}
+#ui .guide{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;margin:10px auto 4px;padding:8px 14px;color:var(--paper);font-size:clamp(18px,1.6vw,24px);font-weight:700;line-height:1.3;cursor:pointer}
+#ui .guide input{appearance:none;-webkit-appearance:none;flex:none;width:32px;height:32px;margin:0;padding:0;border:2px solid var(--soft);border-radius:9px;background:none;cursor:pointer}
+#ui .guide input:checked{border-color:var(--paper);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b2b30' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/80% no-repeat}
+#ui .guide input:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+#film{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:linear-gradient(160deg,#1b2b30,#25413f);color:var(--paper);font-family:GotL,Got,sans-serif}
+#film.film,#film.count,#film.go{display:flex}#film.go{background:#1b2b3066;pointer-events:none}
+#film video{display:none;width:100%;height:100%;object-fit:contain}#film.film video{display:block}
+#film b{font:800 min(46vh,34vw)/1 HamL,Ham,sans-serif}#film.go b{font-size:min(30vh,17vw);color:var(--paper);text-shadow:0 .04em 0 var(--ink),0 0 .25em #1b2b30;animation:go .28s ease-out}
+#film.film b{display:none}@keyframes go{from{transform:scale(.6);opacity:0}}
+#film p{position:absolute;left:0;right:0;bottom:7vh;margin:0;text-align:center;font-weight:700;font-size:clamp(20px,3.4vh,38px)}#film p:empty{display:none}
+#film.film p{bottom:45vh;width:max-content;max-width:90vw;margin:auto;padding:14px 28px;border-radius:14px;background:#1b2b30e6}
+#film button{display:none;position:absolute;right:max(1.4vw,12px);top:max(1.8vh,12px);min-height:46px;padding:10px 20px;border:1.5px solid var(--edge);border-radius:12px;background:#1b2b30d9;color:var(--paper);font-weight:700;font-size:18px;cursor:pointer}#film.film button:not([hidden]){display:block}
+@media(prefers-reduced-motion:reduce){#film.go b{animation:none}}

@@ -11,5 +11,7 @@ const boost=[[0,1],[2,1.5],[4,2]]
 // 그림은 원본과 같은 크기와 배치로 바꿔 주세요.
 const assets=["art0.png", "art1.png", "art2.png", "art3.png", "art4.png", "art5.png", "art6.png", "art7.png","art8.png","looks.png","finale.png","hall.png","교실시안2.png","장식.png","plate-sketch.png","plate-color.png","plate-line.png"];
 const cueFile='cue.wav';
+// 시작 전에 보는 설명 영상. teacher는 소리가 나는 큰 화면용, student는 가벼운 무음 태블릿용이고 length는 길이(초)입니다.
+const guideFilm={teacher:'guide.mp4',student:'guide-small.mp4',length:44.5};
 // 실시간 교실 연결 정보입니다. 채워 두면 우리 반 게임하기만 누르면 됩니다. 공개용 키(sb_publishable_)만 넣으세요.
 const room_connection={address:'https://wuzsstjgbkocffogmjqa.supabase.co',key:'sb_publishable_t8zKDvNTu4dTC55cxUB0Sw_El2uzaHv'};

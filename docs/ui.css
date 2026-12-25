@@ -1,37 +1,43 @@
+@font-face{font-family:Logo;src:url(fonts/t-korean.woff2)}
+@font-face{font-family:LogoL;src:url(fonts/t-latin.woff2)}
 @font-face{font-family:Got;font-weight:500;src:url(fonts/g-korean-500.woff2)}
-@font-face{font-family:Got;font-weight:700;src:url(fonts/g-korean-700.woff2)}
+@font-face{font-family:Got;font-weight:700;src:url(fonts/b-korean.woff2)}
 @font-face{font-family:GotL;font-weight:500;src:url(fonts/g-latin-500.woff2)}
-@font-face{font-family:GotL;font-weight:700;src:url(fonts/g-latin-700.woff2)}
-@font-face{font-family:Ham;font-weight:800;src:url(fonts/h-korean-800.woff2)}
-@font-face{font-family:HamL;font-weight:800;src:url(fonts/h-latin-800.woff2)}
-:root{--ink:#2a211b;--paper:#f6eee0;--red:#cf4128}
+@font-face{font-family:GotL;font-weight:700;src:url(fonts/b-latin.woff2)}
+@font-face{font-family:Ham;font-weight:800;src:url(fonts/b-korean.woff2)}
+@font-face{font-family:HamL;font-weight:800;src:url(fonts/b-latin.woff2)}
+:root{--ink:#1b2b30;--deep:#25413f;--paper:#f1e6d0;--soft:#dfdcb6;--edge:#5c7675;--red:#e88a63}
 body,#ui,#ui input,button{font-family:GotL,Got,sans-serif}
-body{background:#1d1612}
-body.desk canvas{outline:0}
-#loading{background:#1d1612!important;color:var(--paper);font-weight:500}
-#ui,#ui.pick{color:var(--ink);background:linear-gradient(#2a211b33,#2a211b33),url(art0.png) center/cover}
-#ui.pick{background:url(art4.png) center/cover}
-#ui section{border-radius:6px;background:var(--paper);box-shadow:0 18px 50px #1a0f0859}
-#ui h1{font-family:HamL,Ham,serif;font-weight:800;letter-spacing:-.03em;line-height:1.15}
-#ui h2{font-weight:700;font-size:21px}
-#ui p{font-weight:500}
-#ui input{border:0;border-bottom:2px solid var(--ink);border-radius:0;background:#fffaf0;color:var(--ink);font-weight:700}
-#ui input:focus{outline:0;border-color:var(--red)}
-#ui button,#linkin{border-radius:5px;box-shadow:none;background:#e4d8c4;color:var(--ink);font-weight:700;min-height:44px}
-#ui .go,#linkin{background:var(--red);color:var(--paper);box-shadow:none;padding:12px 24px;font-size:18px}
-#ui button:active,#linkin:active{transform:none;filter:brightness(.88)}
-#ui button:focus-visible,#linkin:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#ui #linkin{color:var(--paper)}#ui a:not(#linkin){color:var(--ink)}#ui .err{color:#b5260f}
-#options button.on{background:var(--ink)!important;color:var(--paper)!important}
-#qr{border-radius:3px!important}
-#codeText{font-family:HamL,Ham,serif;font-weight:800;letter-spacing:.06em!important;font-size:2.4em!important}
-#roll span{background:none!important;border-radius:0!important;border-bottom:2px solid #2a211b33;padding:5px 4px!important;margin:0 5px}
-#roll .ok{color:var(--red)!important;border-color:var(--red)}
-#winner{font-family:HamL,Ham,serif;font-size:clamp(26px,4.4vh,46px)!important}
-#ranking{gap:0 26px!important}#ranking div{background:none!important;border-radius:0!important;border-bottom:1px solid #2a211b2e;text-align:left;padding:7px 2px!important;font-weight:500}
-#ranking div:first-child{color:var(--red);font-weight:700}
-#notice{border-radius:5px!important;background:var(--red)!important}
-#inQR{border-radius:4px!important;color:var(--ink)!important}
-#snd{position:fixed;z-index:30;right:8px;bottom:8px;font-size:13px;font-weight:700;padding:8px 12px;border-radius:5px;box-shadow:none;background:var(--ink);color:var(--paper)}
+body{background:#16262b}
+#loading{background:linear-gradient(160deg,#1b2b30,#25413f)!important;color:var(--soft);font-weight:500}
+#ui{color:var(--paper);background:linear-gradient(#1b2b3030,#1b2b3030),url(art0.png) center/cover}
+#ui.pick{color:var(--paper);background:url(art4.png) center/cover}
+#ui section{border-radius:22px;padding:clamp(22px,4vh,46px);background:linear-gradient(160deg,var(--ink),var(--deep));border:1.5px solid #5c767599;box-shadow:0 24px 60px #0c1a1e80}
+#ui h1{font-family:HamL,Ham,sans-serif;font-weight:800;letter-spacing:0;line-height:1.2;margin:0 0 .4em}
+#ui h2{font-weight:700;font-size:22px}
+#ui p,#ui label,#ui details{font-weight:500;color:var(--soft);line-height:1.7}
+#ui input{border:1.5px solid var(--edge);border-radius:12px;background:#f1e6d010;color:var(--paper);font-weight:500;padding:13px 14px}
+#ui input::placeholder{color:#dfdcb680}
+#ui input:focus{outline:0;border-color:var(--paper)}
+#ui button,#linkin{border-radius:12px;border:1.5px solid var(--edge);box-shadow:none;background:none;color:var(--paper);font-weight:700;min-height:46px;padding:10px 20px}
+#ui .go,#ui #linkin{background:var(--paper);border-color:var(--paper);color:var(--ink);box-shadow:none;padding:13px 28px;font-size:18px}
+#ui button:hover{border-color:var(--paper)}
+#ui button:active,#linkin:active{transform:none;opacity:.75}
+#ui button:focus-visible,#linkin:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+#ui a:not(#linkin){color:var(--paper)}#ui .err{color:#ffb08f}
+#options button.on{background:var(--paper)!important;color:var(--ink)!important}
+#qr{border-radius:14px!important}
+#codeText{font-family:HamL,Ham,sans-serif;font-weight:800;letter-spacing:.06em!important;font-size:2.4em!important;color:var(--paper)}
+#roll span{background:none!important;border:1.5px solid #5c7675;border-radius:10px!important;padding:6px 12px!important;color:var(--soft)}
+#roll .ok{color:var(--ink)!important;background:var(--paper)!important;border-color:var(--paper)}
+#winner{font-family:HamL,Ham,sans-serif;font-size:clamp(26px,4.4vh,46px)!important}
+#ranking{gap:0 30px!important}#ranking div{background:none!important;border-radius:0!important;border-bottom:1px solid #5c767580;text-align:left;padding:9px 2px!important;font-weight:500;color:var(--soft)}
+#ranking div:first-child{color:var(--paper);font-weight:700}
+#notice{border-radius:12px!important;background:#b84c31!important}
+#inQR{border-radius:14px!important;color:var(--ink)!important}
+#snd{position:fixed;z-index:30;right:8px;bottom:8px;font-size:13px;font-weight:700;padding:9px 14px;border-radius:11px;border:1.5px solid var(--edge);box-shadow:none;background:var(--ink);color:var(--paper)}
 #snd.top{top:max(1.6vh,8px);bottom:auto;right:13%}
 @media(min-aspect-ratio:2/1){#snd.top{right:8px}}
+.logo{font:400 var(--z,64px)/.86 LogoL,Logo,cursive!important;letter-spacing:0!important;display:inline-block;position:relative;padding-top:.42em;white-space:nowrap}
+.logo i{font-style:normal;position:absolute;left:.12em;top:0;font-size:.52em;line-height:1;color:#e88a63;transform:rotate(-11deg)}
+#ui .logo{margin:0 0 4px!important}#lobby .logo{--z:46px}

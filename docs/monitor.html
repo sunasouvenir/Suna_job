@@ -21,7 +21,7 @@ main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3p
 <div id=notice hidden></div><div id=inQR hidden><canvas id=smallqr></canvas><span id=smcode></span></div>
 <div id=ui hidden>
 <section id=setup hidden>
-<h1>쉿! 선생님 몰래!</h1><p>우리 반 실시간 교실</p>
+<h1 class=logo><i>쉿!</i>선생님 몰래!</h1><p>우리 반 실시간 교실</p>
 <form id=hostForm>
 <label>수파베이스 프로젝트 주소<input id=addr required autocomplete=off placeholder="프로젝트 주소 붙여넣기"></label>
 <label>공개용 키<input id=pubkey required autocomplete=off placeholder="공개용 키만 붙여넣기"></label>
@@ -32,7 +32,7 @@ main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3p
 <p><a href="?demo">가상 학생 25명 보기</a>　<a href="?test">한 기기에서 시험</a></p>
 </section>
 <section id=lobby hidden>
-<div><h2>쉿! 선생님 몰래!</h2><canvas id=qr></canvas><p id=invite>카메라로 찍고 들어와!</p><div>방 코드 <strong id=codeText></strong></div>
+<div><h2 class=logo><i>쉿!</i>선생님 몰래!</h2><canvas id=qr></canvas><p id=invite>카메라로 찍고 들어와!</p><div>방 코드 <strong id=codeText></strong></div>
 <a id=linkin target=_blank rel=noopener>학생 화면 열기</a></div>
 <div><h1 id=roomTitle>친구들을 기다려요</h1><p id=count></p><div id=roll></div><p id=rule>두 명 이상 모두 준비하면 3초 뒤 시작해요.</p><button id=resetRoom>방 닫기</button></div>
 </section>

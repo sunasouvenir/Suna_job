@@ -93,7 +93,7 @@ function closetScene(t){
  rollNow+=(rollTo-rollNow)*(1-Math.exp(-11*dt))
  if(Math.abs(rollTo-rollNow)<.002)rollNow=rollTo
  c.drawImage(pics[4],0,0,1600,720)
- c.fillStyle=grad(0,640,'#1a130e55','#1a130e18');c.fillRect(0,0,1600,640)
+ c.fillStyle=grad(0,640,'#1b2b3066','#25413f14');c.fillRect(0,0,1600,640)
  let seats=lineup.map((i,j)=>[i,distSeat(j-rollNow)]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))
  for(let [i,d] of seats){
   let focus=Math.max(0,1-Math.abs(d)),x=seatX(d),z=.444+.50*focus,y=541+15*focus
@@ -113,7 +113,7 @@ let tabletMode=true,G,active=-1,pid=null,pen=0,free=false,strokes=[],tip=null
 const clock=()=>performance.now()/1000,rand=([a,b])=>a+Math.random()*(b-a)
 function stop(){active=-1;pid=null;tip=null}
 function nextBoard(at){G.facing=false;G.since=at;G.end=at+rand(cfg.board);G.fake=Math.random()<cfg.fakeChance?at+(G.end-at)*.5:-99}
-function newRound(wait=true){stop();strokes=[];G={auto:0,time:0,last:clock(),progress:[0,0,0,0,0,0],points:0,turns:0,release:0,waiting:wait,finished:false,pause:false};nextBoard(0)}
+function newRound(wait=true){doneAt=[];stepSeen=-1;stop();strokes=[];G={auto:0,time:0,last:clock(),progress:[0,0,0,0,0,0],points:0,turns:0,release:0,waiting:wait,finished:false,pause:false};nextBoard(0)}
 function caught(){if(!G.release)bonks.delete('me');return G.release>0}
 function detect(){if(G.facing&&G.time>=G.since+cfg.grace&&active>=0&&active<5&&!caught()){G.caughtAt=G.time;G.points--;G.release=G.turns+1;stop()}}
 function step(t){if(studentMode){remoteTime();return}if(film)return;
@@ -374,7 +374,7 @@ function movie(now){
   c.save();c.globalAlpha=1-smooth((p-.92)/.08);oval(x,y-7,104,16,'#59320b38');hero(x,y-14*Math.abs(S(t*10)),.94-.41*enter,t,'wash');c.restore()
   label('붓 씻으러 화장실로 총총!',620,106,37)
  }
- if(!host)label('건너뛰기',1460,65,27);meter(70,861,1460,t/11.5,RED)
+ if(!host)label('건너뛰기',1460,65,27);meter(70,861,1460,t/11.5,PAPER)
 }
 function desk(t){
 step(t);if(film){movie(t);return}let g=G,u=g.time-g.since,f=g.time-g.fake,e=g.facing?1:Math.max(0,Math.min(1,6*(g.time-g.end+.34)),Math.min(1,6*(f+.3),5*(.68-f)))
@@ -657,7 +657,7 @@ const host=bigScreen&&!demo&&!args.has('demo'),studentMode=page==='student.html'
 const uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(3)),v=>v.toString(36)).join('')
 let uidKey='seat-'+(hash.get('r')||'manual'),myid=studentMode&&sessionStorage.getItem(uidKey)||uid()
 if(studentMode)sessionStorage.setItem(uidKey,myid)
-let owner=host?myid:hash.get('h'),roomCode='',ref='',key='',channel,client,connected=false,game,packet,joined=false,lastHeard=0,seq=0,revision=0,baseTime=clock(),savedRound=-1,profile,prevShot=0,dirty=true,lastPhase='',lastUi='',wireAt=0,mode='',localBus,retryTimer,readyState=false,localPeers=new Map(),lastPulse=0
+let owner=host?myid:hash.get('h'),roomCode='',ref='',key='',channel,client,connected=false,game,packet,joined=false,lastHeard=0,seq=0,revision=0,baseTime=clock(),savedRound=-1,profile,prevShot=0,dirty=true,lastPhase='',lastUi='',wireAt=0,mode='',localBus,retryTimer,readyState=false,wantReady=null,readyAt=0,localPeers=new Map(),lastPulse=0
 const cfgOK=()=>/^[a-z0-9]{10,40}$/.test(ref)&&/^sb_publishable_[a-zA-Z0-9_-]{15,160}$/.test(key)
 function panelTo(id){
  if(mode===id)return
@@ -696,7 +696,7 @@ function initNet(){
    roomCode=$('roomNo').value;profile={name,i:selected,style:sets.map(([,a])=>a[selected])}
    $('joinBtn').disabled=true;$('problem').textContent='교실을 찾고 있어…';connect()
   }
-  $('readyBtn').onclick=()=>{send('ready',{value:!readyState});$('readyBtn').disabled=true;setTimeout(()=>$('readyBtn').disabled=false,650)}
+  $('readyBtn').onclick=()=>{wantReady=!readyState;readyAt=clock();send('ready',{value:wantReady});$('readyBtn').disabled=true;setTimeout(()=>$('readyBtn').disabled=false,650)}
   $('outBtn').onclick=()=>{send('leave');sessionStorage.removeItem(uidKey);location.reload()}
   if(hash.get('r')&&(testMode||cfgOK())&&sessionStorage.getItem('resume-'+myid)===owner){
    profile={resume:true};roomCode=hash.get('r');$('joinBtn').disabled=true;connect()
@@ -828,7 +828,8 @@ function applyStudent(p){
  stop();panelTo('waiting')
  $('myname').textContent=p.name+' · '+animals[p.i]+' · '+roomCode+'번 방'
  let lobby=s.phase==='wait'||s.phase==='count',n=s.players.filter(q=>q.on).length
- readyState=p.ready;$('readyBtn').hidden=!lobby;$('readyBtn').textContent=p.ready?'준비 취소':'준비 완료'
+ readyState=p.ready;if(!lobby)wantReady=null;else if(wantReady!==null&&p.ready!==wantReady&&clock()-readyAt>1){readyAt=clock();send('ready',{value:wantReady})} // 준비 신호가 사라지면 다시 보냅니다
+ $('readyBtn').hidden=!lobby;$('readyBtn').textContent=p.ready?'준비 취소':'준비 완료'
  $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'친구들 기다리는 중':'준비됐어?'):p.in?'모니터를 봐 줘!':'다음 판에 함께해!'
  $('info').textContent=lobby?n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':s.phase==='play'?'지금 판이 끝나면 자동으로 시작해.':(p.in?(s.rank.indexOf(myid)+1)+'등 · '+p.points+'점　':'')+'다음 판을 준비하고 있어.'
 }
@@ -921,4 +922,4 @@ newRound();play.onclick=enterDesk;enterDesk()
 if(bigScreen)document.title='쉿! 선생님 몰래! · 모의 교실 시안 2'
 
 
-sync();initNet();if(solo)leaveDesk();seen=[0,9,10];let live=true;Promise.all([...pics.map(i=>i.decode()),...['500 20px Got','700 20px Got','500 20px GotL','700 20px GotL','800 20px Ham','800 20px HamL'].map(f=>document.fonts.load(f,'가A').catch(()=>{}))]).then(()=>{let b=performance.now();function loop(){if(live){network?networkFrame(clock()):bigScreen?monitor(clock()):tabletMode?desk(clock()):render((performance.now()-b)/1000);requestAnimationFrame(loop)}}loop();window.ready=true;document.getElementById('loading').remove()}).catch(()=>{document.getElementById('loading').innerHTML='그림을 불러오지 못했어요<br><button onclick="location.reload()">다시 열기</button>'})
+sync();initNet();if(solo)leaveDesk();seen=[0,9,10];let live=true;Promise.all([...pics.map(i=>i.decode()),...['20px Logo','20px LogoL','500 20px Got','700 20px Got','500 20px GotL','700 20px GotL','800 20px Ham','800 20px HamL'].map(f=>document.fonts.load(f,'선A').catch(()=>{}))]).then(()=>{let b=performance.now();function loop(){if(live){network?networkFrame(clock()):bigScreen?monitor(clock()):tabletMode?desk(clock()):render((performance.now()-b)/1000);requestAnimationFrame(loop)}}loop();window.ready=true;document.getElementById('loading').remove()}).catch(()=>{document.getElementById('loading').innerHTML='그림을 불러오지 못했어요<br><button onclick="location.reload()">다시 열기</button>'})

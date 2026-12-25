@@ -1,0 +1,37 @@
+@font-face{font-family:Got;font-weight:500;src:url(fonts/g-korean-500.woff2)}
+@font-face{font-family:Got;font-weight:700;src:url(fonts/g-korean-700.woff2)}
+@font-face{font-family:GotL;font-weight:500;src:url(fonts/g-latin-500.woff2)}
+@font-face{font-family:GotL;font-weight:700;src:url(fonts/g-latin-700.woff2)}
+@font-face{font-family:Ham;font-weight:800;src:url(fonts/h-korean-800.woff2)}
+@font-face{font-family:HamL;font-weight:800;src:url(fonts/h-latin-800.woff2)}
+:root{--ink:#2a211b;--paper:#f6eee0;--red:#cf4128}
+body,#ui,#ui input,button{font-family:GotL,Got,sans-serif}
+body{background:#1d1612}
+body.desk canvas{outline:0}
+#loading{background:#1d1612!important;color:var(--paper);font-weight:500}
+#ui,#ui.pick{color:var(--ink);background:linear-gradient(#2a211b33,#2a211b33),url(art0.png) center/cover}
+#ui.pick{background:url(art4.png) center/cover}
+#ui section{border-radius:6px;background:var(--paper);box-shadow:0 18px 50px #1a0f0859}
+#ui h1{font-family:HamL,Ham,serif;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+#ui h2{font-weight:700;font-size:21px}
+#ui p{font-weight:500}
+#ui input{border:0;border-bottom:2px solid var(--ink);border-radius:0;background:#fffaf0;color:var(--ink);font-weight:700}
+#ui input:focus{outline:0;border-color:var(--red)}
+#ui button,#linkin{border-radius:5px;box-shadow:none;background:#e4d8c4;color:var(--ink);font-weight:700;min-height:44px}
+#ui .go,#linkin{background:var(--red);color:var(--paper);box-shadow:none;padding:12px 24px;font-size:18px}
+#ui button:active,#linkin:active{transform:none;filter:brightness(.88)}
+#ui button:focus-visible,#linkin:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#ui #linkin{color:var(--paper)}#ui a:not(#linkin){color:var(--ink)}#ui .err{color:#b5260f}
+#options button.on{background:var(--ink)!important;color:var(--paper)!important}
+#qr{border-radius:3px!important}
+#codeText{font-family:HamL,Ham,serif;font-weight:800;letter-spacing:.06em!important;font-size:2.4em!important}
+#roll span{background:none!important;border-radius:0!important;border-bottom:2px solid #2a211b33;padding:5px 4px!important;margin:0 5px}
+#roll .ok{color:var(--red)!important;border-color:var(--red)}
+#winner{font-family:HamL,Ham,serif;font-size:clamp(26px,4.4vh,46px)!important}
+#ranking{gap:0 26px!important}#ranking div{background:none!important;border-radius:0!important;border-bottom:1px solid #2a211b2e;text-align:left;padding:7px 2px!important;font-weight:500}
+#ranking div:first-child{color:var(--red);font-weight:700}
+#notice{border-radius:5px!important;background:var(--red)!important}
+#inQR{border-radius:4px!important;color:var(--ink)!important}
+#snd{position:fixed;z-index:30;right:8px;bottom:8px;font-size:13px;font-weight:700;padding:8px 12px;border-radius:5px;box-shadow:none;background:var(--ink);color:var(--paper)}
+#snd.top{top:max(1.6vh,8px);bottom:auto;right:13%}
+@media(min-aspect-ratio:2/1){#snd.top{right:8px}}

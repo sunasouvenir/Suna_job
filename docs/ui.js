@@ -1,0 +1,69 @@
+// 화면 글자, 버튼, 표시를 그리는 파일입니다. 색은 먹색·미색·붉은색만 씁니다.
+const INK='#2a211b',PAPER='#f6eee0',RED='#cf4128',CHALK='#eef1e2'
+const F=(w,s,h)=>`${w} ${s}px ${h?'HamL,Ham':'GotL,Got'}`
+function T(s,x,y,size,o={}){c.save();c.font=F(o.w||(o.h?800:700),size,o.h);c.textAlign=o.al||'center';c.textBaseline='middle';c.letterSpacing=(o.ls||0)+'px';if(o.sh){c.shadowColor=o.sh;c.shadowBlur=o.sb||12;c.shadowOffsetY=1}c.globalAlpha=o.a??1;c.fillStyle=o.fill||INK;c.fillText(s,x,y);let w=c.measureText(s).width;c.restore();return w}
+const chalk=(s,x,y,size,o={})=>T(s,x,y,size,{fill:CHALK,...o})
+function btn(x,y,w,h,s,main,size=27){c.save();c.shadowColor='#1a0f0866';c.shadowBlur=16;c.shadowOffsetY=6;c.fillStyle=main?RED:INK;c.beginPath();c.roundRect(x,y,w,h,5);c.fill();c.restore();T(s,x+w/2,y+h/2+1,size,{fill:PAPER,ls:.5})}
+function chev(x,y,d,s,col=PAPER,w=3.5){c.save();c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x-d*s*.5,y-s);c.lineTo(x+d*s*.5,y);c.lineTo(x-d*s*.5,y+s);c.stroke();c.restore()}
+// 선생님 시선: 감은 눈 → 뜬 눈
+function eye(x,y,s,open,col){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=c.fillStyle=col;c.lineWidth=3.2;c.lineCap='round';if(open){c.beginPath();c.moveTo(-20,0);c.quadraticCurveTo(0,-21,20,0);c.quadraticCurveTo(0,21,-20,0);c.closePath();c.stroke();c.beginPath();c.arc(0,0,6.5,0,7);c.fill()}else{c.beginPath();c.moveTo(-20,-3);c.quadraticCurveTo(0,14,20,-3);c.stroke();for(let [a,b,u,v] of [[-13,4,-17,10],[-4.5,7,-6,14],[4.5,7,6,14],[13,4,17,10]]){c.beginPath();c.moveTo(a,b);c.lineTo(u,v);c.stroke()}}c.restore()}
+function ring(x,y,r,p,on){c.save();c.lineCap='butt';c.lineWidth=on?7:4;c.strokeStyle=on?'#2a211b38':'#2a211b2b';c.beginPath();c.arc(x,y,r,0,7);c.stroke();if(p>0){c.strokeStyle=on?RED:'#2a211bd0';c.beginPath();c.arc(x,y,r,-Math.PI/2,-Math.PI/2+p*Math.PI*2);c.stroke()}c.restore()}
+function nameCard(x,y,n,held,score,sc){T(held?n+'  −'+(-score):n,x,y+1,Math.min(27,22/sc),{fill:held?'#b5260f':'#4a2a14',ls:.4})}
+function faceIcon(i,x,y,r){c.save();c.translate(x,y);oval(0,0,r,r,'#e9dcc4');c.beginPath();c.arc(0,0,r,0,7);c.clip();let [xx,yy]=fit[i],k=(r+1)/(i===0?92:i===4?147:126);c.scale(k,k);c.translate(-xx*.48,-yy-18);let o=[hats[i],spec[i],neck[i]];hats[i]=spec[i]=neck[i]=0;animal(i,0,443,1,-i*1.76/3.3);[hats[i],spec[i],neck[i]]=o;c.restore()}
+
+const timeText=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+// 작은 자막: 연한 바탕이면 먹색 글씨, 아니면 미색 글씨
+function label(s,x,y,size,bg=INK){let light=/^#(f|e)/i.test(bg);c.save();c.font=F(700,size);let w=c.measureText(s).width+size*1.3,h=size*1.75;c.fillStyle=light?PAPER:/^#(b|c|d)/i.test(bg)?RED:INK;c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,5);c.fill();c.restore();T(s,x,y+1,size,{fill:light?INK:PAPER})}
+function deskHud(g,hint,secs){
+ for(let [x,y,R] of [[0,0,330],[1600,0,300]]){let q=c.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,'#1a130ec0');q.addColorStop(.55,'#1a130e6c');q.addColorStop(1,'#1a130e00');c.fillStyle=q;c.fillRect(x-R,0,2*R,R)}
+ let name=studentMode?profile?.name||packet.players.find(p=>p.id===myid).name:animals[selected]
+ if(!studentMode)chev(46,56,-1,11)
+ T(name,studentMode?36:74,57,31,{fill:PAPER,al:'left',sh:'#0009'});T('감점 '+(-g.points),studentMode?38:76,96,20,{fill:PAPER,w:500,al:'left',a:.92,sh:'#000b'})
+ if(studentMode)T(roomCode+'번 방',1564,57,24,{fill:PAPER,al:'right',sh:'#0009'})
+ else if(g.pause){c.fillStyle=PAPER;c.beginPath();c.moveTo(1536,41);c.lineTo(1560,56);c.lineTo(1536,71);c.fill()}
+ else if(!g.waiting){c.fillStyle=PAPER;c.fillRect(1536,42,6,28);c.fillRect(1550,42,6,28)}
+ chalk(timeText(secs),640,92,62,{h:1,ls:1});chalk('남은 시간',640,139,19,{w:500,a:.85})
+ if(!g.view){let red=g.facing||caught();c.font=F(700,28);let w=c.measureText(hint).width+58,x=800-w/2;eye(x+21,296,1,red,red?RED:INK);T(hint,x+58,297,28,{al:'left',fill:red?RED:INK})}
+}
+const ringSize=[98,112,118,120,98]
+function itemDone(i){let [x,y]=spots[i];ring(x,y-14,52,1,false);c.save();c.strokeStyle='#2a211bd0';c.lineWidth=5;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(x-17,y-13);c.lineTo(x-4,y);c.lineTo(x+20,y-27);c.stroke();c.restore();T(items[i],x,y+62,22,{a:.75})}
+function itemName(i){let [x,y]=spots[i],r=ringSize[i];T(items[i],i===3?x-70:x,y-17+r+(i===3?16:24),25,{fill:active===i?RED:INK})}
+function paintSteps(q){let X=574,W=452,cut=[0,.3,.75,1],cur=q>=1?3:q<.3?0:q<.75?1:2;['스케치','채색','라인'].forEach((n,i)=>{let a=X+W*cut[i]+(i?4:0),b=X+W*cut[i+1]-(i<2?4:0),p=Math.max(0,Math.min(1,(q-cut[i])/(cut[i+1]-cut[i])));c.fillStyle='#2a211b2e';c.fillRect(a,800,b-a,8);c.fillStyle=i===cur?RED:INK;c.fillRect(a,800,(b-a)*p,8);T(n,(a+b)/2,832,23,{fill:i===cur?RED:INK,a:i>cur?.55:1,w:i===cur?700:500})})}
+function sheet(title,line,main,extra){c.fillStyle='#1a130ec9';c.fillRect(0,0,1600,900);T(title,800,312,62,{h:1,fill:PAPER});T(line,800,404,27,{w:500,fill:PAPER,a:.85});if(extra){T(extra,800,508,26,{fill:PAPER});c.fillStyle=PAPER;c.fillRect(740,528,120,2)}btn(650,566,300,76,main,1,32)}
+// 꾸미기: 장식을 모두 그림으로 펼쳐 놓습니다.
+const cells=[];{let x=64;[4,3,6].forEach((n,j)=>{for(let k=0;k<n;k++)cells.push({j,k,x:x+k*84});x+=n*84+34})}
+const decoIcon=[[-1,0,1,2],[-1,3,4],[-1,6,5,7,8,-2]]
+function closetHud(){
+ let web=window.gamePage
+ if(!studentMode&&!web)chev(52,70,-1,12)
+ T('누구로 할까?',studentMode||web?64:86,72,46,{h:1,al:'left',fill:PAPER,sh:'#000a',sb:16})
+ c.fillStyle=INK;c.fillRect(0,640,1600,260)
+ lineup.forEach((i,j)=>{let on=i===selected,x=104+j*139.2;c.save();if(!on)c.globalAlpha=.66;faceIcon(i,x,700,on?46:40);c.restore();if(on){c.strokeStyle=RED;c.lineWidth=5;c.beginPath();c.arc(x,700,52,0,7);c.stroke()}})
+ c.fillStyle='#f6eee024';c.fillRect(64,766,1472,1.5)
+ ;['모자','안경','목 장식'].forEach((n,j)=>{let x=cells.find(q=>q.j===j).x,k=sets[j][1][selected],w=T(n,x,790,19,{al:'left',fill:PAPER,w:500,a:.65});if(k)T(sets[j][2][k],x+w+12,790,19,{al:'left',fill:PAPER})})
+ for(let {j,k,x} of cells){let on=sets[j][1][selected]===k,d=decoIcon[j][k],y=808,m=38
+  c.fillStyle=on?'#f6eee0':'#f6eee01f';c.beginPath();c.roundRect(x,y,76,76,5);c.fill()
+  if(on){c.strokeStyle=RED;c.lineWidth=4;c.stroke()}
+  if(d===-1){c.strokeStyle=on?INK:'#f6eee0a0';c.lineWidth=3;c.beginPath();c.arc(x+m,y+m,15,0,7);c.moveTo(x+m-10.6,y+m+10.6);c.lineTo(x+m+10.6,y+m-10.6);c.stroke()}
+  else if(d===-2){let old=neck[1];neck[1]=5;c.save();c.translate(x+m-5,y+24);c.scale(.36,.36);scarf(1,{neck:0});c.restore();neck[1]=old}
+  else{let [,,w,h]=parts[d],z=Math.min(64/w,58/h);item3(d,x+m,y+m,w*z,h*z,0,0)}}
+ T('모두 벗기',1424,790,20,{fill:PAPER,w:500,a:.85});btn(1312,812,224,68,studentMode?'별명 정하기':'이 친구로 시작',1,27)
+}
+function closetPick(x,y){
+ if(x<330&&y<110&&!studentMode&&!window.gamePage){location.href='index.html';return}
+ if(y>=770){
+  if(x>=1290){if(y<806){for(let [,a] of sets)a[selected]=0}else if(studentMode)panelTo('student');else enterDesk();return}
+  let q=cells.find(q=>x>=q.x-4&&x<q.x+80);if(q&&y>800)sets[q.j][1][selected]=q.k;return
+ }
+ if(y>640){let j=Math.round((x-104)/139.2);if(j>=0&&j<11)selectPet(lineup[j]);return}
+ if(y<232)return
+ let hit=lineup.findIndex((i,j)=>Math.abs(seatX(distSeat(j-rollNow))-x)<70);if(hit>=0)selectPet(lineup[hit])
+}
+// 교실 모니터
+const countWord=n=>n===20?'스무':['','열','스물','서른'][Math.floor(n/10)]+['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'][n%10]
+function classHud(m,t,num,total,queued){
+ chalk('선생님 몰래',578,108,34,{h:1});chalk('도자기 채색 시간',578,150,20,{w:500,a:.85});chalk(total+'명'+(queued?' · 대기 '+queued+'명':''),578,188,20,{w:500,a:.85})
+ chalk(timeText(Math.max(0,Math.ceil(cfg.limit-t))),1074,112,44,{h:1});chalk('남은 시간',1074,150,18,{w:500,a:.85})
+ if(!host){btn(1172,22,196,54,m.watch?'살펴보는 중':'돌아보게 하기',m.watch,23);btn(1386,22,190,54,m.pause?'계속 보기':'잠깐 멈춤',0,23);btn(1386,88,190,54,'혼자 하기',0,23)}
+}
+function classCall(m,num){if(!m.watch)return;let s=!m.checked?'손 떼!':num?countWord(num)+' 명 들켰다':'아무도 안 들켰다';c.font=F(800,44,1);let w=c.measureText(s).width+56;c.fillStyle=num||!m.checked?RED:INK;c.beginPath();c.roundRect(800-w/2,352,w,74,5);c.fill();T(s,800,390,44,{h:1,fill:PAPER})}

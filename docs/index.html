@@ -1,7 +1,13 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>선생님 몰래</title>
 <style>
-*{box-sizing:border-box}body{background:#123c47;color:#fff9dd;font-family:system-ui;margin:0;display:grid;place-items:center;min-height:100dvh}main{width:min(940px,94vw);margin:20px auto}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:clamp(28px,5vw,52px);letter-spacing:-.06em;margin:0 0 18px}span{font-size:15px;font-weight:700;color:#ffe285}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}a{color:#273845;background:#fff6dd;border-radius:20px;text-decoration:none;font-size:21px;font-weight:850;text-align:center;overflow:hidden;box-shadow:0 5px #0b252c;display:block;padding-bottom:16px}a:hover{transform:translateY(-3px)}img{display:block;width:100%;margin-bottom:12px}footer a{margin:20px 0;background:#ffdb65;padding:16px}p{text-align:center;line-height:1.6;margin:0;font-size:15px}@media(max-width:600px){section{grid-template-columns:1fr}main{width:90vw}a{font-size:17px}}
-</style><main><header><h1>선생님 몰래</h1><span>도자기 미술 시간</span></header><section>
-<a href="모니터미리보기.html"><img src="class.jpg" alt="각자 딴짓 중인 동물 친구들">모니터에서 25명 보기</a>
-<a href="태블릿미리보기.html"><img src="pick.jpg" alt="모자를 쓴 오리와 친구들">캐릭터 꾸미고 혼자 해보기</a></section>
-<footer><a href="monitor.html">실시간 교실 열기　→</a></footer><p>학생은 공용 모니터에 뜨는 큐알코드로 들어와요.<br>실시간 교실을 열고 새 교실 열기만 누르면 준비 끝이에요.</p></main></html>
+@font-face{font-family:Got;font-weight:500;src:url(fonts/g-korean-500.woff2)}
+@font-face{font-family:Got;font-weight:700;src:url(fonts/g-korean-700.woff2)}
+@font-face{font-family:GotL;src:url(fonts/g-latin-500.woff2)}
+@font-face{font-family:Ham;font-weight:800;src:url(fonts/h-korean-800.woff2)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;color:#f6eee0;font:500 clamp(17px,2.1vw,32px)/1.4 GotL,Got,sans-serif;background:linear-gradient(90deg,#1a110cf2,#1a110cc4 40%,#1a110c00 75%),#1d1612 url(title.jpg) 60% center/cover;display:flex;align-items:center}
+main{padding:24px 6vw}h1{font:800 clamp(64px,min(10vw,21dvh),190px)/.98 Ham,serif;letter-spacing:-.05em;margin:0}p{margin:.8em 0 1.6em;opacity:.85}
+nav{display:grid;gap:.25em;justify-items:start}nav>*{all:unset;box-sizing:border-box;cursor:pointer;color:inherit;opacity:.85;min-height:48px;display:flex;align-items:center;padding:0 .8em 0 0;border-left:5px solid transparent}nav>:first-child{font-weight:700;font-size:1.18em;opacity:1}nav>:first-child,nav>:hover,nav>:focus-visible{border-color:#cf4128;padding-left:.6em;opacity:1}nav:hover>:first-child:not(:hover){border-color:transparent;padding-left:0}
+@media(max-width:640px){body{background:linear-gradient(0deg,#1a110cf5 25%,#1a110c55),#1d1612 url(title.jpg) 62% center/cover;align-items:flex-end}}
+@media(max-height:420px){p{margin:.3em 0 .5em}nav>*{min-height:44px}h1{font-size:19dvh}}
+</style><main><h1>선생님<br>몰래</h1><p>돌아보기 전에 손을 떼라</p><nav>
+<a href="태블릿미리보기.html">혼자 하기</a><a href="monitor.html">우리 반 교실 열기</a><a href="모니터미리보기.html">25명 교실 보기</a></nav></main></html>

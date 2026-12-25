@@ -17,7 +17,6 @@ const timeText=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 function label(s,x,y,size){c.font=F(700,size);let w=c.measureText(s).width+size*1.7,h=size*2;panel(x-w/2,y-h/2,w,h,Math.min(14,h*.26));T(s,x,y+1,size,{fill:PAPER})}
 // 집중 감시: 화면 가장자리가 심장 박동처럼 은은하게 달아오릅니다
 function rushGlow(t){let a=.3+.25*Math.max(0,S(t*7.4)),q=(x,y,X,Y,...b)=>{let k=c.createLinearGradient(x,y,X,Y);k.addColorStop(0,'#d9482b');k.addColorStop(1,'#d9482b00');c.fillStyle=k;c.fillRect(...b)};c.save();c.globalAlpha=a;q(0,0,70,0,0,0,70,900);q(1600,0,1530,0,1530,0,70,900);q(0,0,0,50,0,0,1600,50);q(0,900,0,850,0,850,1600,50);c.restore()}
-function levelPick(){panel(560,770,480,90,18);Object.entries(levels).forEach(([k,v],i)=>{let x=570+i*156,on=k===cfg.level;if(on){c.fillStyle=PAPER;c.beginPath();c.roundRect(x,780,148,70,12);c.fill()}T(v.name,x+74,816,26,{fill:on?INK:SOFT})})}
 function deskHud(g,hint,secs){
  let rush=g.rushAt>=0&&!g.finished;if(rush)rushGlow(g.time)
  for(let [x,y,R] of [[0,0,330],[1600,0,300]]){let q=c.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,'#14242ac0');q.addColorStop(.55,'#14242a6c');q.addColorStop(1,'#14242a00');c.fillStyle=q;c.fillRect(x-R,0,2*R,R)}

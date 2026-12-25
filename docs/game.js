@@ -170,7 +170,6 @@ if(x<253&&y<108){leaveDesk();return}
 if(x>1410&&y<109&&!G.waiting&&!G.finished){G.pause=!G.pause;stop();return}
 if(G.finished&&(G.view||y>470&&y<546)){G.view=!G.view;return}if(G.finished||G.pause){if(x>510&&x<1090&&y>526&&y<701){if(G.finished)newRound(false);else G.pause=false}return}
 if(caught())return
-if(!studentMode&&G.waiting&&y>770&&y<860&&x>560&&x<1040){setLevel(Object.keys(levels)[Math.min(2,Math.floor((x-560)/160))]);newRound();return}
 let id=spots.findIndex(([a,b,w],i)=>Math.abs(x-a)<(i==5?244:w*.56)&&Math.abs(y-b)<(i==5?212:117))
 if(id<0||G.progress[id]>=1)return
 G.waiting=false;G.holdStart=G.time;active=id;pid=e.pointerId;cv.setPointerCapture(pid);if(studentMode)input(id);else detect()
@@ -402,7 +401,7 @@ for(let i=0;i<5;i++){let [x,y,w]=spots[i],p=g.progress[i];if(p===1){itemDone(i);
 ring(x,y-17,ringSize[i],p,active===i)
 c.save();c.translate(x,y-17);c.rotate((i%2?-.13:.12)+(active===i?.09*S(t*10):0));let d=w*(active===i?1.09+.04*S(t*13):1);c.shadowColor='#67331166';c.shadowBlur=11;c.shadowOffsetY=10;c.drawImage(pics[7],[0,512,1017,0,530][i],Math.floor(i/3)*512,[512,475,518,519,461][i],510,-d/2,-d/2,d,d);c.restore()
 itemName(i)}
-if(!studentMode&&g.waiting)levelPick();else if(!caught()||g.finished||g.pause)paintSteps(g.progress[5])
+if(!(!studentMode&&g.waiting))if(!caught()||g.finished||g.pause)paintSteps(g.progress[5])
 if(!studentMode&&!caught()&&!g.pause&&!g.view&&!g.finished)btn(1400,826,164,52,'제출하기')
 if(caught()&&!g.finished&&!g.pause){
 c.save();c.translate(800,729);c.scale(1.16,1.16);raised(selected,g.time);c.scale(2.3,2.3);dizzy(bonkAge('me',g.release));c.restore()
@@ -939,8 +938,12 @@ audioButton.id='snd'
 audioButton.textContent='소리 켜기'
 audioButton.onclick=()=>{soundOn=!soundOn;audioButton.textContent=soundOn?'소리 끄기':'소리 켜기';if(soundOn)chime();else snd.pause()}
 if(bigScreen||solo)document.body.appendChild(audioButton);if(solo)audioButton.className='top'
+// 혼자 하기의 난이도 버튼: 시작 전, 잠깐 멈춤, 결과 화면에 나옵니다. 휴대폰에서도 누르기 쉬운 크기입니다
+let levelBar=null
+if(solo){levelBar=document.createElement('div');levelBar.id='lvbar';levelBar.hidden=true;for(let [k,v] of Object.entries(levels)){let b=document.createElement('button');b.type='button';b.textContent=v.name;b.onclick=()=>{setLevel(k);newRound();showLevelBar()};b.dataset.k=k;levelBar.append(b)}document.body.append(levelBar)}
+function showLevelBar(){if(!levelBar)return;levelBar.hidden=!(tabletMode&&!film&&(G.waiting||G.pause||G.finished&&!G.view));for(let b of levelBar.children)b.classList.toggle('on',b.dataset.k===cfg.level)}
 newRound();play.onclick=enterDesk;enterDesk()
 if(bigScreen)document.title='쉿! 선생님 몰래! · 모의 교실 시안 2'
 
 
-sync();initNet();if(solo)leaveDesk();seen=[0,9,10];let live=true;Promise.all([...pics.map(i=>i.decode()),...['20px Logo','20px LogoL','500 20px Got','700 20px Got','500 20px GotL','700 20px GotL','800 20px Ham','800 20px HamL'].map(f=>document.fonts.load(f,'선A').catch(()=>{}))]).then(()=>{let b=performance.now();function loop(){if(live){network?networkFrame(clock()):bigScreen?monitor(clock()):tabletMode?desk(clock()):render((performance.now()-b)/1000);requestAnimationFrame(loop)}}loop();window.ready=true;document.getElementById('loading').remove()}).catch(()=>{document.getElementById('loading').innerHTML='그림을 불러오지 못했어요<br><button onclick="location.reload()">다시 열기</button>'})
+sync();initNet();if(solo)leaveDesk();seen=[0,9,10];let live=true;Promise.all([...pics.map(i=>i.decode()),...['20px Logo','20px LogoL','500 20px Got','700 20px Got','500 20px GotL','700 20px GotL','800 20px Ham','800 20px HamL'].map(f=>document.fonts.load(f,'선A').catch(()=>{}))]).then(()=>{let b=performance.now();function loop(){if(live){showLevelBar();network?networkFrame(clock()):bigScreen?monitor(clock()):tabletMode?desk(clock()):render((performance.now()-b)/1000);requestAnimationFrame(loop)}}loop();window.ready=true;document.getElementById('loading').remove()}).catch(()=>{document.getElementById('loading').innerHTML='그림을 불러오지 못했어요<br><button onclick="location.reload()">다시 열기</button>'})

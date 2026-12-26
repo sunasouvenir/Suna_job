@@ -102,3 +102,157 @@ imagine|동사|상상하다|*Imagine* a world without email.|이메일이 없는
 thank|동사|감사하다|I'd like to *thank* everyone for coming.|와 주신 모든 분께 감사드립니다.|*Thank* you for your time.|시간 내 주셔서 감사합니다.|thank 사람 for ~.|스피치
 finally|부사|마지막으로, 마침내|*Finally*, let's look at next year's plan.|마지막으로 내년 계획을 보겠습니다.|We *finally* finished the project.|우리는 마침내 프로젝트를 끝냈다.|First, Second, Finally로 순서를 표시해요.|스피치
 `);
+addWords(1, `
+bill|명사|계산서, 요금 고지서|Can we have the *bill*, please?|계산서 좀 주시겠어요?|The electricity *bill* is due Friday.|전기 요금은 금요일까지 내야 한다.|restaurant bill = 식당 계산서, phone bill = 전화 요금.|토익|I'll pay the *bill* online.|요금은 온라인으로 낼게요.
+cash|명사|현금|Do you accept *cash*?|현금 받으세요?|We only take card, not *cash*.|저희는 현금 말고 카드만 받습니다.|pay in cash = 현금으로 내다.|토익|Please bring some *cash* for the taxi.|택시비로 현금을 좀 챙겨 오세요.
+check|동사|점검하다, 확인하다|Please *check* your email for the details.|자세한 내용은 이메일을 확인해 주세요.|The technician *checked* every machine.|기술자가 모든 기계를 점검했다.|check in = 체크인하다.|토익|Let me *check* the schedule first.|먼저 일정을 확인해 볼게요.
+copy|명사·동사|사본, 복사하다|Please make ten *copies* of this.|이걸 열 부 복사해 주세요.|I'll send you a *copy* of the contract.|계약서 사본을 보내 드릴게요.|copy machine = 복사기.|토익|Keep a *copy* for your records.|기록용으로 한 부 보관하세요.
+file|명사·동사|파일, 서류철, 제출하다|I saved the *file* on the shared drive.|공유 드라이브에 파일을 저장했다.|Please *file* the receipts by month.|영수증을 월별로 정리해 두세요.|file a complaint = 불만을 제기하다.|토익|The *file* is too large to email.|파일이 너무 커서 이메일로 보낼 수 없다.
+message|명사|메시지, 전갈|Can I take a *message*?|메시지 남겨 드릴까요?|I left a *message* on his phone.|그의 전화에 메시지를 남겼다.|leave a message = 메시지를 남기다.|토익|Please reply to my *message* today.|오늘 제 메시지에 답장해 주세요.
+visitor|명사|방문객|All *visitors* must sign in at the desk.|모든 방문객은 데스크에서 방명록을 써야 한다.|The museum had 5,000 *visitors* last week.|박물관에 지난주 5천 명이 방문했다.|visit(방문하다)+or.|토익|*Visitors* can park in lot B.|방문객은 B 주차장에 주차할 수 있다.
+break|명사|휴식 시간|Let's take a ten-minute *break*.|10분 쉬었다 합시다.|She's on her lunch *break*.|그녀는 점심시간이다.|coffee break = 잠깐의 휴식.|토익|We'll continue after the *break*.|휴식 후에 계속하겠습니다.
+printer|명사|프린터|The *printer* is out of paper.|프린터에 종이가 떨어졌다.|Who can fix the *printer*?|누가 프린터를 고칠 수 있나요?|print(인쇄하다)+er.|토익|The new *printer* is very fast.|새 프린터는 아주 빠르다.
+brand|명사|상표, 브랜드|This *brand* is popular with young people.|이 브랜드는 젊은 층에게 인기가 있다.|We want to build a strong *brand*.|강력한 브랜드를 만들고 싶다.|brand image = 브랜드 이미지.|토익|Customers trust our *brand*.|고객들은 우리 브랜드를 신뢰한다.
+item|명사|품목, 항목|This *item* is out of stock.|이 품목은 품절이다.|The next *item* on the agenda is hiring.|다음 안건은 채용이다.|itemize = 항목별로 적다.|토익|Each *item* has a price tag.|품목마다 가격표가 붙어 있다.
+quality|명사|품질|We never cut corners on *quality*.|저희는 품질에서 절대 타협하지 않습니다.|The *quality* of the photos is poor.|사진 화질이 좋지 않다.|quality control = 품질 관리.|토익|High *quality* costs a little more.|높은 품질은 값이 조금 더 든다.
+service|명사|서비스, 근무|The hotel *service* was excellent.|호텔 서비스가 훌륭했다.|She has 20 years of *service*.|그녀는 20년을 근무했다.|customer service = 고객 서비스.|토익|Our *service* is available 24 hours.|저희 서비스는 24시간 이용할 수 있습니다.
+store|명사·동사|가게, 보관하다|The *store* opens at nine.|가게는 9시에 문을 연다.|Please *store* the files in a safe place.|파일을 안전한 곳에 보관해 주세요.|storage = 보관(소).|토익|The data is *stored* online.|데이터는 온라인에 저장된다.
+offer|동사·명사|제공하다, 제안|We *offer* free delivery.|무료 배송을 제공합니다.|She accepted the job *offer*.|그녀는 일자리 제안을 수락했다.|special offer = 특가.|토익|The hotel *offers* a shuttle to the airport.|호텔은 공항 셔틀을 제공한다.
+deal|명사|거래, 합의|We closed the *deal* yesterday.|어제 거래를 성사시켰다.|That's a good *deal*.|그거 괜찮은 거래네요.|make a deal = 거래하다.|토익|The two companies signed a *deal*.|두 회사가 계약을 맺었다.
+task|명사|업무, 과제|My first *task* is to answer emails.|첫 업무는 이메일에 답하는 것이다.|The *task* took three hours.|그 일은 세 시간이 걸렸다.|task force = 특별 전담팀.|토익|Please finish this *task* by noon.|정오까지 이 업무를 끝내 주세요.
+shift|명사|교대 근무|I work the night *shift* this week.|이번 주에는 야간 근무를 한다.|Her *shift* ends at 6 p.m.|그녀의 근무는 오후 6시에 끝난다.|동사로는 "옮기다, 바꾸다".|토익|Can you cover my *shift* on Friday?|금요일 제 근무를 대신해 줄 수 있나요?
+overtime|명사|초과 근무|I worked *overtime* to finish the report.|보고서를 끝내려고 야근했다.|*Overtime* is paid at a higher rate.|초과 근무는 더 높은 시급으로 지급된다.|over(넘어)+time.|토익|Please avoid *overtime* this month.|이번 달에는 초과 근무를 피해 주세요.
+vacation|명사|휴가|I'm on *vacation* next week.|다음 주에 휴가다.|How many *vacation* days do you have?|휴가가 며칠 남았나요?|on vacation = 휴가 중.|토익|She took a *vacation* in Jeju.|그녀는 제주도로 휴가를 다녀왔다.
+holiday|명사|공휴일, 휴일|The office is closed on the *holiday*.|공휴일에는 사무실이 문을 닫는다.|Monday is a national *holiday*.|월요일은 국경일이다.|영국식으로는 "휴가" 뜻도.|토익|Shipping may be slow during the *holidays*.|연휴 동안에는 배송이 늦을 수 있다.
+trip|명사|출장, 여행|He is on a business *trip* to Osaka.|그는 오사카로 출장 중이다.|How was your *trip*?|여행은 어땠어요?|business trip = 출장.|토익|The *trip* takes about two hours.|가는 데 두 시간쯤 걸린다.
+passenger|명사|승객|All *passengers* must show their tickets.|모든 승객은 표를 보여 줘야 한다.|The bus holds 40 *passengers*.|그 버스는 승객 40명을 태운다.|pass(지나가다)에서 왔어요.|토익|*Passengers* may board now.|승객 여러분은 지금 탑승하시면 됩니다.
+fare|명사|교통 요금, 운임|The bus *fare* went up last month.|지난달 버스 요금이 올랐다.|How much is the taxi *fare*?|택시 요금이 얼마예요?|fee는 서비스 요금, fare는 탈것 요금.|토익|Children ride for half *fare*.|어린이는 반값에 탄다.
+traffic|명사|교통(량)|I was late because of heavy *traffic*.|차가 많이 막혀서 늦었다.|*Traffic* is light on Sundays.|일요일에는 교통량이 적다.|traffic jam = 교통 체증.|토익|Website *traffic* doubled last month.|지난달 웹사이트 방문자가 두 배로 늘었다.
+safety|명사|안전|*Safety* is our top concern.|안전이 가장 중요한 관심사다.|Please wear *safety* glasses.|보안경을 착용해 주세요.|safe(안전한)의 명사.|토익|All staff must take *safety* training.|전 직원은 안전 교육을 받아야 한다.
+rule|명사|규칙|Please follow the office *rules*.|사무실 규칙을 지켜 주세요.|The new *rule* starts in May.|새 규칙은 5월에 시작된다.|as a rule = 대체로.|토익|There's a *rule* against eating here.|여기서 음식을 먹으면 안 된다는 규칙이 있다.
+meal|명사|식사|The price includes all *meals*.|가격에 모든 식사가 포함되어 있다.|We had a *meal* with the client.|고객과 식사를 했다.|meal allowance = 식대.|토익|A light *meal* will be served.|가벼운 식사가 제공된다.
+sample|명사|견본, 샘플|Can you send us a free *sample*?|무료 견본을 보내 주실 수 있나요?|We surveyed a *sample* of 500 users.|사용자 500명을 표본으로 조사했다.|원래 뜻은 "본보기".|토익|The *samples* arrived this morning.|견본이 오늘 아침 도착했다.
+catalog|명사|카탈로그, 상품 목록|Our new *catalog* is online.|새 카탈로그가 온라인에 있습니다.|Please order from the spring *catalog*.|봄 카탈로그에서 주문해 주세요.|영국식 철자 catalogue.|토익|The *catalog* lists over 300 items.|카탈로그에는 300개가 넘는 품목이 있다.
+stock|명사|재고품, 주식|The shoes are out of *stock*.|그 신발은 재고가 없다.|*Stock* prices rose today.|오늘 주가가 올랐다.|in stock = 재고가 있는.|토익|We keep extra *stock* in the back.|여분의 재고는 뒤쪽에 둔다.
+label|명사·동사|라벨, 라벨을 붙이다|Please read the *label* carefully.|라벨을 꼼꼼히 읽어 주세요.|*Label* each box with a number.|상자마다 번호를 붙이세요.|price label = 가격표.|토익|The *label* shows where it was made.|라벨에 제조국이 나와 있다.
+talk|명사·동사|강연, 이야기하다|Her *talk* was about leadership.|그녀의 강연은 리더십에 관한 것이었다.|Let's *talk* about the next step.|다음 단계에 대해 이야기해 봅시다.|give a talk = 강연하다.|스피치|I enjoyed your *talk* today.|오늘 강연 잘 들었습니다.
+speech|명사|연설|He gave a short *speech* at the party.|그는 파티에서 짧은 연설을 했다.|The *speech* lasted ten minutes.|연설은 10분간 이어졌다.|make a speech = 연설하다.|스피치|She practiced her *speech* all week.|그녀는 일주일 내내 연설을 연습했다.
+stage|명사|무대, 단계|Please welcome our speaker to the *stage*.|연사님을 무대로 모시겠습니다.|We are in the early *stages* of the project.|프로젝트는 초기 단계다.|on stage = 무대 위에서.|스피치|I felt nervous on *stage*.|무대에서 긴장했다.
+smile|동사|미소 짓다|*Smile* at the audience before you start.|시작하기 전에 청중에게 미소를 지으세요.|She *smiled* and said hello.|그녀는 웃으며 인사했다.|명사로도 써요: a warm smile.|스피치|A *smile* makes you look confident.|미소는 자신감 있어 보이게 한다.
+loud|형용사|큰, 시끄러운|Please speak in a *loud* voice.|큰 목소리로 말씀해 주세요.|The music was too *loud*.|음악이 너무 시끄러웠다.|out loud = 소리 내어.|스피치|Read your notes out *loud*.|메모를 소리 내어 읽어 보세요.
+slowly|부사|천천히|Speak *slowly* and clearly.|천천히 또박또박 말하세요.|Could you say that more *slowly*?|좀 더 천천히 말씀해 주시겠어요?|slow(느린)+ly.|스피치|Sales grew *slowly* this year.|올해 매출은 천천히 늘었다.
+part|명사|부분|The first *part* of my talk is about cost.|발표의 첫 부분은 비용에 관한 것입니다.|Everyone played a *part* in this success.|모두가 이 성공에 한몫했다.|play a part = 역할을 하다.|스피치|This *part* is very important.|이 부분이 아주 중요합니다.
+list|명사|목록|Here is a *list* of our services.|저희 서비스 목록입니다.|Please add your name to the *list*.|목록에 이름을 적어 주세요.|to-do list = 할 일 목록.|스피치|The *list* has five key points.|목록에는 핵심이 다섯 가지 있다.
+fact|명사|사실|In *fact*, sales went up.|사실 매출은 올랐습니다.|Let's look at the *facts*.|사실관계를 살펴봅시다.|in fact = 사실은.|스피치|It's a *fact* that we need more staff.|직원이 더 필요하다는 건 사실이다.
+number|명사|숫자, 수|The *number* of users doubled.|사용자 수가 두 배가 됐다.|Please call this *number*.|이 번호로 전화해 주세요.|a number of ~ = 많은 ~.|스피치|These *numbers* tell a clear story.|이 숫자들은 분명한 이야기를 들려준다.
+picture|명사|그림, 사진|This *picture* shows our new office.|이 사진은 새 사무실을 보여 줍니다.|Let me paint a *picture* for you.|그림을 그리듯 설명해 드릴게요.|big picture = 전체적인 그림.|스피치|Look at the *picture* on the left.|왼쪽 사진을 보세요.
+minute|명사|분, 잠깐|I'll speak for about ten *minutes*.|10분 정도 말씀드리겠습니다.|Do you have a *minute*?|잠깐 시간 있으세요?|meeting minutes = 회의록.|스피치|Let's take a *minute* to review.|잠깐 다시 살펴봅시다.
+repeat|동사|반복하다|Could you *repeat* the question?|질문을 다시 말씀해 주시겠어요?|*Repeat* your main point at the end.|마지막에 핵심을 다시 말하세요.|명사 repetition.|스피치|Let me *repeat* that number.|그 숫자를 다시 말씀드리겠습니다.
+answer|동사·명사|대답하다, 대답|I'll *answer* questions at the end.|질문에는 마지막에 답하겠습니다.|That's a great *answer*.|아주 좋은 대답이네요.|answer the phone = 전화를 받다.|스피치|The *answer* is simple.|답은 간단합니다.
+remember|동사|기억하다|Please *remember* this one point.|이 한 가지만 기억해 주세요.|I *remember* my first presentation.|내 첫 발표를 기억한다.|remember to do = ~할 것을 잊지 않다.|스피치|People *remember* stories, not numbers.|사람들은 숫자보다 이야기를 기억한다.
+believe|동사|믿다|I *believe* this plan will work.|이 계획이 효과가 있을 거라고 믿습니다.|Do you *believe* in our product?|우리 제품을 믿으세요?|명사 belief.|스피치|We *believe* customers come first.|저희는 고객이 먼저라고 믿습니다.
+hope|동사|바라다|I *hope* you enjoyed the talk.|강연이 즐거우셨길 바랍니다.|We *hope* to finish by June.|6월까지 끝내기를 바란다.|hope to do / hope that ~.|스피치|I *hope* this helps.|도움이 되었으면 합니다.
+ready|형용사|준비된|Are you *ready* to begin?|시작할 준비 되셨나요?|The slides are *ready*.|슬라이드가 준비됐다.|get ready = 준비하다.|스피치|I'm *ready* for your questions.|질문 받을 준비가 됐습니다.
+`);
+addSents(`
+schedule|Our *schedule* is very busy this month.|이번 달은 일정이 아주 빡빡하다.
+appointment|She was late for her *appointment*.|그녀는 약속에 늦었다.
+deadline|The *deadline* has been moved to Monday.|마감이 월요일로 옮겨졌다.
+client|We sent the *client* a new proposal.|고객에게 새 제안서를 보냈다.
+employee|Every *employee* gets a birthday gift.|모든 직원이 생일 선물을 받는다.
+department|Each *department* has its own budget.|부서마다 자체 예산이 있다.
+document|Please read the *document* before the meeting.|회의 전에 문서를 읽어 주세요.
+reserve|I *reserved* a room for two nights.|이틀 밤 방을 예약했다.
+cancel|We had to *cancel* the event.|행사를 취소해야 했다.
+confirm|I'm calling to *confirm* your order.|주문을 확인하려고 전화드렸습니다.
+attend|Will you *attend* the dinner tonight?|오늘 저녁 식사에 참석하시나요?
+contract|The *contract* includes a one-year warranty.|계약에는 1년 보증이 포함된다.
+budget|We finished the project under *budget*.|우리는 예산보다 적게 들여 프로젝트를 끝냈다.
+discount|Can you give us a *discount*?|할인해 주실 수 있나요?
+receipt|I lost the *receipt* for the taxi.|택시 영수증을 잃어버렸다.
+refund|The *refund* will take five business days.|환불은 영업일 기준 5일이 걸린다.
+deliver|The package was *delivered* to the wrong address.|소포가 잘못된 주소로 배달되었다.
+available|Tickets are *available* at the door.|표는 입구에서 살 수 있다.
+colleague|My *colleague* will cover for me.|동료가 제 일을 대신할 거예요.
+hire|The store will *hire* extra staff in December.|그 가게는 12월에 직원을 더 뽑는다.
+apply|More than 100 people *applied* for the job.|100명 넘게 그 일자리에 지원했다.
+interview|The *interview* will be held online.|면접은 온라인으로 진행된다.
+salary|The *salary* is paid on the 25th.|급여는 25일에 지급된다.
+delay|Bad weather caused a long *delay*.|악천후로 오래 지연되었다.
+purchase|Thank you for your *purchase*.|구매해 주셔서 감사합니다.
+branch|The *branch* manager called this morning.|지점장이 오늘 아침 전화했다.
+repair|The *repair* will cost 200 dollars.|수리비는 200달러가 든다.
+notice|We need two weeks' *notice* before you leave.|퇴사 2주 전에 알려 주셔야 합니다.
+supply|We have a two-month *supply* of paper.|종이가 두 달 치 있다.
+director|The *director* will speak at the opening.|이사가 개회식에서 연설한다.
+location|We are moving to a new *location*.|새 장소로 이전한다.
+equipment|The gym has modern *equipment*.|그 헬스장에는 최신 장비가 있다.
+audience|The *audience* asked many questions.|청중이 질문을 많이 했다.
+introduce|Let me *introduce* our new manager.|새 매니저를 소개하겠습니다.
+topic|Please choose a *topic* for your talk.|발표 주제를 골라 주세요.
+explain|I'll *explain* the plan step by step.|계획을 단계별로 설명하겠습니다.
+example|This is a good *example* of teamwork.|이건 팀워크의 좋은 예입니다.
+mention|She didn't *mention* the price.|그녀는 가격을 언급하지 않았다.
+share|Would anyone like to *share* an idea?|아이디어를 나눠 주실 분 계신가요?
+describe|Can you *describe* the problem?|문제를 설명해 주시겠어요?
+summary|Please send me a *summary* of the meeting.|회의 요약을 보내 주세요.
+slide|I have only five *slides* today.|오늘은 슬라이드가 다섯 장뿐입니다.
+prepare|We *prepared* a short video for you.|여러분을 위해 짧은 영상을 준비했습니다.
+practice|With *practice*, speaking gets easier.|연습하면 말하기가 쉬워진다.
+nervous|Don't be *nervous*. You'll do great.|긴장하지 마세요. 잘할 거예요.
+confident|I'm *confident* we can meet the deadline.|마감을 맞출 수 있다고 자신합니다.
+opinion|I'd like to hear your *opinion*.|여러분의 의견을 듣고 싶습니다.
+agree|We all *agree* that safety comes first.|안전이 먼저라는 데 모두 동의합니다.
+suggest|May I *suggest* a different approach?|다른 방법을 제안해도 될까요?
+conclusion|We came to the same *conclusion*.|우리는 같은 결론에 이르렀다.
+order|We received a large *order* from Japan.|일본에서 대량 주문을 받았다.
+manager|The *manager* approved my vacation.|매니저가 내 휴가를 승인했다.
+product|Our best-selling *product* is this bag.|저희 베스트셀러 제품은 이 가방입니다.
+report|The *report* shows a rise in sales.|보고서에 따르면 매출이 늘었다.
+invite|Thank you for *inviting* me.|초대해 주셔서 감사합니다.
+staff|Our *staff* will help you at the desk.|직원이 데스크에서 도와드립니다.
+package|Your *package* is on its way.|소포가 배송 중입니다.
+fee|There is a small *fee* for late payment.|연체 시 약간의 수수료가 있다.
+rent|*Rent* in this area is very high.|이 지역은 임대료가 매우 비싸다.
+guest|Each *guest* receives a welcome gift.|투숙객마다 환영 선물을 받는다.
+flight|I booked a direct *flight* to London.|런던행 직항편을 예약했다.
+luggage|My *luggage* didn't arrive.|내 짐이 도착하지 않았다.
+price|The *price* is lower online.|온라인 가격이 더 싸다.
+sale|The winter *sale* starts tomorrow.|겨울 세일이 내일 시작된다.
+ship|We can *ship* to over 50 countries.|50개국 이상으로 배송할 수 있습니다.
+return|Please *return* the form by Friday.|금요일까지 양식을 돌려주세요.
+exchange|You can *exchange* the item within a week.|일주일 안에 교환할 수 있다.
+arrange|Can you *arrange* a taxi for 8 a.m.?|오전 8시에 택시를 불러 주실 수 있나요?
+organize|The event was well *organized*.|행사가 잘 준비되었다.
+update|The app needs an *update*.|앱을 업데이트해야 한다.
+contact|You can *contact* me by phone.|전화로 연락하시면 됩니다.
+form|The *form* takes five minutes to complete.|그 양식은 작성하는 데 5분이 걸린다.
+sign|Don't forget to *sign* the receipt.|영수증에 서명하는 거 잊지 마세요.
+print|The report is *printed* on recycled paper.|보고서는 재생지에 인쇄된다.
+career|He changed his *career* at 40.|그는 마흔에 직업을 바꿨다.
+experience|She has *experience* working abroad.|그녀는 해외 근무 경험이 있다.
+training|The *training* was very useful.|그 교육은 아주 유익했다.
+floor|The cafe is on the ground *floor*.|카페는 1층에 있다.
+parking|*Parking* is free after 6 p.m.|오후 6시 이후에는 주차가 무료다.
+advertise|We *advertise* in local newspapers.|지역 신문에 광고를 낸다.
+local|Ask a *local* for directions.|현지인에게 길을 물어보세요.
+factory|The new *factory* will create 300 jobs.|새 공장은 일자리 300개를 만든다.
+welcome|Please *welcome* our guest speaker.|초청 연사를 환영해 주세요.
+question|I have a *question* about the budget.|예산에 대해 질문이 있습니다.
+point|Let me move to my next *point*.|다음 요점으로 넘어가겠습니다.
+idea|That's an interesting *idea*.|흥미로운 생각이네요.
+main|My *main* message is simple.|제 핵심 메시지는 간단합니다.
+begin|Before I *begin*, let me thank you.|시작하기 전에 감사 인사를 드립니다.
+speaker|Each *speaker* has ten minutes.|연사마다 10분이 주어진다.
+listen|Please *listen* carefully to the instructions.|안내를 잘 들어 주세요.
+voice|Lower your *voice* for important points.|중요한 대목에서는 목소리를 낮추세요.
+clear|The instructions were *clear* and easy.|안내가 분명하고 쉬웠다.
+simple|Let me give you a *simple* example.|간단한 예를 들어 드릴게요.
+important|Thank you for this *important* question.|중요한 질문 감사합니다.
+reason|The main *reason* is cost.|주된 이유는 비용입니다.
+result|We are happy with the *results*.|결과에 만족합니다.
+story|Her *story* moved the audience.|그녀의 이야기가 청중을 감동시켰다.
+imagine|Can you *imagine* doing this every day?|이걸 매일 한다고 상상해 보세요.
+thank|We *thank* our sponsors for their support.|후원사들의 지원에 감사드립니다.
+finally|*Finally*, I'd like to thank my team.|마지막으로 우리 팀에 감사드립니다.
+`);

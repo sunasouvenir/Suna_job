@@ -102,3 +102,157 @@ polemic|명사|논쟁, 격론|The book is a *polemic* against big tech.|그 책�
 vernacular|명사|일상어, 토박이말|He explained the law in plain *vernacular*.|그는 법을 쉬운 일상어로 설명했다.|Tech has its own *vernacular*.|기술 업계에는 그들만의 말이 있다.|격식 있는 말과 대비되는 생활 언어.|스피치
 gravitas|명사|무게감, 진중함|She spoke with real *gravitas*.|그녀는 진정한 무게감을 가지고 말했다.|A leader needs *gravitas*.|리더에게는 진중함이 필요하다.|gravity(무게)와 같은 뿌리.|스피치
 `);
+addWords(6, `
+ameliorate|동사|개선하다, 완화하다|The new policy aims to *ameliorate* working conditions.|새 정책은 근무 환경 개선을 목표로 한다.|Steps were taken to *ameliorate* the shortage.|부족 문제를 완화하려는 조치가 취해졌다.|improve의 격식 있는 말.|토익|Better training can *ameliorate* the problem.|더 나은 교육으로 문제를 완화할 수 있다.
+amortize|동사|(부채를) 분할 상환하다, 상각하다|The loan is *amortized* over 20 years.|대출은 20년에 걸쳐 분할 상환된다.|We *amortize* software costs over three years.|소프트웨어 비용은 3년에 걸쳐 상각한다.|명사 amortization.|토익|The equipment cost will be *amortized* annually.|장비 비용은 매년 상각된다.
+augment|동사|늘리다, 증강하다|He took a second job to *augment* his income.|그는 수입을 늘리려고 부업을 했다.|We hired contractors to *augment* our team.|팀을 보강하려고 외부 인력을 고용했다.|augmented reality = 증강 현실.|토익|The new data *augments* our earlier findings.|새 데이터가 이전 결과를 보강한다.
+circumvent|동사|피해 가다, 우회하다|They tried to *circumvent* the rules.|그들은 규정을 피해 가려 했다.|We found a way to *circumvent* the delay.|지연을 우회할 방법을 찾았다.|circum(주위)+vent(가다).|토익|Do not *circumvent* the security system.|보안 시스템을 우회하지 마세요.
+commensurate|형용사|상응하는, 걸맞은|Salary will be *commensurate* with experience.|급여는 경력에 맞춰 책정된다.|The reward was *commensurate* with the risk.|보상은 위험에 걸맞았다.|commensurate with ~.|토익|Pay should be *commensurate* with responsibility.|급여는 책임에 상응해야 한다.
+cumbersome|형용사|번거로운, 다루기 힘든|The old approval process was *cumbersome*.|예전 승인 절차는 번거로웠다.|The machine is heavy and *cumbersome*.|그 기계는 무겁고 다루기 힘들다.|복잡하고 거추장스러운 느낌.|토익|We replaced the *cumbersome* paper forms.|번거로운 종이 양식을 바꿨다.
+debacle|명사|대실패, 낭패|The product launch was a *debacle*.|제품 출시는 대실패였다.|No one wants to repeat last year's *debacle*.|아무도 작년의 낭패를 되풀이하고 싶지 않다.|발음: 디바클.|토익|The *debacle* cost the CEO her job.|그 대실패로 CEO가 자리를 잃었다.
+deplete|동사|고갈시키다|The heat wave *depleted* our stock of fans.|폭염으로 선풍기 재고가 바닥났다.|Overfishing has *depleted* the ocean.|남획으로 바다 자원이 고갈되었다.|명사 depletion.|토익|Cash reserves were *depleted* by the crisis.|위기로 현금 보유고가 바닥났다.
+efficacy|명사|효능, 효험|Tests proved the *efficacy* of the drug.|시험으로 그 약의 효능이 입증되었다.|We doubt the *efficacy* of the campaign.|그 캠페인의 효과가 의심스럽다.|effective(효과적인)와 같은 뿌리.|토익|The study measured the *efficacy* of training.|그 연구는 교육의 효과를 측정했다.
+embezzle|동사|횡령하다|The manager *embezzled* company funds.|매니저가 회사 자금을 횡령했다.|He was jailed for *embezzling* millions.|그는 수백만 달러 횡령으로 수감되었다.|명사 embezzlement.|토익|Auditors found that money was *embezzled*.|감사관들은 돈이 횡령된 것을 발견했다.
+exponential|형용사|기하급수적인|The app saw *exponential* growth.|그 앱은 기하급수적으로 성장했다.|Costs are rising at an *exponential* rate.|비용이 기하급수적으로 오르고 있다.|exponentially = 기하급수적으로.|토익|Data storage needs are *exponential*.|데이터 저장 수요가 폭발적으로 늘고 있다.
+foster|동사|육성하다, 조성하다|We want to *foster* a culture of trust.|신뢰의 문화를 조성하고 싶다.|The program *fosters* young talent.|그 프로그램은 젊은 인재를 육성한다.|foster parent = 위탁 부모.|토익|Open offices can *foster* teamwork.|개방형 사무실은 팀워크를 북돋울 수 있다.
+frugal|형용사|검소한, 절약하는|The startup stayed *frugal* in its first year.|그 스타트업은 첫해 검소하게 운영했다.|She is *frugal* with company money.|그녀는 회사 돈을 아껴 쓴다.|명사 frugality.|토익|A *frugal* budget kept us alive.|알뜰한 예산 덕분에 살아남았다.
+hamper|동사|(진행을) 방해하다, 제약하다|Bad weather *hampered* the delivery.|악천후가 배송을 방해했다.|A lack of funds *hampers* research.|자금 부족이 연구를 가로막는다.|명사로는 "바구니".|토익|Old software *hampers* productivity.|오래된 소프트웨어는 생산성을 떨어뜨린다.
+impede|동사|지연시키다, 가로막다|Red tape *impedes* growth.|관료주의가 성장을 가로막는다.|Nothing should *impede* the investigation.|어떤 것도 조사를 지연시켜서는 안 된다.|명사 impediment(장애).|토익|The strike *impeded* production.|파업이 생산을 지연시켰다.
+inadvertent|형용사|부주의한, 고의가 아닌|It was an *inadvertent* error.|그건 고의가 아닌 실수였다.|The leak was *inadvertent*.|정보 유출은 실수였다.|inadvertently = 무심코.|토익|We apologize for the *inadvertent* charge.|실수로 청구된 요금에 대해 사과드립니다.
+juncture|명사|(중대한) 시점, 국면|At this *juncture*, we must decide.|지금 이 시점에서 결정해야 합니다.|The company is at a critical *juncture*.|회사는 중대한 기로에 서 있다.|junction(교차점)과 같은 뿌리.|토익|At this *juncture*, no changes are planned.|현 시점에서는 변경 계획이 없다.
+magnate|명사|거물, 재벌|The media *magnate* bought another paper.|그 언론 재벌은 신문사를 또 인수했다.|He became a shipping *magnate*.|그는 해운업계의 거물이 되었다.|magnet(자석)과 철자 구별.|토익|A real estate *magnate* funded the project.|부동산 거물이 그 사업에 자금을 댔다.
+myriad|형용사·명사|무수한, 무수히 많음|The app offers *myriad* options.|그 앱은 무수한 선택지를 제공한다.|We face a *myriad* of challenges.|무수히 많은 과제에 직면해 있다.|a myriad of = 무수한.|토익|There are *myriad* ways to save money.|돈을 아낄 방법은 무수히 많다.
+negligible|형용사|무시해도 될 정도의|The cost difference is *negligible*.|비용 차이는 무시해도 될 정도다.|The impact on sales was *negligible*.|매출에 미친 영향은 미미했다.|neglect(무시하다)+ible.|토익|The risk is *negligible*.|위험은 거의 없다.
+optimize|동사|최적화하다|We *optimized* the website for mobile.|웹사이트를 모바일에 최적화했다.|The goal is to *optimize* delivery routes.|목표는 배송 경로를 최적화하는 것이다.|optimal = 최적의.|토익|AI helps us *optimize* inventory.|AI로 재고를 최적화한다.
+overhaul|명사·동사|정비, 전면 개편하다|The tax system needs a complete *overhaul*.|세제는 전면 개편이 필요하다.|We *overhauled* the training program.|교육 프로그램을 전면 개편했다.|engine overhaul = 엔진 분해 정비.|토익|The engines get an *overhaul* every year.|엔진은 매년 정비를 받는다.
+paramount|형용사|가장 중요한|Customer safety is *paramount*.|고객 안전이 가장 중요하다.|Speed is of *paramount* importance.|속도가 무엇보다 중요하다.|of paramount importance = 최우선의.|토익|Data privacy is *paramount* to us.|개인정보 보호가 저희에게 최우선입니다.
+precarious|형용사|불안정한, 위태로운|The company is in a *precarious* position.|회사는 불안정한 상황에 있다.|Many workers have *precarious* jobs.|많은 노동자가 불안정한 일자리를 가지고 있다.|precariously = 위태롭게.|토익|Its finances look *precarious*.|재정 상태가 위태로워 보인다.
+proactive|형용사|선제적인, 주도적인|Be *proactive* about customer problems.|고객 문제에 선제적으로 대응하세요.|We took a *proactive* approach to safety.|안전에 선제적으로 접근했다.|반대말 reactive(사후 대응의).|토익|*Proactive* staff spot issues early.|주도적인 직원은 문제를 일찍 발견한다.
+protracted|형용사|오래 끄는, 장기화된|After *protracted* talks, they reached a deal.|오래 끈 협상 끝에 합의에 이르렀다.|The strike was long and *protracted*.|파업은 길고 장기화되었다.|protract(질질 끌다).|토익|We want to avoid a *protracted* legal battle.|장기 소송전은 피하고 싶다.
+reciprocal|형용사|상호적인, 호혜의|The two countries signed a *reciprocal* agreement.|두 나라는 호혜 협정을 맺었다.|Trust must be *reciprocal*.|신뢰는 서로 주고받아야 한다.|reciprocate(보답하다).|토익|We offer *reciprocal* discounts with partners.|제휴사와 상호 할인을 제공한다.
+redundant|형용사|불필요하게 중복된, 정리 해고된|Delete *redundant* files.|중복된 파일을 지우세요.|Fifty workers were made *redundant*.|노동자 50명이 정리 해고되었다.|영국에서는 "해고된" 뜻으로 자주 써요.|토익|The second check is *redundant*.|두 번째 검사는 불필요하다.
+replenish|동사|다시 채우다, 보충하다|Please *replenish* the paper in the printer.|프린터에 종이를 다시 채워 주세요.|Stores *replenish* stock every night.|매장은 매일 밤 재고를 채운다.|re(다시)+plenish(채우다).|토익|We need to *replenish* our cash reserves.|현금 보유고를 다시 채워야 한다.
+spearhead|동사|선봉에 서다, 주도하다|She *spearheaded* the digital project.|그녀가 디지털 프로젝트를 주도했다.|He will *spearhead* our move into Asia.|그가 아시아 진출을 이끈다.|spear(창)+head(끝).|토익|The CEO *spearheads* the new strategy.|CEO가 새 전략을 진두지휘한다.
+tenuous|형용사|미약한, 빈약한|The link between the two events is *tenuous*.|두 사건 사이의 연관성은 빈약하다.|Our lead in the market is *tenuous*.|시장에서 우리의 우위는 아슬아슬하다.|원래 뜻은 "가는, 얇은".|토익|The evidence is *tenuous* at best.|증거는 기껏해야 미약하다.
+unilateral|형용사|일방적인|The company made a *unilateral* decision.|회사는 일방적으로 결정했다.|We oppose any *unilateral* changes to the contract.|계약의 일방적 변경에 반대한다.|uni(하나)+lateral(쪽).|토익|The *unilateral* price rise angered clients.|일방적인 가격 인상에 고객들이 분노했다.
+admonish|동사|타이르다, 훈계하다|The judge *admonished* the lawyer.|판사가 변호사를 훈계했다.|She gently *admonished* the team for being late.|그녀는 늦은 팀을 부드럽게 타일렀다.|warn의 격식 있는 말.|스피치|He *admonished* us to stay focused.|그는 집중하라고 우리를 타일렀다.
+allegory|명사|우화, 풍유|The story is an *allegory* about greed.|그 이야기는 탐욕에 관한 우화다.|He used an *allegory* to explain the risk.|그는 위험을 설명하려고 우화를 썼다.|깊은 뜻을 이야기로 감싼 것.|스피치|The film is a political *allegory*.|그 영화는 정치 풍유극이다.
+ambivalent|형용사|양가적인, 이도 저도 아닌|Voters are *ambivalent* about the plan.|유권자들은 그 계획에 대해 마음이 반반이다.|I feel *ambivalent* about moving.|이사에 대해 마음이 오락가락한다.|ambi(양쪽)+valent(가치).|스피치|Her response was *ambivalent*.|그녀의 반응은 애매했다.
+cajole|동사|구슬리다, 감언이설로 설득하다|He *cajoled* the client into signing.|그는 고객을 구슬려 서명하게 했다.|She *cajoled* her team with jokes and snacks.|그녀는 농담과 간식으로 팀을 달랬다.|cajole A into -ing.|스피치|We had to *cajole* people to volunteer.|사람들을 달래서 자원하게 해야 했다.
+conflate|동사|(서로 다른 것을) 혼동하다, 합치다|Don't *conflate* price with value.|가격과 가치를 혼동하지 마세요.|The report *conflates* two separate issues.|그 보고서는 별개의 두 문제를 뒤섞는다.|con(함께)+flate(불다).|스피치|Many people *conflate* speed with quality.|많은 사람이 속도와 품질을 혼동한다.
+demagogue|명사|선동가|The *demagogue* played on people's fears.|그 선동가는 사람들의 두려움을 이용했다.|Critics called him a *demagogue*.|비판자들은 그를 선동가라고 불렀다.|demo(민중)+agogue(이끄는 자).|스피치|A *demagogue* offers simple answers to hard problems.|선동가는 어려운 문제에 쉬운 답을 내민다.
+embellish|동사|꾸미다, 윤색하다|He tends to *embellish* his stories.|그는 이야기를 부풀리는 경향이 있다.|The dress was *embellished* with pearls.|그 드레스는 진주로 장식되었다.|명사 embellishment.|스피치|Don't *embellish* the facts in a report.|보고서에서 사실을 윤색하지 마세요.
+enthrall|동사|매혹하다, 사로잡다|The speaker *enthralled* the crowd.|연사가 군중을 매료시켰다.|Children were *enthralled* by the show.|아이들은 공연에 넋을 잃었다.|영국식 철자 enthral.|스피치|Her story *enthralled* everyone in the room.|그녀의 이야기가 장내의 모두를 사로잡았다.
+foreshadow|동사|전조가 되다, 복선을 깔다|The first slide *foreshadows* the ending.|첫 슬라이드가 결말의 복선이 된다.|Early sales *foreshadowed* a strong year.|초기 판매는 좋은 한 해를 예고했다.|fore(미리)+shadow(그림자).|스피치|Good speakers *foreshadow* their main point.|좋은 연사는 핵심을 미리 암시한다.
+idiom|명사|관용구|"Break the ice" is a common *idiom*.|"break the ice"는 흔한 관용구다.|Avoid *idioms* with international audiences.|외국 청중 앞에서는 관용구를 피하세요.|idiomatic = 관용적인, 자연스러운.|스피치|Each language has its own *idioms*.|언어마다 고유한 관용구가 있다.
+irreverent|형용사|불경한, 격식을 깨는|His *irreverent* humor surprised the board.|그의 격식 없는 유머는 이사회를 놀라게 했다.|The ad has an *irreverent* tone.|그 광고는 도발적인 어조를 띤다.|ir(아닌)+reverent(경건한).|스피치|Be careful with *irreverent* jokes at formal events.|공식 행사에서 격식을 깨는 농담은 조심하세요.
+mnemonic|명사|기억을 돕는 장치, 암기법|Use a *mnemonic* to remember the steps.|단계를 외우려면 암기법을 쓰세요.|The acronym is a handy *mnemonic*.|그 약어는 편리한 암기 장치다.|m은 묵음: 니모닉.|스피치|A rhyme makes a good *mnemonic*.|운율은 좋은 기억 장치가 된다.
+obfuscate|동사|(일부러) 흐리다, 모호하게 하다|Don't *obfuscate* the facts with jargon.|전문 용어로 사실을 흐리지 마세요.|The report seems to *obfuscate* the losses.|보고서가 손실을 얼버무리는 것 같다.|명사 obfuscation.|스피치|Politicians often *obfuscate* when pressed.|정치인들은 추궁당하면 자주 말을 흐린다.
+peroration|명사|(연설의) 결론부, 맺음 연설|His *peroration* brought the crowd to its feet.|그의 마무리 연설에 군중이 일어섰다.|Save your strongest line for the *peroration*.|가장 강한 문장은 결론부에 아껴 두세요.|per(끝까지)+oration(연설).|스피치|The *peroration* was short and powerful.|결론부는 짧고 강렬했다.
+rhetoric|명사|수사법, 미사여구|The speech was full of empty *rhetoric*.|그 연설은 빈말로 가득했다.|She studied classical *rhetoric*.|그녀는 고전 수사학을 공부했다.|rhetorical = 수사적인.|스피치|We need action, not *rhetoric*.|필요한 건 미사여구가 아니라 행동이다.
+timbre|명사|음색|His voice has a warm *timbre*.|그의 목소리는 음색이 따뜻하다.|Each instrument has its own *timbre*.|악기마다 고유한 음색이 있다.|발음: 탬버.|스피치|A deep *timbre* sounds calm and confident.|낮은 음색은 차분하고 자신 있게 들린다.
+understatement|명사|절제된 표현, 과소평가|Calling it a success is an *understatement*.|성공이라는 말로는 부족하다.|British humor often relies on *understatement*.|영국식 유머는 절제된 표현에 기대는 경우가 많다.|반대말 overstatement(과장).|스피치|"A bit busy" was an *understatement*.|"좀 바쁘다"는 말은 한참 모자란 표현이었다.
+vehement|형용사|격렬한, 맹렬한|She made a *vehement* objection.|그녀는 격렬하게 반대했다.|The plan met *vehement* opposition.|그 계획은 거센 반대에 부딪혔다.|vehemently = 격렬하게.|스피치|He was *vehement* in his denial.|그는 강하게 부인했다.
+`);
+addSents(`
+meticulous|Her notes were *meticulous*.|그녀의 메모는 아주 꼼꼼했다.
+impeccable|The hotel staff were *impeccable*.|호텔 직원들은 흠잡을 데가 없었다.
+obsolete|Paper tickets are becoming *obsolete*.|종이 티켓은 쓸모없어지고 있다.
+complacent|After two good years, the team grew *complacent*.|좋은 2년을 보낸 뒤 팀이 안주하게 됐다.
+resilient|Local shops proved *resilient* during the crisis.|동네 가게들은 위기 중에 회복력을 보여 주었다.
+exacerbate|Cutting staff would *exacerbate* the delays.|직원을 줄이면 지연이 더 심해질 것이다.
+deteriorate|The roads *deteriorated* over the winter.|겨울 동안 도로가 나빠졌다.
+fluctuate|Demand *fluctuates* with the weather.|수요는 날씨에 따라 오르내린다.
+accumulate|Dust *accumulates* quickly in the warehouse.|창고에는 먼지가 빨리 쌓인다.
+integrate|The app *integrates* with your calendar.|그 앱은 캘린더와 연동된다.
+sustainable|We use *sustainable* packaging.|지속 가능한 포장재를 쓴다.
+inherent|Every investment has *inherent* risks.|모든 투자에는 내재된 위험이 있다.
+diligent|*Diligent* staff get promoted faster.|성실한 직원이 더 빨리 승진한다.
+tenacious|The lawyer was *tenacious* in court.|그 변호사는 법정에서 끈질겼다.
+pervasive|Smartphones are *pervasive* in daily life.|스마트폰은 일상 곳곳에 퍼져 있다.
+superfluous|Remove *superfluous* words from your slides.|슬라이드에서 불필요한 단어를 지우세요.
+disparity|The *disparity* between regions is growing.|지역 간 격차가 커지고 있다.
+catalyst|The crisis was a *catalyst* for reform.|위기가 개혁의 기폭제가 되었다.
+paradigm|Remote work is the new *paradigm*.|원격 근무가 새로운 패러다임이다.
+proliferate|Fake reviews have *proliferated* online.|가짜 후기가 온라인에 급증했다.
+incumbent|The *incumbent* won by a small margin.|현직자가 근소한 차이로 이겼다.
+unprecedented|Sales reached *unprecedented* levels.|매출이 전례 없는 수준에 이르렀다.
+volatile|Oil prices remain *volatile*.|유가는 여전히 변동이 심하다.
+stagnant|Wages have been *stagnant* for years.|임금이 몇 년째 제자리다.
+scalable|We need a *scalable* business model.|확장 가능한 사업 모델이 필요하다.
+ubiquitous|Coffee shops are *ubiquitous* in Seoul.|서울에는 커피숍이 어디에나 있다.
+imperative|Speed is *imperative* in this market.|이 시장에서는 속도가 필수다.
+pivotal|This deal is *pivotal* for our growth.|이 거래는 우리 성장에 아주 중요하다.
+robust|The economy remains *robust*.|경제가 여전히 탄탄하다.
+discretion|The manager has *discretion* over bonuses.|보너스는 매니저 재량이다.
+contingent|Our offer is *contingent* on a background check.|저희 제안은 신원 조회를 조건으로 합니다.
+prudent|A *prudent* investor spreads risk.|신중한 투자자는 위험을 분산한다.
+poignant|The film ends on a *poignant* note.|영화는 가슴 뭉클하게 끝난다.
+cogent|The report offers *cogent* reasons for change.|보고서는 변화를 위한 설득력 있는 이유를 제시한다.
+verbose|Legal documents are often *verbose*.|법률 문서는 흔히 장황하다.
+profound|The internet had a *profound* impact on retail.|인터넷은 소매업에 지대한 영향을 미쳤다.
+provocative|The title is deliberately *provocative*.|제목은 일부러 도발적으로 지었다.
+candor|We appreciate your *candor*.|솔직하게 말씀해 주셔서 감사합니다.
+juxtapose|The ad *juxtaposes* old and new phones.|그 광고는 옛 휴대폰과 새 휴대폰을 나란히 놓는다.
+epitome|This hotel is the *epitome* of luxury.|이 호텔은 고급스러움의 전형이다.
+paradox|It's a *paradox*: more choice, less happiness.|역설입니다. 선택이 많을수록 행복은 줄어듭니다.
+reticent|Investors are *reticent* about the plan.|투자자들은 그 계획에 말을 아낀다.
+empathy|Good managers show *empathy*.|좋은 관리자는 공감을 보여 준다.
+charisma|He lacks *charisma* but is very smart.|그는 카리스마는 없지만 아주 똑똑하다.
+extemporaneous|Her *extemporaneous* remarks were the best part.|그녀의 즉석 발언이 가장 좋았다.
+overarching|The *overarching* theme is change.|전체를 아우르는 주제는 변화입니다.
+salient|The report misses one *salient* fact.|보고서에 핵심적인 사실 하나가 빠져 있다.
+elicit|Open questions *elicit* better answers.|열린 질문이 더 나은 답을 끌어낸다.
+reiterate|The CEO *reiterated* the company's goals.|CEO는 회사 목표를 거듭 밝혔다.
+allude|The speaker *alluded* to past mistakes.|연사는 과거의 실수를 넌지시 언급했다.
+austerity|*Austerity* measures cut public jobs.|긴축 조치로 공공 일자리가 줄었다.
+buoyant|Housing prices remain *buoyant*.|집값이 여전히 강세다.
+conducive|Noise is not *conducive* to focus.|소음은 집중에 도움이 되지 않는다.
+cyclical|Retail sales are *cyclical*.|소매 판매는 주기적으로 변한다.
+disruptive|AI could be *disruptive* to many jobs.|AI는 많은 일자리를 뒤흔들 수 있다.
+entrench|Old habits are deeply *entrenched*.|오랜 습관은 깊이 자리 잡혀 있다.
+exorbitant|Hotels charge *exorbitant* rates during the festival.|축제 기간에 호텔이 터무니없는 요금을 받는다.
+fledgling|The *fledgling* company hired its first engineer.|신생 회사가 첫 엔지니어를 채용했다.
+headwind|Rising rates are a *headwind* for buyers.|금리 상승은 구매자에게 역풍이다.
+hedge|We buy fuel in advance to *hedge* against price rises.|가격 상승에 대비해 연료를 미리 산다.
+impending|Staff were told about the *impending* move.|직원들은 곧 있을 이전에 대해 들었다.
+lackluster|The team gave a *lackluster* performance.|팀은 지지부진한 성과를 냈다.
+mandate|The new CEO has a *mandate* for change.|새 CEO는 변화를 위한 권한을 위임받았다.
+nascent|The *nascent* industry needs support.|막 생겨난 산업에는 지원이 필요하다.
+onerous|The reporting rules are *onerous* for small firms.|보고 규정은 중소기업에 부담스럽다.
+plummet|Profits *plummeted* after the scandal.|스캔들 후 이익이 곤두박질쳤다.
+preempt|We acted early to *preempt* complaints.|불만을 미리 막으려고 일찍 조치했다.
+rampant|Fraud was *rampant* in the industry.|그 업계에는 사기가 만연했다.
+rebound|Tourism is starting to *rebound*.|관광업이 회복하기 시작했다.
+saturate|Cheap phones have *saturated* the market.|저가 휴대폰이 시장을 포화시켰다.
+skyrocket|Demand *skyrocketed* after the ad.|광고 후 수요가 치솟았다.
+sluggish|The website is *sluggish* on old phones.|오래된 휴대폰에서는 웹사이트가 느리다.
+synergy|We expect strong *synergy* between the teams.|두 팀 간에 강한 시너지를 기대한다.
+tangible|The project produced few *tangible* results.|그 프로젝트는 눈에 보이는 성과가 거의 없었다.
+tumultuous|After a *tumultuous* year, the firm recovered.|격동의 한 해를 지나 회사가 회복했다.
+unequivocal|Her answer was an *unequivocal* no.|그녀의 대답은 단호한 거절이었다.
+watershed|The deal was a *watershed* for the brand.|그 거래는 브랜드의 분수령이었다.
+windfall|The lottery *windfall* changed his life.|복권 횡재로 그의 인생이 바뀌었다.
+stringent|Safety checks are *stringent* at the plant.|그 공장의 안전 점검은 엄격하다.
+surmount|The team *surmounted* every challenge.|팀은 모든 난관을 극복했다.
+curtail|Travel budgets were *curtailed*.|출장 예산이 삭감되었다.
+bolster|Good reviews *bolstered* sales.|좋은 후기가 매출을 끌어올렸다.
+aplomb|He answered the hard questions with *aplomb*.|그는 어려운 질문에 침착하게 답했다.
+bombastic|Avoid *bombastic* claims in your pitch.|피치에서 과장된 주장은 피하세요.
+cadence|Slow your *cadence* for key points.|핵심 대목에서는 말의 리듬을 늦추세요.
+colloquial|*Colloquial* English differs from textbook English.|구어체 영어는 교과서 영어와 다르다.
+didactic|Keep the tone friendly, not *didactic*.|어조를 가르치려 들지 말고 친근하게 하세요.
+equivocate|When asked about prices, he *equivocated*.|가격에 대해 묻자 그는 얼버무렸다.
+exhort|Leaders *exhorted* staff to save energy.|리더들은 직원들에게 에너지 절약을 촉구했다.
+galvanize|The award *galvanized* the team.|그 상이 팀에 활기를 불어넣었다.
+hyperbole|Calling it a miracle is *hyperbole*.|그걸 기적이라 부르는 건 과장이다.
+impromptu|We held an *impromptu* meeting in the hallway.|복도에서 즉석 회의를 했다.
+incisive|Her *incisive* comments improved the plan.|그녀의 예리한 의견으로 계획이 나아졌다.
+laconic|His *laconic* reply was "Fine."|그의 짤막한 대답은 "좋아요"였다.
+oratory|The senator was famous for her *oratory*.|그 상원 의원은 웅변술로 유명했다.
+pithy|The ad has a *pithy* slogan.|그 광고에는 간결하고 함축적인 슬로건이 있다.
+platitude|"Work hard" is a *platitude*, not a plan.|"열심히 하자"는 진부한 말이지 계획이 아니다.
+polemic|The book is more *polemic* than research.|그 책은 연구라기보다 논박에 가깝다.
+vernacular|The ad speaks in the *vernacular* of teenagers.|그 광고는 10대들의 말투로 말한다.
+gravitas|The new CEO brings *gravitas* to the role.|새 CEO는 그 자리에 무게감을 더한다.
+`);

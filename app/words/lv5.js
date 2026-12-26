@@ -102,3 +102,157 @@ concur|동사|(의견이) 일치하다, 동의하다|I *concur* with the previou
 verbatim|부사·형용사|말 그대로, 글자 그대로|He repeated the question *verbatim*.|그는 질문을 그대로 되풀이했다.|Don't read your script *verbatim*.|원고를 글자 그대로 읽지 마세요.|verb(말)에서 왔어요.|스피치
 dissent|명사|반대 의견|There was little *dissent* in the meeting.|회의에서 반대 의견은 거의 없었다.|Leaders should welcome *dissent*.|리더는 반대 의견을 환영해야 한다.|dissenting opinion = 반대 의견.|스피치
 `);
+addWords(5, `
+bailout|명사|구제 금융|The government approved a bank *bailout*.|정부가 은행 구제 금융을 승인했다.|The airline asked for a *bailout*.|그 항공사는 구제 금융을 요청했다.|bail out = 곤경에서 구해 내다.|토익|The *bailout* cost taxpayers billions.|구제 금융에 세금 수십억이 들었다.
+bond|명사|채권, 유대|Investors moved money into government *bonds*.|투자자들이 국채로 돈을 옮겼다.|The team has a strong *bond*.|그 팀은 유대가 강하다.|bond yield = 채권 수익률.|토익|*Bond* prices fell as rates rose.|금리가 오르자 채권 가격이 떨어졌다.
+cartel|명사|카르텔, 담합 조직|The oil *cartel* cut production.|석유 카르텔이 생산을 줄였다.|Regulators fined the price *cartel*.|규제 당국이 가격 담합 조직에 벌금을 매겼다.|기업들이 짜고 가격을 정하는 것.|토익|The *cartel* controlled 70% of the market.|그 카르텔이 시장의 70%를 장악했다.
+deregulation|명사|규제 완화|*Deregulation* opened the market to new firms.|규제 완화로 새 기업들이 시장에 들어왔다.|Airline *deregulation* lowered fares.|항공 규제 완화로 요금이 내려갔다.|de(제거)+regulation(규제).|토익|Critics say *deregulation* went too far.|비판자들은 규제 완화가 지나쳤다고 말한다.
+divest|동사|매각하다, 처분하다|The company *divested* its food business.|그 회사는 식품 사업을 매각했다.|The fund will *divest* from oil stocks.|그 펀드는 석유 주식을 처분할 것이다.|명사 divestment.|토익|We plan to *divest* two brands.|브랜드 두 개를 매각할 계획이다.
+embargo|명사|금수 조치, 보도 유예|The country faces a trade *embargo*.|그 나라는 무역 금수 조치를 받고 있다.|The news is under *embargo* until Monday.|그 소식은 월요일까지 보도 유예다.|lift an embargo = 금수를 해제하다.|토익|The *embargo* hurt exports.|금수 조치가 수출에 타격을 주었다.
+escrow|명사|에스크로, 제3자 예치|The deposit is held in *escrow*.|보증금은 제3자에게 예치되어 있다.|Funds are released from *escrow* at closing.|자금은 거래 종결 시 예치에서 풀린다.|in escrow = 예치 중인.|토익|We use an *escrow* service for large orders.|대량 주문에는 에스크로 서비스를 쓴다.
+fiduciary|형용사|수탁자의, 신탁의|Directors have a *fiduciary* duty to shareholders.|이사들은 주주에 대한 수탁 의무가 있다.|The bank acts in a *fiduciary* role.|은행이 수탁자 역할을 한다.|fiduciary duty = 선관 주의 의무.|토익|He breached his *fiduciary* duty.|그는 수탁 의무를 위반했다.
+hostile|형용사|적대적인|The firm faced a *hostile* takeover.|그 회사는 적대적 인수에 직면했다.|The audience was *hostile* at first.|처음에는 청중이 적대적이었다.|hostile takeover = 적대적 인수.|토익|We worked in a *hostile* market.|우리는 녹록지 않은 시장에서 일했다.
+inflation|명사|물가 상승, 인플레이션|*Inflation* reached 4% this year.|올해 물가 상승률이 4%에 이르렀다.|Wages did not keep up with *inflation*.|임금이 물가 상승을 따라가지 못했다.|inflate(부풀리다).|토익|The bank raised rates to fight *inflation*.|중앙은행은 물가를 잡으려고 금리를 올렸다.
+interim|형용사|임시의, 중간의|She was named *interim* CEO.|그녀가 임시 CEO로 임명되었다.|The *interim* report is due in June.|중간 보고서는 6월까지다.|in the interim = 그동안.|토익|An *interim* manager will run the branch.|임시 관리자가 지점을 운영한다.
+jurisdiction|명사|관할권|The case is outside our *jurisdiction*.|그 사건은 우리 관할 밖이다.|Each *jurisdiction* has its own tax rules.|관할 구역마다 세법이 다르다.|juris(법)+diction(말).|토익|Which court has *jurisdiction*?|어느 법원이 관할권을 가지나요?
+litigation|명사|소송|The company wants to avoid *litigation*.|회사는 소송을 피하고 싶어 한다.|*Litigation* can take years.|소송은 몇 년씩 걸릴 수 있다.|litigate(소송하다).|토익|Legal costs from *litigation* hurt profits.|소송 비용이 이익을 깎았다.
+moratorium|명사|일시 중지, 지불 유예|The city put a *moratorium* on new buildings.|시는 신축을 일시 중지시켰다.|Banks offered a loan *moratorium*.|은행들이 대출 상환 유예를 제공했다.|moratorium on ~ = ~의 일시 중지.|토익|The *moratorium* ends next year.|유예 조치는 내년에 끝난다.
+negotiable|형용사|협상 가능한|The salary is *negotiable*.|급여는 협의 가능하다.|The price is not *negotiable*.|가격은 흥정할 수 없다.|negotiate(협상하다)+able.|토익|Start dates are *negotiable*.|입사일은 조정할 수 있다.
+portfolio|명사|포트폴리오, 투자 자산 목록|She manages a large investment *portfolio*.|그녀는 큰 투자 포트폴리오를 운용한다.|Please send your design *portfolio*.|디자인 포트폴리오를 보내 주세요.|product portfolio = 제품군.|토익|We added bonds to our *portfolio*.|투자 자산에 채권을 추가했다.
+quorum|명사|정족수|We cannot vote without a *quorum*.|정족수가 없으면 투표할 수 없다.|The meeting lacked a *quorum*.|회의는 정족수를 채우지 못했다.|발음: 쿼럼.|토익|A *quorum* is half of the members.|정족수는 회원의 절반이다.
+rebate|명사|환급, 할인|Buyers get a 50-dollar *rebate*.|구매자는 50달러를 돌려받는다.|The government offers tax *rebates* for solar panels.|정부는 태양광 패널에 세금 환급을 해 준다.|cash rebate = 현금 환급.|토익|Send the form to claim your *rebate*.|환급을 받으려면 양식을 보내세요.
+receivable|형용사·명사|받을 수 있는, 미수금|Accounts *receivable* grew last quarter.|지난 분기 매출 채권이 늘었다.|We need to collect our *receivables*.|미수금을 회수해야 한다.|accounts receivable = 매출 채권.|토익|*Receivables* are due within 60 days.|미수금은 60일 이내에 받아야 한다.
+remit|동사|송금하다|Please *remit* payment within 30 days.|30일 이내에 대금을 송금해 주세요.|Workers *remit* money to their families.|노동자들은 가족에게 돈을 부친다.|명사 remittance(송금).|토익|Funds were *remitted* by wire transfer.|자금은 전신 송금으로 보내졌다.
+revoke|동사|취소하다, 철회하다|His license was *revoked*.|그의 면허가 취소되었다.|The bank may *revoke* the offer.|은행은 제안을 철회할 수 있다.|명사 revocation.|토익|Access will be *revoked* when you leave.|퇴사하면 접근 권한이 취소된다.
+speculate|동사|추측하다, 투기하다|Analysts *speculate* about a merger.|분석가들은 합병을 추측한다.|He lost money *speculating* on stocks.|그는 주식 투기로 돈을 잃었다.|명사 speculation.|토익|I won't *speculate* on the price.|가격에 대해서는 추측하지 않겠습니다.
+surge|명사·동사|급증, 급증하다|There was a *surge* in online orders.|온라인 주문이 급증했다.|Prices *surged* after the news.|그 소식 후 가격이 치솟았다.|power surge = 전압 급상승.|토익|Demand *surged* during the holidays.|연휴 동안 수요가 급증했다.
+takeover|명사|인수|The *takeover* was approved by regulators.|규제 당국이 인수를 승인했다.|Staff worried about the *takeover*.|직원들은 인수를 걱정했다.|take over = 인수하다, 넘겨받다.|토익|The *takeover* bid failed.|인수 제안은 실패했다.
+threshold|명사|문턱, 기준점|Orders above the *threshold* ship free.|기준 금액 이상 주문은 무료 배송이다.|Sales passed the 1 million *threshold*.|매출이 100만을 넘어섰다.|원래 뜻은 "문지방".|토익|The tax *threshold* was raised.|과세 기준점이 올라갔다.
+trustee|명사|수탁자, 이사|The *trustees* approved the budget.|이사들이 예산을 승인했다.|A bank acts as *trustee* for the fund.|은행이 그 기금의 수탁자다.|board of trustees = 이사회.|토익|She was named a *trustee* of the museum.|그녀는 박물관 이사로 임명되었다.
+valuation|명사|가치 평가|The startup's *valuation* reached 1 billion dollars.|그 스타트업의 기업 가치가 10억 달러에 달했다.|We need an independent *valuation*.|독립적인 가치 평가가 필요하다.|value(가치)+ation.|토익|The *valuation* seems too high.|가치 평가가 너무 높아 보인다.
+volume|명사|양, 거래량, 음량|Sales *volume* rose by 12%.|판매량이 12% 늘었다.|Trading *volume* was low today.|오늘 거래량이 적었다.|turn up the volume = 소리를 키우다.|토익|We offer discounts on high *volume*.|대량 주문에 할인을 제공한다.
+yield|명사·동사|수익률, 산출하다|The bond *yield* rose to 4%.|채권 수익률이 4%로 올랐다.|The project *yielded* good results.|그 프로젝트는 좋은 결과를 냈다.|"양보하다"라는 뜻도 있어요.|토익|Farmers expect a high *yield* this year.|농민들은 올해 수확량이 많을 것으로 본다.
+fraud|명사|사기|The bank detected credit card *fraud*.|은행이 신용카드 사기를 적발했다.|He was charged with *fraud*.|그는 사기 혐의로 기소되었다.|fraudulent = 사기의.|토익|Report suspected *fraud* to security.|사기가 의심되면 보안팀에 신고하세요.
+regulator|명사|규제 기관|*Regulators* approved the new drug.|규제 당국이 신약을 승인했다.|The bank is talking to *regulators*.|은행이 규제 기관과 협의 중이다.|regulate(규제하다)+or.|토익|Financial *regulators* fined the firm.|금융 당국이 그 회사에 벌금을 부과했다.
+default|명사·동사|채무 불이행, 기본값|The company is at risk of *default*.|그 회사는 채무 불이행 위험이 있다.|The country *defaulted* on its debt.|그 나라는 부채를 갚지 못했다.|by default = 기본으로.|토익|The *default* setting is English.|기본 설정은 영어다.
+antithesis|명사|정반대, 대조|Slow service is the *antithesis* of our brand.|느린 서비스는 우리 브랜드와 정반대다.|The speech used *antithesis* for effect.|그 연설은 효과를 위해 대조법을 썼다.|anti(반대)+thesis(주장).|스피치|His style is the *antithesis* of hers.|그의 스타일은 그녀와 정반대다.
+corroborate|동사|확증하다, 뒷받침하다|Two studies *corroborate* our findings.|두 연구가 우리의 결과를 뒷받침한다.|Can anyone *corroborate* his story?|그의 이야기를 확인해 줄 사람이 있나요?|명사 corroboration.|스피치|The data *corroborates* the survey.|데이터가 설문 결과를 확증한다.
+counterpoint|명사|대조되는 것, 반론|Let me offer a *counterpoint*.|반대 관점을 하나 말씀드리겠습니다.|Her calm voice was a *counterpoint* to his anger.|그녀의 차분한 목소리는 그의 분노와 대조를 이뤘다.|음악의 "대위법"에서 왔어요.|스피치|The article presents a useful *counterpoint*.|그 기사는 유용한 반론을 제시한다.
+delineate|동사|명확히 기술하다, 윤곽을 그리다|The contract *delineates* each party's duties.|계약서는 양측의 의무를 명확히 규정한다.|Let me *delineate* the three phases.|세 단계를 명확히 설명하겠습니다.|line(선)을 긋다.|스피치|Roles must be clearly *delineated*.|역할을 분명히 나눠야 한다.
+discern|동사|알아차리다, 분별하다|It is hard to *discern* a pattern in the data.|데이터에서 패턴을 알아보기 어렵다.|Good leaders *discern* what matters.|좋은 리더는 중요한 것을 가려낸다.|형용사 discerning(안목 있는).|스피치|I could *discern* no change.|어떤 변화도 알아챌 수 없었다.
+elucidate|동사|(알기 쉽게) 밝히다|Could you *elucidate* that point?|그 점을 좀 더 밝혀 주시겠어요?|The chart *elucidates* the trend.|차트가 추세를 분명히 보여 준다.|lucid(명료한)와 같은 뿌리.|스피치|Let me *elucidate* with an example.|예를 들어 설명하겠습니다.
+extrapolate|동사|(기존 자료로) 추정하다|We *extrapolated* next year's sales from this data.|이 데이터로 내년 매출을 추정했다.|Don't *extrapolate* from one case.|사례 하나로 일반화하지 마세요.|extra(밖으로)+polate.|스피치|If we *extrapolate*, costs will double.|추정해 보면 비용이 두 배가 된다.
+fervent|형용사|열렬한|She is a *fervent* supporter of the plan.|그녀는 그 계획의 열렬한 지지자다.|He gave a *fervent* speech.|그는 열정적인 연설을 했다.|fervor(열정).|스피치|It is my *fervent* hope that we succeed.|우리가 성공하길 간절히 바랍니다.
+implicit|형용사|암묵적인|There was *implicit* agreement in the room.|장내에는 암묵적인 합의가 있었다.|Trust is *implicit* in this deal.|이 거래에는 신뢰가 깔려 있다.|반대말 explicit.|스피치|The criticism was *implicit*.|비판은 암묵적이었다.
+explicit|형용사|명시적인|Please give *explicit* instructions.|명확한 지시를 주세요.|The contract is *explicit* about deadlines.|계약서는 마감을 명시하고 있다.|explicitly = 명시적으로.|스피치|Make your request *explicit*.|요청을 분명히 말하세요.
+innuendo|명사|빈정거림, 넌지시 하는 비난|The article was full of *innuendo*.|그 기사는 빈정거림으로 가득했다.|Avoid *innuendo* in professional talks.|업무 발표에서는 넌지시 하는 비난을 피하세요.|직접 말하지 않고 암시로 깎아내리는 것.|스피치|He denied the *innuendo*.|그는 그런 암시를 부인했다.
+partisan|형용사|당파적인|The debate became very *partisan*.|토론이 매우 당파적으로 변했다.|Avoid *partisan* language at work.|직장에서는 편 가르는 말을 피하세요.|party(정당)에서 왔어요.|스피치|The vote split along *partisan* lines.|투표가 당파에 따라 갈렸다.
+postulate|동사|상정하다, 가정하다|The theory *postulates* that markets are rational.|그 이론은 시장이 합리적이라고 상정한다.|Let us *postulate* a simple model.|간단한 모델을 가정해 봅시다.|명사로는 "기본 가정".|스피치|Scientists *postulated* a new cause.|과학자들은 새로운 원인을 상정했다.
+tenet|명사|신조, 원칙|Honesty is a core *tenet* of our company.|정직은 우리 회사의 핵심 신조다.|The book explains the basic *tenets* of design.|그 책은 디자인의 기본 원칙을 설명한다.|ten(쥐다): 굳게 지키는 것.|스피치|One *tenet* of good speaking is brevity.|좋은 말하기의 한 원칙은 간결함이다.
+irony|명사|아이러니, 반어|The *irony* is that the safety app crashed.|아이러니하게도 안전 앱이 다운됐다.|She spoke with gentle *irony*.|그녀는 부드러운 반어법으로 말했다.|ironic = 아이러니한.|스피치|The *irony* was not lost on the audience.|청중도 그 아이러니를 알아챘다.
+vindicate|동사|정당성을 입증하다|The results *vindicated* her decision.|결과가 그녀의 결정이 옳았음을 입증했다.|He felt *vindicated* by the report.|그는 그 보고서로 누명을 벗은 기분이었다.|명사 vindication.|스피치|Time will *vindicate* our approach.|시간이 우리 방식이 옳았음을 증명할 것이다.
+cohesive|형용사|응집력 있는, 결속된|We built a *cohesive* team.|결속력 있는 팀을 만들었다.|The report lacks a *cohesive* message.|보고서에 일관된 메시지가 없다.|명사 cohesion.|스피치|Make your slides look *cohesive*.|슬라이드가 통일감 있어 보이게 하세요.
+polarize|동사|양극화하다|The issue has *polarized* the public.|그 문제는 여론을 양극화했다.|Social media can *polarize* opinions.|소셜 미디어는 의견을 양극화할 수 있다.|명사 polarization.|스피치|The proposal *polarized* the board.|그 제안으로 이사회가 둘로 갈렸다.
+`);
+addSents(`
+scrutinize|Regulators *scrutinize* every new drug.|규제 당국은 모든 신약을 면밀히 검토한다.
+discrepancy|There is a *discrepancy* in your expense report.|경비 보고서에 맞지 않는 부분이 있다.
+consolidate|We *consolidated* our debts into one loan.|부채를 하나의 대출로 통합했다.
+procure|The army *procures* equipment through tenders.|군은 입찰로 장비를 조달한다.
+stakeholder|*Stakeholders* were invited to comment.|이해관계자들에게 의견을 요청했다.
+subsidiary|The bank sold its insurance *subsidiary*.|그 은행은 보험 자회사를 매각했다.
+endorse|The union *endorsed* the agreement.|노조는 합의안을 지지했다.
+retain|The company *retained* most of its customers.|회사는 고객 대부분을 유지했다.
+liability|The firm has limited *liability*.|그 회사는 유한 책임 회사다.
+fiscal|*Fiscal* discipline is important.|재정 규율이 중요하다.
+incur|Any costs *incurred* will be reimbursed.|발생한 비용은 모두 환급된다.
+waive|We will *waive* the late fee this time.|이번에는 연체료를 면제해 드리겠습니다.
+leverage|We used our size as *leverage* in talks.|협상에서 회사 규모를 지렛대로 썼다.
+streamline|The app *streamlines* expense reports.|그 앱은 경비 보고를 간소화한다.
+outsource|*Outsourcing* saved us 20% in costs.|외주로 비용을 20% 아꼈다.
+contingency|The budget includes a 10% *contingency*.|예산에는 10% 예비비가 포함되어 있다.
+prerequisite|A visa is a *prerequisite* for the job.|비자는 그 일자리의 필수 조건이다.
+unanimous|Support for the plan was *unanimous*.|계획에 대한 지지는 만장일치였다.
+transparent|We aim to be *transparent* with customers.|고객에게 투명하게 하려고 한다.
+viable|Solar power is now a *viable* option.|태양광은 이제 현실적인 선택지다.
+mitigate|Training can *mitigate* safety risks.|교육으로 안전 위험을 줄일 수 있다.
+audit|The *audit* found no problems.|감사에서 문제가 발견되지 않았다.
+dividend|The board raised the *dividend*.|이사회가 배당금을 올렸다.
+stipulate|The law *stipulates* a minimum wage.|법은 최저 임금을 규정한다.
+jeopardize|A data leak could *jeopardize* our reputation.|정보 유출은 평판을 위태롭게 할 수 있다.
+adjourn|Court was *adjourned* for the day.|법정은 그날 휴정했다.
+tenure|His *tenure* as CEO lasted ten years.|그의 CEO 재임 기간은 10년이었다.
+remuneration|*Remuneration* includes a bonus.|보수에는 보너스가 포함된다.
+attrition|We plan to cut costs through *attrition*.|자연 감소를 통해 비용을 줄일 계획이다.
+benchmark|We *benchmark* our prices against rivals.|경쟁사 가격을 기준으로 가격을 정한다.
+lucrative|The contract proved very *lucrative*.|그 계약은 매우 수익성이 높았다.
+disburse|Payments are *disbursed* every Friday.|지급금은 매주 금요일에 나간다.
+eloquent|The photo is an *eloquent* reminder of the past.|그 사진은 과거를 웅변적으로 보여 준다.
+candid|In a *candid* interview, she admitted mistakes.|솔직한 인터뷰에서 그녀는 실수를 인정했다.
+nuance|He explained the *nuances* of the law.|그는 법의 미묘한 차이를 설명했다.
+pragmatic|Let's be *pragmatic* about the budget.|예산에 대해 현실적으로 생각합시다.
+plausible|It's *plausible* that sales will recover.|매출이 회복될 가능성이 있다.
+succinct|Keep the summary *succinct*.|요약은 간결하게 하세요.
+digress|Let me *digress* for a moment.|잠시 다른 이야기를 하겠습니다.
+resonate|The idea *resonated* with the board.|그 아이디어는 이사회의 공감을 얻었다.
+underscore|The accident *underscores* the need for training.|그 사고는 교육의 필요성을 분명히 보여 준다.
+substantiate|The claims could not be *substantiated*.|그 주장은 입증될 수 없었다.
+premise|The *premise* of the plan is sound.|그 계획의 전제는 타당하다.
+implication|The legal *implications* are serious.|법적 영향이 심각하다.
+consensus|The *consensus* is that prices will fall.|가격이 내려갈 거라는 게 대체적인 의견이다.
+advocate|She *advocates* a four-day work week.|그녀는 주 4일 근무를 옹호한다.
+contend|Critics *contend* that the plan is too costly.|비판자들은 그 계획이 너무 비싸다고 주장한다.
+discourse|The *discourse* around AI is changing.|AI를 둘러싼 담론이 바뀌고 있다.
+cite|The report *cites* several examples.|보고서는 여러 사례를 인용한다.
+paraphrase|*Paraphrase* the question before you answer.|답하기 전에 질문을 바꿔 말해 보세요.
+arbitration|*Arbitration* is faster than going to court.|중재가 법원에 가는 것보다 빠르다.
+collateral|The loan requires no *collateral*.|그 대출은 담보가 필요 없다.
+consortium|The *consortium* won the bid.|그 컨소시엄이 입찰을 따냈다.
+depreciation|Cars lose value through *depreciation*.|자동차는 감가상각으로 가치가 떨어진다.
+diversify|Farmers *diversified* into tourism.|농민들은 관광업으로 사업을 다각화했다.
+equity|Home *equity* rose as prices increased.|집값이 오르자 주택 순자산이 늘었다.
+expenditure|*Expenditure* on research doubled.|연구 지출이 두 배가 됐다.
+forfeit|Late entries will *forfeit* the prize.|늦게 낸 응모작은 상을 받을 수 없다.
+insolvent|Several *insolvent* banks were closed.|지급 불능 은행 몇 곳이 문을 닫았다.
+liquidate|The fund *liquidated* its positions.|그 펀드는 보유 자산을 청산했다.
+monopoly|The state ended the *monopoly* on electricity.|정부가 전력 독점을 끝냈다.
+overhead|*Overhead* includes rent and utilities.|간접비에는 임대료와 공과금이 포함된다.
+projection|*Projections* show slower growth.|전망치는 성장 둔화를 보여 준다.
+ratify|The union voted to *ratify* the contract.|노조는 계약을 비준하기로 투표했다.
+restructure|After the merger, we *restructured* the teams.|합병 후 팀을 재편했다.
+shareholder|*Shareholders* received a dividend.|주주들이 배당금을 받았다.
+turnover|Low pay leads to high *turnover*.|낮은 급여는 높은 이직률로 이어진다.
+underwrite|The bank *underwrote* the loan.|은행이 그 대출을 인수했다.
+conglomerate|The *conglomerate* sold its TV business.|그 대기업은 TV 사업을 매각했다.
+arrears|Payments in *arrears* will be charged interest.|연체된 금액에는 이자가 붙는다.
+bankruptcy|*Bankruptcy* protects firms from creditors for a time.|파산 보호는 한동안 채권자로부터 기업을 보호한다.
+capital|We invested our own *capital*.|자기 자본을 투자했다.
+commodity|Coffee is a traded *commodity*.|커피는 거래되는 원자재다.
+tariff|The *tariff* was cut to 5%.|관세가 5%로 내려갔다.
+subsidy|The *subsidy* ends next year.|보조금은 내년에 끝난다.
+levy|A *levy* on plastic bags reduced waste.|비닐봉지 부담금으로 쓰레기가 줄었다.
+itemize|An *itemized* receipt is required.|항목별 영수증이 필요하다.
+proprietary|We developed a *proprietary* system.|자체 독점 시스템을 개발했다.
+accrue|Unused leave *accrues* to next year.|쓰지 않은 휴가는 다음 해로 이월된다.
+concession|The union won *concessions* on pay.|노조는 임금에서 양보를 얻어 냈다.
+delinquent|*Delinquent* taxes must be paid with interest.|체납 세금은 이자와 함께 내야 한다.
+recession|The *recession* lasted two years.|경기 침체는 2년간 이어졌다.
+ambiguous|The contract wording is *ambiguous*.|계약서 문구가 모호하다.
+caveat|There is one *caveat*: prices may change.|한 가지 단서가 있습니다. 가격은 바뀔 수 있습니다.
+concede|He *conceded* that the plan had flaws.|그는 계획에 결함이 있다는 걸 인정했다.
+conjecture|The report is based on *conjecture*.|그 보고서는 추측에 기반한다.
+connotation|"Cheap" has a negative *connotation*.|"싸구려"는 부정적인 어감이 있다.
+deduce|From the data, we *deduce* a clear trend.|데이터로부터 분명한 추세를 추론합니다.
+dichotomy|She rejected the *dichotomy* of work and fun.|그녀는 일과 재미가 양립 못 한다는 이분법을 거부했다.
+empirical|The theory lacks *empirical* support.|그 이론은 실증적 뒷받침이 부족하다.
+fallacy|This is a common *fallacy* in marketing.|이건 마케팅에서 흔한 오류다.
+impartial|An *impartial* panel reviewed the case.|공정한 심사단이 그 건을 검토했다.
+lucid|Her answer was short and *lucid*.|그녀의 답은 짧고 명료했다.
+mediate|The UN offered to *mediate*.|유엔이 중재를 제안했다.
+rapport|Eye contact builds *rapport*.|눈 맞춤은 친밀감을 쌓는다.
+segue|That's a nice *segue* to our next speaker.|다음 연사로 넘어가기 좋은 연결이네요.
+synthesize|Good analysts *synthesize* complex data.|좋은 분석가는 복잡한 데이터를 종합한다.
+concur|The judges *concurred* with the decision.|심사위원들은 그 결정에 동의했다.
+verbatim|The quote was printed *verbatim*.|인용문은 글자 그대로 실렸다.
+dissent|She voiced *dissent* at the meeting.|그녀는 회의에서 반대 의견을 냈다.
+`);

@@ -102,3 +102,157 @@ gesture|명사|몸짓, 제스처|Use open *gestures* when you speak.|말할 때 
 debate|명사·동사|토론, 토론하다|The *debate* lasted two hours.|토론은 두 시간 동안 이어졌다.|We *debated* the new policy.|새 정책을 놓고 토론했다.|찬반을 나눠 겨루는 토론.|스피치
 quote|동사·명사|인용하다, 인용구|Let me *quote* a famous scientist.|유명한 과학자의 말을 인용하겠습니다.|He opened with a *quote* from Steve Jobs.|그는 스티브 잡스의 인용구로 시작했다.|토익에서는 "견적(을 내다)" 뜻도 있어요.|스피치
 `);
+addWords(3, `
+agreement|명사|합의, 협정|Both sides reached an *agreement*.|양측이 합의에 이르렀다.|Please read the license *agreement*.|사용권 계약서를 읽어 주세요.|동사 agree(동의하다).|토익|The *agreement* runs for three years.|그 협정은 3년간 유효하다.
+terms|명사|(계약) 조건|Please read the *terms* before signing.|서명 전에 조건을 읽어 주세요.|We agreed on the payment *terms*.|지불 조건에 합의했다.|terms and conditions = 약관.|토익|The *terms* of the loan are fair.|대출 조건이 합리적이다.
+asset|명사|자산|Our people are our greatest *asset*.|사람이 우리의 가장 큰 자산이다.|The company sold some *assets*.|회사는 일부 자산을 매각했다.|반대말 liability(부채).|토익|Her experience is a real *asset* to the team.|그녀의 경험은 팀에 큰 자산이다.
+accountant|명사|회계사|Our *accountant* prepares the tax return.|회계사가 세금 신고서를 준비한다.|She works as an *accountant* at a bank.|그녀는 은행에서 회계사로 일한다.|account(회계)+ant.|토익|Ask the *accountant* about the budget.|예산은 회계사에게 물어보세요.
+payroll|명사|급여 명단, 급여 지급|*Payroll* is processed on the 20th.|급여 처리는 20일에 한다.|The company has 200 people on its *payroll*.|그 회사는 직원이 200명이다.|pay(급여)+roll(명부).|토익|Please send timesheets to *payroll*.|근무 시간표를 급여팀에 보내 주세요.
+pension|명사|연금|Employees join the company *pension* plan.|직원들은 회사 연금에 가입한다.|He lives on his *pension*.|그는 연금으로 생활한다.|pension plan = 연금 제도.|토익|The *pension* starts at age 65.|연금은 65세부터 나온다.
+bonus|명사|보너스, 상여금|All staff received a year-end *bonus*.|전 직원이 연말 보너스를 받았다.|The *bonus* depends on performance.|보너스는 실적에 따라 다르다.|signing bonus = 입사 보너스.|토익|As a *bonus*, shipping is free.|덤으로 배송이 무료다.
+raise|명사·동사|임금 인상, 올리다|She asked her manager for a *raise*.|그녀는 매니저에게 임금 인상을 요청했다.|We had to *raise* prices.|가격을 올려야 했다.|raise a question = 질문을 제기하다.|토익|Everyone got a 3% *raise*.|모두 3% 인상을 받았다.
+layoff|명사|정리 해고|The factory announced 200 *layoffs*.|공장은 200명 정리 해고를 발표했다.|We avoided *layoffs* by cutting costs.|비용을 줄여 해고를 피했다.|동사구 lay off(해고하다).|토익|Workers fear more *layoffs*.|노동자들은 추가 해고를 걱정한다.
+applicant|명사|(일자리) 지원자|We received over 300 *applicants*.|지원자가 300명 넘게 왔다.|All *applicants* must take a test.|모든 지원자는 시험을 봐야 한다.|apply(지원하다)+ant.|토익|The best *applicant* will be hired next week.|가장 우수한 지원자가 다음 주에 채용된다.
+resume|명사·동사|이력서, 재개하다|Please send your *resume* by email.|이력서를 이메일로 보내 주세요.|The meeting will *resume* after lunch.|회의는 점심 후에 재개된다.|이력서는 résumé로도 써요.|토익|Keep your *resume* to one page.|이력서는 한 장으로 하세요.
+orientation|명사|예비 교육, 오리엔테이션|New hires attend a one-day *orientation*.|신입 직원은 하루 오리엔테이션에 참석한다.|The *orientation* starts at nine.|예비 교육은 9시에 시작한다.|orient(방향을 잡다)+ation.|토익|*Orientation* covers safety rules.|오리엔테이션에서 안전 규정을 다룬다.
+mentor|명사|멘토, 조언자|Each new employee gets a *mentor*.|신입 직원마다 멘토가 배정된다.|She was my *mentor* for two years.|그녀는 2년 동안 내 멘토였다.|mentoring program = 멘토링 제도.|토익|A good *mentor* can change your career.|좋은 멘토는 경력을 바꿀 수 있다.
+workforce|명사|노동력, 전 직원|We plan to grow our *workforce* by 10%.|전체 인력을 10% 늘릴 계획이다.|Half of our *workforce* works remotely.|직원 절반이 원격 근무를 한다.|work(일)+force(힘).|토익|The *workforce* is getting older.|노동 인구가 고령화되고 있다.
+shortage|명사|부족|There is a *shortage* of nurses.|간호사가 부족하다.|A chip *shortage* slowed production.|반도체 부족으로 생산이 늦어졌다.|short(부족한)+age.|토익|We face a *shortage* of skilled workers.|숙련 인력이 부족하다.
+output|명사|생산량, 산출|Factory *output* rose by 6%.|공장 생산량이 6% 늘었다.|We need to double our *output*.|생산량을 두 배로 늘려야 한다.|반대말 input(투입).|토익|Daily *output* is about 500 units.|하루 생산량은 약 500개다.
+assembly|명사|조립, 집회|The car parts go to the *assembly* line.|자동차 부품은 조립 라인으로 간다.|*Assembly* takes about two hours.|조립에는 두 시간쯤 걸린다.|동사 assemble(조립하다, 모이다).|토익|The *assembly* instructions are inside the box.|조립 설명서는 상자 안에 있다.
+prototype|명사|시제품, 원형|We tested the *prototype* last month.|지난달 시제품을 시험했다.|The *prototype* is ready for review.|시제품을 검토할 준비가 됐다.|proto(최초의)+type(형태).|토익|Users liked the first *prototype*.|사용자들은 첫 시제품을 좋아했다.
+patent|명사|특허|The company holds over 100 *patents*.|그 회사는 특허를 100건 넘게 보유한다.|We applied for a *patent* last year.|작년에 특허를 출원했다.|patent pending = 특허 출원 중.|토익|The *patent* protects our design.|특허가 우리 디자인을 보호한다.
+specification|명사|사양, 명세|Please check the product *specifications*.|제품 사양을 확인해 주세요.|The parts must meet our *specifications*.|부품은 우리 사양을 충족해야 한다.|줄여서 specs.|토익|The *specification* sheet is attached.|사양서를 첨부합니다.
+recall|동사·명사|(결함 제품을) 회수하다, 리콜|The company *recalled* 10,000 cars.|그 회사는 자동차 1만 대를 리콜했다.|The *recall* cost millions of dollars.|리콜에 수백만 달러가 들었다.|"기억해 내다"라는 뜻도 있어요.|토익|Customers were told about the *recall*.|고객들에게 리콜 사실이 통보되었다.
+complaint|명사|불만, 항의|We received a *complaint* about the noise.|소음에 대한 불만이 접수되었다.|Please send *complaints* to customer service.|불만 사항은 고객 서비스로 보내 주세요.|동사 complain(불평하다).|토익|The number of *complaints* fell this year.|올해 불만 건수가 줄었다.
+satisfaction|명사|만족|Customer *satisfaction* is our goal.|고객 만족이 우리의 목표다.|The survey measures job *satisfaction*.|그 조사는 직무 만족도를 측정한다.|satisfied = 만족한.|토익|*Satisfaction* rose to 92%.|만족도가 92%로 올랐다.
+loyalty|명사|충성도, 의리|Our *loyalty* program rewards regular customers.|저희 멤버십 제도는 단골에게 보상합니다.|Brand *loyalty* is hard to build.|브랜드 충성도는 쌓기 어렵다.|loyal(충실한)+ty.|토익|Good service builds customer *loyalty*.|좋은 서비스가 고객 충성도를 만든다.
+campaign|명사|캠페인, (조직적) 활동|The ad *campaign* was a big success.|광고 캠페인은 큰 성공이었다.|We launched a new marketing *campaign*.|새 마케팅 캠페인을 시작했다.|election campaign = 선거 운동.|토익|The *campaign* runs until June.|캠페인은 6월까지 진행된다.
+target|동사·명사|목표로 하다, 대상|The ads *target* young adults.|그 광고는 젊은 성인을 겨냥한다.|We met our sales *target*.|판매 목표를 달성했다.|target market = 표적 시장.|토익|Our *target* is 1,000 new users.|목표는 신규 사용자 1천 명이다.
+segment|명사|부분, (시장의) 계층|This is the fastest-growing market *segment*.|이것이 가장 빠르게 크는 시장 부문이다.|The show has three *segments*.|그 프로그램은 세 부분으로 되어 있다.|segmentation = 시장 세분화.|토익|We focus on the premium *segment*.|우리는 고급 시장층에 집중한다.
+rival|명사|경쟁자|Our main *rival* cut its prices.|주요 경쟁사가 가격을 내렸다.|The two firms are long-time *rivals*.|두 회사는 오랜 경쟁자다.|rivalry = 경쟁 관계.|토익|We must stay ahead of our *rivals*.|경쟁자보다 앞서야 한다.
+stake|명사|지분, 이해관계|The company bought a 20% *stake* in the startup.|그 회사는 스타트업 지분 20%를 샀다.|There is a lot at *stake*.|걸려 있는 것이 많다.|at stake = 위태로운, 걸려 있는.|토익|He sold his *stake* last year.|그는 작년에 지분을 팔았다.
+partnership|명사|제휴, 동업|We formed a *partnership* with a Japanese firm.|일본 기업과 제휴를 맺었다.|The *partnership* has lasted ten years.|그 제휴는 10년째 이어지고 있다.|partner+ship.|토익|This *partnership* will help us grow.|이 제휴가 성장에 도움이 될 것이다.
+franchise|명사|가맹점, 프랜차이즈|He owns three coffee *franchises*.|그는 커피 가맹점 세 곳을 운영한다.|The *franchise* fee is high.|가맹비가 비싸다.|franchisee = 가맹점주.|토익|The brand has over 500 *franchises*.|그 브랜드는 가맹점이 500곳이 넘는다.
+outlet|명사|매장, 판로, 콘센트|The brand opened a new *outlet* downtown.|그 브랜드는 시내에 새 매장을 열었다.|Is there a power *outlet* near the desk?|책상 근처에 콘센트가 있나요?|outlet mall = 할인 매장 단지.|토익|We sell through 200 retail *outlets*.|200곳의 소매점을 통해 판매한다.
+concept|명사|개념|Let me explain the basic *concept*.|기본 개념을 설명하겠습니다.|The *concept* is simple but powerful.|개념은 단순하지만 강력합니다.|conceptual = 개념적인.|스피치|This *concept* is new to many people.|이 개념은 많은 사람에게 생소합니다.
+principle|명사|원칙|Our first *principle* is honesty.|우리의 첫 번째 원칙은 정직입니다.|In *principle*, I agree.|원칙적으로는 동의합니다.|principal(주요한, 교장)과 철자 구별.|스피치|We follow three simple *principles*.|우리는 세 가지 단순한 원칙을 따릅니다.
+aspect|명사|측면|Let's look at every *aspect* of the plan.|계획의 모든 측면을 살펴봅시다.|Cost is only one *aspect*.|비용은 한 가지 측면일 뿐입니다.|a(~로)+spect(보다).|스피치|The most important *aspect* is safety.|가장 중요한 측면은 안전입니다.
+factor|명사|요인|Price is a key *factor* for buyers.|가격은 구매자에게 핵심 요인입니다.|Several *factors* caused the delay.|여러 요인이 지연을 일으켰다.|risk factor = 위험 요인.|스피치|Weather was the main *factor*.|날씨가 주된 요인이었다.
+element|명사|요소, 성분|Trust is an essential *element* of teamwork.|신뢰는 팀워크의 필수 요소입니다.|A good story has three *elements*.|좋은 이야기에는 세 가지 요소가 있다.|elementary = 기초의.|스피치|Humor is a key *element* of her talks.|유머는 그녀 강연의 핵심 요소다.
+issue|명사|문제, 쟁점|The main *issue* is time.|주요 문제는 시간입니다.|Let's discuss this *issue* later.|이 문제는 나중에 논의합시다.|동사로는 "발행하다".|스피치|Safety is a serious *issue*.|안전은 심각한 문제다.
+assumption|명사|가정, 추정|This plan is based on one *assumption*.|이 계획은 한 가지 가정에 기초합니다.|Let's check our *assumptions*.|우리의 가정을 점검해 봅시다.|동사 assume(가정하다).|스피치|That *assumption* turned out wrong.|그 가정은 틀린 것으로 드러났다.
+outcome|명사|(최종) 결과, 성과|We are happy with the *outcome*.|결과에 만족합니다.|The *outcome* of the vote is still unclear.|투표 결과는 아직 불분명하다.|out(밖으로)+come(나오다).|스피치|The best *outcome* is a win for both sides.|가장 좋은 결과는 양쪽 모두의 승리입니다.
+consequence|명사|(나쁜) 결과, 대가|Every choice has *consequences*.|모든 선택에는 결과가 따릅니다.|As a *consequence*, prices rose.|그 결과 가격이 올랐습니다.|as a consequence = 그 결과.|스피치|We must think about the long-term *consequences*.|장기적인 결과를 생각해야 합니다.
+sequence|명사|순서, 연속|Follow the steps in *sequence*.|단계를 순서대로 따르세요.|The slides are in the wrong *sequence*.|슬라이드 순서가 틀렸다.|in sequence = 차례로.|스피치|The *sequence* of events is important.|사건의 순서가 중요합니다.
+primary|형용사|주된, 첫째의|Our *primary* goal is safety.|우리의 주된 목표는 안전입니다.|What is the *primary* reason?|가장 큰 이유가 뭔가요?|primarily = 주로.|스피치|Price was the *primary* concern.|가격이 주된 관심사였다.
+secondary|형용사|부차적인, 2차의|Cost is a *secondary* concern.|비용은 부차적인 문제입니다.|We used *secondary* data from a report.|보고서의 2차 자료를 썼다.|second(둘째)+ary.|스피치|Design is *secondary* to safety.|디자인은 안전보다 덜 중요합니다.
+mutual|형용사|상호의, 서로의|The deal is based on *mutual* trust.|그 거래는 상호 신뢰에 기반합니다.|We have a *mutual* friend.|우리에겐 공통의 친구가 있다.|mutual benefit = 상호 이익.|스피치|This is a *mutual* agreement.|이건 서로 합의한 것입니다.
+critical|형용사|중대한, 비판적인|Timing is *critical* for this project.|이 프로젝트에서는 시기가 결정적입니다.|Be *critical* of your own ideas.|자기 생각을 비판적으로 보세요.|critical thinking = 비판적 사고.|스피치|This is a *critical* moment for us.|지금은 우리에게 중대한 순간입니다.
+neutral|형용사|중립적인|The moderator must stay *neutral*.|사회자는 중립을 지켜야 한다.|Use *neutral* words in the survey.|설문에는 중립적인 단어를 쓰세요.|명사 neutrality.|스피치|She gave a *neutral* answer.|그녀는 중립적인 답을 했다.
+bias|명사|편견, 편향|Try to avoid *bias* in your data.|데이터에 편향이 생기지 않게 하세요.|We all have some *bias*.|우리 모두 어느 정도 편견이 있다.|biased = 편향된.|스피치|The study showed a clear *bias*.|그 연구에는 뚜렷한 편향이 있었다.
+viewpoint|명사|견해, 입장|Let me explain my *viewpoint*.|제 견해를 설명하겠습니다.|We heard many different *viewpoints*.|다양한 견해를 들었다.|view(보다)+point(지점).|스피치|From a customer *viewpoint*, price matters most.|고객 입장에서는 가격이 가장 중요합니다.
+humor|명사|유머|A little *humor* relaxes the audience.|약간의 유머는 청중을 편하게 한다.|She has a great sense of *humor*.|그녀는 유머 감각이 뛰어나다.|sense of humor = 유머 감각.|스피치|Use *humor* carefully in serious talks.|진지한 발표에서는 유머를 조심해서 쓰세요.
+`);
+addSents(`
+acquire|The startup was *acquired* for 50 million dollars.|그 스타트업은 5천만 달러에 인수되었다.
+merger|The *merger* will be completed in June.|합병은 6월에 마무리된다.
+revenue|Online *revenue* now exceeds store sales.|온라인 매출이 이제 매장 매출을 넘는다.
+profit|We expect a small *profit* this year.|올해는 적은 이익을 예상한다.
+expense|Please keep your *expenses* low.|비용을 낮게 유지해 주세요.
+expand|The store *expanded* its opening hours.|그 가게는 영업시간을 늘렸다.
+launch|The *launch* event is next Tuesday.|출시 행사는 다음 주 화요일이다.
+quarter|Profit doubled in the last *quarter*.|지난 분기에 이익이 두 배가 됐다.
+forecast|We *forecast* strong growth next year.|내년에 강한 성장을 예상한다.
+ensure|We check every item to *ensure* quality.|품질을 보장하려고 모든 제품을 검사한다.
+efficient|The new process is far more *efficient*.|새 절차가 훨씬 효율적이다.
+productivity|Short meetings improve *productivity*.|짧은 회의가 생산성을 높인다.
+objective|The *objective* of this survey is clear.|이 설문의 목표는 분명하다.
+facility|The new training *facility* opens in May.|새 교육 시설이 5월에 문을 연다.
+headquarters|The *headquarters* moved to Pangyo.|본사가 판교로 이전했다.
+personnel|*Personnel* changes will be announced Monday.|인사 이동은 월요일에 발표된다.
+recruit|We *recruit* engineers from top schools.|명문대에서 엔지니어를 채용한다.
+evaluate|The panel will *evaluate* each proposal.|심사단이 각 제안서를 평가한다.
+performance|The car's *performance* is excellent.|그 차의 성능은 훌륭하다.
+negotiate|We *negotiated* for three hours.|세 시간 동안 협상했다.
+proposal|The *proposal* was rejected.|그 제안은 거절되었다.
+deposit|Please pay the *deposit* by Friday.|금요일까지 보증금을 내 주세요.
+withdraw|You can *withdraw* up to 500 dollars a day.|하루에 500달러까지 인출할 수 있다.
+outstanding|There are two *outstanding* invoices.|미결제 청구서가 두 건 있다.
+reliable|The bus service is cheap and *reliable*.|버스는 저렴하고 믿을 만하다.
+durable|The case is made of *durable* plastic.|케이스는 튼튼한 플라스틱으로 만들어졌다.
+competitive|She is very *competitive*.|그녀는 승부욕이 아주 강하다.
+consumer|*Consumer* spending rose in December.|12월에 소비 지출이 늘었다.
+demand|The new phone is in high *demand*.|새 휴대폰은 수요가 많다.
+decline|The number of visitors *declined* last year.|작년에 방문객 수가 줄었다.
+temporary|The road closure is *temporary*.|도로 폐쇄는 일시적이다.
+vendor|We are looking for a new software *vendor*.|새 소프트웨어 업체를 찾고 있다.
+persuade|It took weeks to *persuade* the client.|고객을 설득하는 데 몇 주가 걸렸다.
+convince|How can we *convince* customers to switch?|고객이 갈아타도록 어떻게 납득시킬까요?
+engage|Short videos *engage* young viewers.|짧은 영상은 젊은 시청자의 관심을 끈다.
+illustrate|The chart *illustrates* the problem clearly.|그 차트가 문제를 분명히 보여 준다.
+demonstrate|Let me *demonstrate* the new feature.|새 기능을 시연해 보겠습니다.
+perspective|Travel gives you a new *perspective*.|여행은 새로운 시각을 준다.
+evidence|The *evidence* supports our plan.|증거가 우리 계획을 뒷받침한다.
+statistics|These *statistics* come from the government.|이 통계는 정부 자료입니다.
+argument|There are good *arguments* on both sides.|양쪽 모두 타당한 논거가 있다.
+approach|Her *approach* to sales is very personal.|그녀의 영업 방식은 아주 개인적이다.
+address|We must *address* customer complaints quickly.|고객 불만을 빨리 처리해야 한다.
+relevant|Please include only *relevant* data.|관련 있는 데이터만 넣어 주세요.
+essential|Sleep is *essential* for good work.|좋은 성과에는 잠이 필수다.
+significant|We made *significant* progress this year.|올해 상당한 진전을 이뤘습니다.
+effective|Short emails are more *effective*.|짧은 이메일이 더 효과적이다.
+overview|The first slide gives an *overview*.|첫 슬라이드가 개요를 보여 줍니다.
+interrupt|May I *interrupt* for a second?|잠깐 끼어들어도 될까요?
+pause|He *paused* before the big announcement.|그는 중대 발표 전에 잠시 멈췄다.
+accurate|*Accurate* data leads to good decisions.|정확한 데이터가 좋은 결정으로 이어진다.
+adequate|The training was *adequate* but short.|교육은 충분했지만 짧았다.
+alternative|We need an *alternative* supplier.|대체 공급 업체가 필요하다.
+analyze|It took a week to *analyze* the data.|데이터 분석에 일주일이 걸렸다.
+appropriate|Is this the *appropriate* form?|이게 맞는 양식인가요?
+authorize|Who *authorized* this payment?|누가 이 지출을 허가했나요?
+capacity|The new plant will double our *capacity*.|새 공장으로 생산 능력이 두 배가 된다.
+commission|She earns a *commission* on every sale.|그녀는 판매할 때마다 수수료를 받는다.
+component|This *component* is made in Korea.|이 부품은 한국에서 만든다.
+consult|You should *consult* a lawyer.|변호사와 상담하는 게 좋겠다.
+coordinate|Who will *coordinate* the event?|행사 진행은 누가 맡나요?
+distribute|Free samples were *distributed* at the station.|역에서 무료 샘플이 배포되었다.
+enhance|The training *enhanced* our skills.|교육으로 실력이 향상되었다.
+entrepreneur|The *entrepreneur* started three companies.|그 기업가는 회사를 세 개 창업했다.
+exceed|Do not *exceed* the speed limit.|제한 속도를 넘지 마세요.
+executive|The *executive* team meets every Monday.|경영진은 매주 월요일에 모인다.
+finance|She studied *finance* in London.|그녀는 런던에서 재무를 공부했다.
+guarantee|There's no *guarantee* of success.|성공이 보장되지는 않는다.
+income|Most of our *income* comes from ads.|수입 대부분은 광고에서 나온다.
+insurance|Travel *insurance* is included.|여행자 보험이 포함되어 있다.
+investment|The *investment* paid off in two years.|그 투자는 2년 만에 성과를 냈다.
+loan|The *loan* must be repaid in five years.|대출은 5년 안에 갚아야 한다.
+manufacture|We *manufacture* everything in-house.|모든 것을 자체 생산한다.
+retail|*Retail* sales fell in January.|1월에 소매 판매가 줄었다.
+wholesale|We sell *wholesale* to restaurants.|식당에 도매로 판매한다.
+obtain|Where can I *obtain* a visa?|비자는 어디서 받을 수 있나요?
+occupation|Teaching is a rewarding *occupation*.|교직은 보람 있는 직업이다.
+operate|The store *operates* seven days a week.|그 가게는 일주일 내내 영업한다.
+permit|Photos are not *permitted* in the museum.|박물관 안에서는 사진 촬영이 금지되어 있다.
+potential|She has the *potential* to be a leader.|그녀는 리더가 될 잠재력이 있다.
+priority|Customer safety is a *priority*.|고객 안전이 우선이다.
+procedure|The *procedure* takes about an hour.|그 절차는 한 시간쯤 걸린다.
+claim|Their *claim* is not supported by data.|그들의 주장은 데이터로 뒷받침되지 않는다.
+contrast|The two designs *contrast* sharply.|두 디자인은 뚜렷이 대조된다.
+imply|I didn't mean to *imply* that.|그런 뜻으로 말한 게 아니에요.
+indicate|Early results *indicate* success.|초기 결과는 성공을 시사합니다.
+insight|Her talk was full of *insight*.|그녀의 강연은 통찰로 가득했다.
+interpret|There are many ways to *interpret* this.|이건 여러 방식으로 해석할 수 있습니다.
+logical|Your argument is clear and *logical*.|주장이 명확하고 논리적입니다.
+motivate|Clear goals *motivate* people.|분명한 목표는 사람들에게 동기를 준다.
+inspire|We want to *inspire* young leaders.|우리는 젊은 리더들에게 영감을 주고 싶습니다.
+reference|Please include a list of *references*.|참고 문헌 목록을 넣어 주세요.
+remark|She ended with a funny *remark*.|그녀는 재미있는 말로 끝맺었다.
+specific|Please be more *specific*.|좀 더 구체적으로 말씀해 주세요.
+structure|*Structure* your talk in three parts.|발표를 세 부분으로 구성하세요.
+tone|Set a positive *tone* from the start.|처음부터 긍정적인 분위기를 만드세요.
+visual|The *visual* design is clean and simple.|시각 디자인이 깔끔하고 단순하다.
+gesture|A simple *gesture* can show respect.|간단한 몸짓으로 존중을 표현할 수 있다.
+debate|There is a lot of *debate* about this.|이 문제는 논란이 많습니다.
+quote|Can you *quote* a price for 100 units?|100개 가격 견적을 내 주실 수 있나요?
+`);

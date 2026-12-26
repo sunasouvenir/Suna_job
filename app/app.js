@@ -152,11 +152,12 @@ function baseType(c) {
   return t;
 }
 // 문제마다 쓸 예문: 추측은 1번, 처음 학습은 2번, 이후 번갈아
-function sentIdx(c, t) {
+// 예문 고르기: 새 단어는 예문 1로 추측 → 예문 2 → 예문 1, 복습은 예문을 돌아가며
+function sentIdx(c, t, n = 2) {
   if (t === 'guess') return 0;
   if (!c) return 0;
   if (c.st === 'learn') return c.step === 0 ? 1 : 0;
-  return (c.reps + 1) % 2;
+  return (c.reps + 2) % n;
 }
 const QNAME = { guess: '문맥으로 추측하기', meaning: '뜻 고르기', word: '단어 고르기', listen: '듣고 뜻 고르기', cloze: '빈칸 고르기', clozeBare: '문맥만 보고 고르기', listenSent: '문장 듣고 빈칸 고르기', spell: '철자 쓰기', clozeType: '빈칸 쓰기', clozeTypeBare: '문맥만 보고 쓰기', listenType: '문장 듣고 쓰기', speak: '따라 말하기' };
 const CLOZE = ['guess', 'cloze', 'clozeBare', 'listenSent', 'clozeType', 'clozeTypeBare', 'listenType'];
@@ -336,7 +337,7 @@ function home() {
 
   // 오늘의 단어: 배운 단어 중에서 날마다 하나 (없으면 지금 레벨 단어)
   const pool = learned ? Object.keys(S.cards).sort() : W.filter(x => x.lv === (S.level || 1)).map(x => x.w);
-  const tw = byW[pool[Math.floor(sod() / 864e5) % pool.length]];
+  const dn = Math.floor(sod() / 864e5), tw = byW[pool[dn % pool.length]], te = tw.ss[dn % tw.ss.length];
 
   el.innerHTML = `<div class="grid"><div class="side">${main}
       <div class="card"><div class="hd"><h3>기억 현황</h3><span>${learned}/${W.length}</span></div>
@@ -351,12 +352,12 @@ function home() {
         <p class="note">${wsum ? `이번 주 ${wsum}문제 · ${wdays}일 공부했어요` : '이번 주 첫 학습을 시작해 보세요'}</p></div>
       <div class="card deep"><div class="hd"><h3>오늘의 단어</h3><span>${tw.lv}레벨 · ${esc(tw.tag)}</span></div>
         <div class="dw"><div><div class="w">${esc(tw.w)}</div><p>${esc(tw.pos)} · ${esc(tw.ko)}</p></div>${canSpeak() ? `<button class="play" data-say="${esc(tw.w)}" aria-label="${esc(tw.w)} 발음 듣기">${IC.play.replace('<path', '<svg viewBox="0 0 24 24" aria-hidden="true"><path') + '</svg>'}</button>` : ''}</div>
-        <p class="ex">${marked(tw.ss[0])}</p><p class="exk">${esc(tw.ss[0].ko)}</p>
-        ${canSpeak() ? `<button class="spk lt" data-say="${esc(plain(tw.ss[0]))}">${ICON}예문 듣기</button>` : ''}</div>
+        <p class="ex">${marked(te)}</p><p class="exk">${esc(te.ko)}</p>
+        ${canSpeak() ? `<button class="spk lt" data-say="${esc(plain(te))}">${ICON}예문 듣기</button>` : ''}</div>
       <div class="card"><div class="hd"><h3>설정</h3><span>말문을 내 방식대로</span></div>
         <div class="srow">${ic('text')}<div><b>학습 방식</b><span>${S.style === 'sent' ? '새 단어를 예문 빈칸에서 먼저 추측해요' : '뜻과 예문 카드를 먼저 보고 퀴즈로 익혀요'}</span>${seg('style', S.style === 'sent' ? 'sent' : 'card', [['sent', '문장으로'], ['card', '단어 카드로']])}</div></div>
         <div class="srow">${ic('pen')}<div><b>답하는 방식</b><span>${S.pick === 'write' ? '추측할 때만 고르고 나머지는 직접 써요' : S.pick === 'mix' ? '처음엔 고르고, 익숙해지면 써요' : '고르기와 쓰기가 랜덤으로 섞여요'} · 문제마다 바꿀 수 있어요</span>${seg('answer', S.pick, [['random', '랜덤'], ['mix', '단계별'], ['write', '쓰기만']])}</div></div>
-        <div class="srow">${ic('tag')}<div><b>공부할 주제</b><span>${S.topic === '토익' ? '토익 빈출 업무 어휘만 새로 배워요' : S.topic === '스피치' ? '발표·연설·토론 표현만 새로 배워요' : '레벨마다 토익 64개, 스피치 36개를 섞어요'} · 복습은 주제와 상관없이 나와요</span>${seg('topic', S.topic, [['all', '전체'], ['토익', '토익만'], ['스피치', '스피치만']])}</div></div>
+        <div class="srow">${ic('tag')}<div><b>공부할 주제</b><span>${S.topic === '토익' ? '토익 빈출 업무 어휘만 새로 배워요' : S.topic === '스피치' ? '발표·연설·토론 표현만 새로 배워요' : '레벨마다 토익 96개, 스피치 54개를 섞어요'} · 복습은 주제와 상관없이 나와요</span>${seg('topic', S.topic, [['all', '전체'], ['토익', '토익만'], ['스피치', '스피치만']])}</div></div>
         <div class="srow">${ic('flag')}<div><b>하루 새 단어</b><span>목표가 클수록 레벨이 빨리 올라요</span>${seg('goal', S.goal, [5, 10, 15, 20].map(g => [g, g + '개']))}</div></div>
         ${S.level ? `<button class="srow" id="b-place">${ic('gauge')}<div><b>레벨 다시 측정</b><span>10문제 · 지금 ${S.level}레벨 ${esc(lvName(S.level))}</span></div>${ic('chev', 'ic chev')}</button>` : ''}</div>
     </div></div>`;
@@ -433,7 +434,7 @@ function frame(inner) {
 }
 // 글자 칸: 처음 n글자만 보이고 나머지는 밑줄
 const pattern = (w, n) => [...w].map((ch, i) => `<i${i < n ? ' class="on"' : ''}>${i < n ? esc(ch) : ''}</i>`).join('');
-// 단어 카드: 단어·뜻·예문 두 개·팁
+// 단어 카드: 단어·뜻·예문 세 개·팁
 const wordCard = x => `<div class="word">${esc(x.w)}</div>
   <div class="meta">${esc(x.pos)} · ${x.lv}레벨 · ${esc(x.tag)}</div>
   <div class="ko">${esc(x.ko)}</div>
@@ -470,7 +471,7 @@ function step() {
   }
   const c = S.cards[x.w];
   s.type = t; s.seen.add(x.w);
-  const sent = s.sent = x.ss[it.p ? Math.floor(Math.random() * x.ss.length) : sentIdx(c, t)] || x.ss[0];
+  const sent = s.sent = x.ss[it.p ? Math.floor(Math.random() * x.ss.length) : sentIdx(c, t, x.ss.length)] || x.ss[0];
   const sw = TO_TYPE[t] ? `<button class="sw" data-switch="${TO_TYPE[t]}">${PEN}직접 쓰기로</button>`
     : TO_PICK[t] ? `<button class="sw" data-switch="${TO_PICK[t]}">보기에서 고르기</button>` : '';
   const label = `<div class="qhead"><span class="qtype">${QNAME[t]}${t === 'guess' ? ` · 새 단어 ${x.lv}레벨` : ''}${c && c.lapses >= 4 ? ' · 집중 단어' : ''}${it.p ? ' · 오답 연습' : ''}</span>${sw}</div>`;

@@ -102,3 +102,157 @@ verbal|형용사|말의, 언어의|We reached a *verbal* agreement.|구두 합�
 vivid|형용사|생생한|Use *vivid* examples.|생생한 예를 드세요.|She gave a *vivid* description of the market.|그녀는 시장 상황을 생생하게 묘사했다.|vividly = 생생하게.|스피치
 audible|형용사|잘 들리는|Make sure you are *audible* at the back.|뒤쪽에서도 잘 들리는지 확인하세요.|His voice was barely *audible*.|그의 목소리는 거의 들리지 않았다.|audio(소리)와 같은 뿌리. 반대말 inaudible.|스피치
 `);
+addWords(4, `
+accordingly|부사|그에 따라|The plan changed, so we adjusted the budget *accordingly*.|계획이 바뀌어서 예산도 그에 맞게 조정했다.|Please read the rules and act *accordingly*.|규정을 읽고 그에 따라 행동해 주세요.|according(~에 따라)+ly.|토익|Prices will be updated *accordingly*.|가격도 그에 맞춰 갱신된다.
+addendum|명사|부록, 추가 조항|An *addendum* was added to the contract.|계약서에 추가 조항이 붙었다.|Please sign the *addendum* as well.|부록에도 서명해 주세요.|복수형 addenda.|토익|The *addendum* lists the new prices.|추가 조항에 새 가격이 나와 있다.
+adjacent|형용사|인접한|The hotel is *adjacent* to the station.|호텔은 역 바로 옆에 있다.|Parking is in the *adjacent* building.|주차장은 옆 건물에 있다.|adjacent to ~ = ~에 인접한.|토익|We rented the *adjacent* office.|옆 사무실도 빌렸다.
+aggregate|형용사·명사|총계의, 합계|*Aggregate* sales reached 2 million dollars.|총 매출이 200만 달러에 달했다.|The data is shown in *aggregate*.|데이터는 합산해서 표시된다.|in aggregate = 전체로.|토익|*Aggregate* demand fell last year.|작년 총수요가 줄었다.
+amenity|명사|편의 시설|The hotel offers many *amenities*.|그 호텔에는 편의 시설이 많다.|*Amenities* include a pool and a gym.|편의 시설로 수영장과 헬스장이 있다.|주로 복수형 amenities.|토익|Free Wi-Fi is a basic *amenity* now.|무료 와이파이는 이제 기본 편의 시설이다.
+attire|명사|복장|Business *attire* is required.|정장 차림이 필수입니다.|Please wear casual *attire* on Fridays.|금요일에는 편한 복장을 입으세요.|formal attire = 정장.|토익|What is the *attire* for the dinner?|저녁 모임 복장은 어떻게 되나요?
+authentic|형용사|진품의, 진짜의|The restaurant serves *authentic* Thai food.|그 식당은 정통 태국 음식을 낸다.|Is this painting *authentic*?|이 그림이 진품인가요?|명사 authenticity.|토익|Customers want *authentic* reviews.|고객들은 진짜 후기를 원한다.
+compile|동사|모으다, 편집하다|We *compiled* a list of suppliers.|공급 업체 목록을 정리했다.|She *compiles* the monthly sales report.|그녀가 월간 판매 보고서를 작성한다.|명사 compilation.|토익|The data was *compiled* from five sources.|데이터는 다섯 출처에서 모았다.
+comprehensive|형용사|포괄적인|We offer *comprehensive* training.|포괄적인 교육을 제공합니다.|The report is long but *comprehensive*.|보고서가 길지만 빠짐없이 다룬다.|comprehend(이해하다)와 같은 뿌리.|토익|Buy *comprehensive* insurance for the car.|차에 종합 보험을 드세요.
+consignment|명사|위탁 판매, 배송물|The *consignment* arrived damaged.|배송물이 파손된 채 도착했다.|The shop sells goods on *consignment*.|그 가게는 위탁 판매를 한다.|consign(맡기다, 보내다).|토익|A new *consignment* of parts is due Monday.|새 부품 배송분이 월요일에 도착한다.
+courteous|형용사|예의 바른, 정중한|Our staff are always *courteous*.|저희 직원은 항상 친절합니다.|Please be *courteous* to every caller.|모든 전화 고객에게 정중하게 대해 주세요.|명사 courtesy(예의).|토익|The driver was *courteous* and helpful.|기사가 정중하고 친절했다.
+culminate|동사|절정에 이르다, (결국) ~로 끝나다|The project *culminated* in a big launch.|그 프로젝트는 대규모 출시로 마무리되었다.|The week *culminates* in an awards dinner.|그 주는 시상식 만찬으로 막을 내린다.|culminate in ~.|토익|Years of work *culminated* in success.|수년간의 노력이 성공으로 결실을 맺었다.
+deduct|동사|공제하다, 빼다|Tax is *deducted* from your salary.|세금은 급여에서 공제된다.|We *deduct* a fee for late returns.|반납이 늦으면 수수료를 뺀다.|명사 deduction.|토익|The cost will be *deducted* from your deposit.|비용은 보증금에서 차감된다.
+deem|동사|여기다, 간주하다|The plan was *deemed* too risky.|그 계획은 너무 위험하다고 판단되었다.|Do whatever you *deem* necessary.|필요하다고 생각하는 건 뭐든 하세요.|consider의 격식 있는 말.|토익|The product was *deemed* safe.|그 제품은 안전하다고 판정되었다.
+discontinue|동사|중단하다, 단종하다|This model has been *discontinued*.|이 모델은 단종되었다.|We will *discontinue* the service next year.|내년에 그 서비스를 중단한다.|dis(반대)+continue.|토익|The bus route was *discontinued*.|그 버스 노선은 폐지되었다.
+dispose|동사|처리하다, 폐기하다|Please *dispose* of batteries safely.|배터리는 안전하게 버려 주세요.|We *dispose* of old files every year.|매년 오래된 서류를 폐기한다.|dispose of ~. 명사 disposal.|토익|How should we *dispose* of this waste?|이 폐기물은 어떻게 처리해야 하나요?
+endeavor|명사·동사|노력, 노력하다|We wish you success in your future *endeavors*.|앞으로의 일에 성공을 빕니다.|We *endeavor* to reply within a day.|하루 안에 답변하도록 노력합니다.|try의 격식 있는 말.|토익|It was a costly *endeavor*.|비용이 많이 드는 시도였다.
+entitle|동사|자격을 주다|Members are *entitled* to a discount.|회원은 할인을 받을 자격이 있다.|This ticket *entitles* you to free drinks.|이 표가 있으면 음료가 무료다.|be entitled to ~.|토익|Staff are *entitled* to 15 days off.|직원은 15일 휴가를 쓸 수 있다.
+forward|동사|(메일·전화를) 넘겨주다, 회송하다|I'll *forward* your email to the manager.|이메일을 매니저에게 전달할게요.|Please *forward* the invoice to accounting.|청구서를 회계팀에 전달해 주세요.|look forward to = 기대하다.|토익|Calls are *forwarded* to my phone.|전화가 내 휴대폰으로 연결된다.
+gratuity|명사|팁, 봉사료|A 10% *gratuity* is included.|10% 봉사료가 포함되어 있다.|*Gratuity* is not required.|팁은 필수가 아니다.|tip의 격식 있는 말.|토익|The *gratuity* is added to the bill.|봉사료는 계산서에 더해진다.
+inaugural|형용사|첫, 취임의|The *inaugural* meeting is next week.|첫 회의는 다음 주다.|She gave her *inaugural* speech.|그녀는 취임 연설을 했다.|inaugurate(취임시키다, 개시하다).|토익|This is our *inaugural* conference.|이번이 저희 첫 학회입니다.
+inclement|형용사|(날씨가) 궂은, 험한|The event was canceled due to *inclement* weather.|궂은 날씨로 행사가 취소되었다.|In *inclement* weather, the tour moves indoors.|날씨가 나쁘면 투어는 실내로 옮긴다.|inclement weather = 악천후.|토익|Flights may be delayed in *inclement* weather.|악천후에는 항공편이 지연될 수 있다.
+indispensable|형용사|필수적인, 없어서는 안 될|She is *indispensable* to the team.|그녀는 팀에 없어서는 안 될 사람이다.|A laptop is *indispensable* for this job.|이 일에는 노트북이 필수다.|in(아닌)+dispensable(없어도 되는).|토익|Good data is *indispensable*.|좋은 데이터는 꼭 필요하다.
+intermittent|형용사|간헐적인|There will be *intermittent* rain.|간간이 비가 내리겠다.|We had *intermittent* internet problems.|인터넷이 간헐적으로 끊겼다.|intermittently = 간헐적으로.|토익|The noise is *intermittent* but annoying.|소음은 간헐적이지만 거슬린다.
+lavish|형용사|호화로운|They held a *lavish* party.|그들은 호화로운 파티를 열었다.|The hotel has *lavish* rooms.|그 호텔 객실은 호화롭다.|동사로는 "아낌없이 주다".|토익|The CEO avoided *lavish* spending.|CEO는 호화로운 지출을 피했다.
+liaison|명사|연락 담당자, 연락|She is our *liaison* with the client.|그녀가 고객과의 연락 담당자다.|He acts as *liaison* between the two teams.|그는 두 팀 사이의 연락을 맡는다.|발음: 리에이전.|토익|Please contact our press *liaison*.|언론 담당자에게 연락하세요.
+meantime|명사|그동안|In the *meantime*, please fill out this form.|그동안 이 양식을 작성해 주세요.|The repair takes a week. In the *meantime*, use this laptop.|수리에 일주일 걸리니 그동안 이 노트북을 쓰세요.|in the meantime = 그동안.|토익|In the *meantime*, we'll keep you updated.|그동안 계속 소식을 전해 드리겠습니다.
+nominal|형용사|명목상의, 아주 적은|There is a *nominal* fee for parking.|주차비는 아주 조금 받는다.|He is the *nominal* head of the company.|그는 회사의 명목상 대표다.|name(이름)과 같은 뿌리.|토익|We charge a *nominal* amount for shipping.|배송비는 소액만 받습니다.
+oversight|명사|실수, 감독|The error was an *oversight*.|그 오류는 실수였다.|The board provides *oversight* of the budget.|이사회가 예산을 감독한다.|두 뜻이 정반대처럼 보여요: 간과 / 감독.|토익|We apologize for the *oversight*.|실수에 대해 사과드립니다.
+pending|형용사|미결의, 보류 중인|Your application is *pending* review.|지원서는 검토 대기 중입니다.|The decision is still *pending*.|결정이 아직 나지 않았다.|patent pending = 특허 출원 중.|토익|We have three *pending* orders.|대기 중인 주문이 세 건 있다.
+premium|명사·형용사|할증료, 보험료, 고급의|Customers pay a *premium* for fast delivery.|고객은 빠른 배송에 웃돈을 낸다.|The insurance *premium* went up.|보험료가 올랐다.|premium brand = 고급 브랜드.|토익|We sell *premium* coffee beans.|고급 커피 원두를 판매한다.
+surcharge|명사|추가 요금|There is a fuel *surcharge* on all flights.|모든 항공편에 유류 할증료가 붙는다.|A 3% *surcharge* applies to card payments.|카드 결제에는 3% 추가 요금이 붙는다.|sur(위에)+charge(요금).|토익|We removed the delivery *surcharge*.|배송 추가 요금을 없앴다.
+brevity|명사|간결함|*Brevity* is the key to a good email.|간결함이 좋은 이메일의 핵심이다.|For *brevity*, I'll skip the details.|간단히 하려고 세부 사항은 넘어가겠습니다.|brief(짧은)의 명사.|스피치|Audiences appreciate *brevity*.|청중은 간결함을 좋아한다.
+conviction|명사|확신, 신념|She spoke with real *conviction*.|그녀는 확신에 차서 말했다.|It is my *conviction* that we can win.|우리가 이길 수 있다는 것이 제 신념입니다.|법률에서는 "유죄 판결".|스피치|Speak with *conviction*, not volume.|목소리 크기보다 확신으로 말하세요.
+diction|명사|말씨, 발음|Clear *diction* helps the audience follow you.|또렷한 발음은 청중이 따라오게 돕는다.|Her *diction* is very precise.|그녀의 발음은 아주 정확하다.|dict(말하다)에서 왔어요.|스피치|Work on your *diction* before the speech.|연설 전에 발음을 다듬으세요.
+enunciate|동사|또박또박 발음하다|Please *enunciate* each word clearly.|각 단어를 또박또박 발음해 주세요.|He *enunciated* every number slowly.|그는 숫자 하나하나를 천천히 발음했다.|명사 enunciation.|스피치|*Enunciate* names so people remember them.|사람들이 기억하도록 이름을 또렷이 말하세요.
+eulogy|명사|추도사|He gave a moving *eulogy* for his mentor.|그는 멘토를 위한 감동적인 추도사를 했다.|Writing a *eulogy* is never easy.|추도사를 쓰는 건 결코 쉽지 않다.|eu(좋은)+logy(말).|스피치|Her *eulogy* made everyone cry.|그녀의 추도사에 모두가 울었다.
+filler|명사|군말, 채우는 말|Avoid *filler* words like "um" and "uh".|"음", "어" 같은 군말을 피하세요.|Too much *filler* makes you sound unsure.|군말이 많으면 자신 없어 보인다.|filler word = 군말.|스피치|Pauses are better than *fillers*.|군말보다 잠깐의 침묵이 낫다.
+inflection|명사|억양 변화|Use *inflection* to show emphasis.|억양 변화로 강조를 표현하세요.|His voice had no *inflection*.|그의 목소리에는 억양 변화가 없었다.|문법에서는 "어형 변화".|스피치|Rising *inflection* sounds like a question.|올라가는 억양은 질문처럼 들린다.
+keynote|명사|기조연설|She will give the *keynote* at the conference.|그녀가 학회에서 기조연설을 한다.|The *keynote* speech starts at nine.|기조연설은 9시에 시작한다.|keynote speaker = 기조 연설자.|스피치|His *keynote* set the tone for the event.|그의 기조연설이 행사의 분위기를 정했다.
+lectern|명사|강연대, 독서대|He placed his notes on the *lectern*.|그는 메모를 강연대에 올려놓았다.|Step away from the *lectern* to connect with people.|사람들과 교감하려면 강연대에서 떨어지세요.|podium과 비슷하게 써요.|스피치|The *lectern* has a small light.|강연대에 작은 조명이 있다.
+mannerism|명사|버릇, 습관적 몸짓|Watch a video of yourself to spot *mannerisms*.|자기 영상을 보면 버릇을 찾을 수 있다.|Touching your hair is a common *mannerism*.|머리를 만지는 것은 흔한 버릇이다.|manner(방식)+ism.|스피치|Nervous *mannerisms* distract the audience.|긴장한 버릇은 청중의 주의를 흩뜨린다.
+monotone|명사|단조로운 어조|He spoke in a dull *monotone*.|그는 지루하고 단조로운 어조로 말했다.|Avoid a *monotone* by varying your pitch.|목소리 높낮이에 변화를 줘서 단조로움을 피하세요.|mono(하나)+tone(음).|스피치|A *monotone* puts listeners to sleep.|단조로운 말투는 청중을 졸게 한다.
+panel|명사|토론단, 패널|She sat on a *panel* about AI.|그녀는 AI 관련 패널 토론에 참여했다.|The *panel* will take questions.|패널이 질문을 받겠습니다.|panel discussion = 패널 토론.|스피치|The *panel* included three experts.|패널에는 전문가 세 명이 있었다.
+posture|명사|자세|Good *posture* makes you look confident.|좋은 자세는 자신감 있어 보이게 한다.|Check your *posture* before you speak.|말하기 전에 자세를 점검하세요.|stand tall = 똑바로 서다.|스피치|Her *posture* was calm and open.|그녀의 자세는 차분하고 열려 있었다.
+punchline|명사|(농담의) 핵심 구절, 결정적 한마디|He paused before the *punchline*.|그는 결정적인 한마디 전에 잠시 멈췄다.|The *punchline* got a big laugh.|마지막 한마디에 큰 웃음이 터졌다.|punch(한 방)+line(대사).|스피치|End your story with a strong *punchline*.|이야기를 강렬한 한마디로 끝내세요.
+thesis|명사|논지, 학위 논문|State your *thesis* in the first minute.|처음 1분 안에 논지를 밝히세요.|She wrote her *thesis* on marketing.|그녀는 마케팅에 관한 논문을 썼다.|복수형 theses.|스피치|Every slide should support your *thesis*.|모든 슬라이드가 논지를 뒷받침해야 한다.
+toast|명사|건배(사)|Let me propose a *toast* to the team.|팀을 위해 건배를 제안하겠습니다.|He gave a short *toast* at dinner.|그는 저녁 자리에서 짧은 건배사를 했다.|propose a toast = 건배를 제안하다.|스피치|Raise your glasses for a *toast*.|건배를 위해 잔을 들어 주세요.
+tribute|명사|찬사, 헌사|The event was a *tribute* to her work.|그 행사는 그녀의 업적에 대한 헌사였다.|He paid *tribute* to his former boss.|그는 전 상사에게 경의를 표했다.|pay tribute to ~ = ~에게 경의를 표하다.|스피치|The speech ended with a *tribute* to the volunteers.|연설은 자원봉사자들에 대한 찬사로 끝났다.
+wit|명사|재치|Her *wit* kept the audience laughing.|그녀의 재치에 청중이 계속 웃었다.|He answered with quick *wit*.|그는 재치 있게 바로 답했다.|witty = 재치 있는.|스피치|A little *wit* makes a talk memorable.|약간의 재치는 강연을 기억에 남게 한다.
+`);
+addSents(`
+accommodate|We can *accommodate* special diets.|특별 식단도 맞춰 드릴 수 있습니다.
+reimburse|Meals under 30 dollars will be *reimbursed*.|30달러 이하 식비는 환급된다.
+itinerary|Please check your *itinerary* for gate changes.|탑승구 변경이 있는지 일정표를 확인하세요.
+comply|Failure to *comply* may result in a fine.|따르지 않으면 벌금이 부과될 수 있다.
+mandatory|Wearing a helmet is *mandatory* on site.|현장에서는 헬멧 착용이 의무다.
+implement|The changes will be *implemented* gradually.|변경 사항은 점진적으로 시행된다.
+allocate|Seats are *allocated* on a first-come basis.|좌석은 선착순으로 배정된다.
+compensation|Workers asked for better *compensation*.|노동자들은 더 나은 보수를 요구했다.
+incentive|Free shipping is a strong *incentive*.|무료 배송은 강력한 유인책이다.
+amend|The board *amended* the travel policy.|이사회가 출장 규정을 수정했다.
+anticipate|We *anticipate* a busy holiday season.|바쁜 연휴 시즌을 예상한다.
+delegate|Learn to *delegate* small tasks.|작은 일은 맡기는 법을 배우세요.
+expedite|We will *expedite* your refund.|환불을 신속히 처리해 드리겠습니다.
+facilitate|The new road will *facilitate* deliveries.|새 도로로 배송이 쉬워질 것이다.
+oversee|Who will *oversee* the new branch?|새 지점은 누가 총괄하나요?
+postpone|The launch was *postponed* by a month.|출시가 한 달 미뤄졌다.
+proficient|He is *proficient* in three languages.|그는 3개 국어에 능숙하다.
+warranty|The *warranty* does not cover water damage.|보증은 침수 피해를 보장하지 않는다.
+surplus|The city ended the year with a *surplus*.|시는 흑자로 한 해를 마감했다.
+deficit|The trade *deficit* grew last year.|작년에 무역 적자가 커졌다.
+terminate|Either party may *terminate* the agreement.|어느 쪽이든 계약을 해지할 수 있다.
+prospective|*Prospective* employees must pass a test.|입사 예정자는 시험을 통과해야 한다.
+tentative|We agreed on a *tentative* price.|잠정 가격에 합의했다.
+feasible|It is not *feasible* to finish by Friday.|금요일까지 끝내는 건 불가능하다.
+preliminary|*Preliminary* talks went well.|예비 회담이 잘 진행되었다.
+adhere|Staff must *adhere* to the dress code.|직원은 복장 규정을 지켜야 한다.
+inquiry|For *inquiries*, call our help desk.|문의는 고객 센터로 전화하세요.
+complimentary|*Complimentary* parking is available.|무료 주차가 가능하다.
+lease|The *lease* expires in March.|임대 계약은 3월에 만료된다.
+premises|Security cameras cover the *premises*.|보안 카메라가 구내를 감시한다.
+tenant|The building has ten *tenants*.|그 건물에는 세입자가 열 곳이다.
+renewal|*Renewal* is automatic unless you cancel.|해지하지 않으면 자동 갱신된다.
+articulate|It's hard to *articulate* how I feel.|내 기분을 말로 표현하기 어렵다.
+elaborate|He refused to *elaborate*.|그는 자세히 말하기를 거부했다.
+coherent|The team needs a *coherent* strategy.|팀에는 일관된 전략이 필요하다.
+concise|Write a *concise* summary for the board.|이사회용으로 간결한 요약을 쓰세요.
+compelling|The data is *compelling*.|데이터가 설득력 있다.
+rhetorical|He asked a *rhetorical* question to start.|그는 수사적 질문으로 시작했다.
+anecdote|Use one short *anecdote*, not five.|일화는 다섯 개 말고 짧은 것 하나만 쓰세요.
+credible|The plan must be *credible* to investors.|계획은 투자자에게 믿음을 줘야 한다.
+transition|The *transition* to the new system went smoothly.|새 시스템으로의 전환이 순조로웠다.
+captivate|The opening scene *captivates* viewers.|첫 장면이 시청자를 사로잡는다.
+convey|Pictures *convey* ideas faster than words.|그림은 말보다 빠르게 생각을 전한다.
+analogy|The *analogy* made the idea easy to grasp.|그 비유 덕분에 개념을 쉽게 이해했다.
+acknowledge|We *acknowledge* receipt of your letter.|귀하의 편지를 잘 받았습니다.
+assert|The report *asserts* that costs will fall.|보고서는 비용이 줄 것이라고 단언한다.
+refute|She *refuted* every point calmly.|그녀는 모든 주장을 차분히 반박했다.
+objection|If there are no *objections*, we'll proceed.|이의가 없으면 진행하겠습니다.
+spontaneous|The best moments were *spontaneous*.|가장 좋은 순간들은 즉흥적이었다.
+rehearse|The cast *rehearsed* all night.|출연진은 밤새 리허설했다.
+appraisal|The house *appraisal* came in high.|주택 감정가가 높게 나왔다.
+bid|Our *bid* was the lowest.|우리 입찰가가 가장 낮았다.
+broker|The *broker* found us a cheaper policy.|중개인이 더 저렴한 보험을 찾아 주었다.
+clause|The *clause* protects both parties.|그 조항은 양측을 모두 보호한다.
+commence|Boarding will *commence* shortly.|곧 탑승을 시작하겠습니다.
+confidential|Salary details are *confidential*.|급여 세부 사항은 기밀이다.
+consecutive|It rained for three *consecutive* days.|사흘 연속 비가 왔다.
+conform|The building does not *conform* to the code.|그 건물은 건축 법규에 맞지 않는다.
+correspondence|Please address all *correspondence* to Ms. Han.|모든 서신은 한 씨 앞으로 보내 주세요.
+defective|The *defective* parts were sent back.|결함 있는 부품은 반송되었다.
+designate|Please *designate* a contact person.|연락 담당자를 지정해 주세요.
+dispatch|Orders are *dispatched* within 24 hours.|주문은 24시간 안에 발송된다.
+eligible|Only members are *eligible* to vote.|회원만 투표할 자격이 있다.
+enclose|*Enclosed* is a copy of the receipt.|영수증 사본을 동봉합니다.
+equivalent|What is the *equivalent* in dollars?|달러로는 얼마에 해당하나요?
+exempt|Food is *exempt* from sales tax.|식품은 판매세가 면제된다.
+fragile|Pack *fragile* items in bubble wrap.|깨지기 쉬운 물건은 뽁뽁이로 싸세요.
+incorporate|The company was *incorporated* in 2015.|그 회사는 2015년에 법인으로 설립되었다.
+logistics|*Logistics* costs rose sharply.|물류비가 크게 올랐다.
+merchandise|Damaged *merchandise* can be returned.|파손된 상품은 반품할 수 있다.
+obligation|You are under no *obligation* to sign.|서명할 의무는 없습니다.
+patron|*Patrons* are asked to turn off their phones.|관객 여러분은 휴대폰을 꺼 주시기 바랍니다.
+periodic|*Periodic* reviews help catch errors.|정기 검토로 오류를 잡을 수 있다.
+probation|During *probation*, the pay is lower.|수습 기간에는 급여가 더 낮다.
+quota|The factory raised its production *quota*.|공장은 생산 할당량을 올렸다.
+reconcile|Please *reconcile* the receipts with the card statement.|영수증과 카드 명세서를 맞춰 보세요.
+refurbish|The lobby will be *refurbished* in spring.|로비는 봄에 새로 단장된다.
+relocate|We *relocated* the warehouse to save costs.|비용을 줄이려고 창고를 옮겼다.
+respectively|The two hotels charge 100 and 150 dollars *respectively*.|두 호텔은 각각 100달러, 150달러를 받는다.
+solicit|The charity *solicits* donations online.|그 자선 단체는 온라인으로 기부를 받는다.
+subsequent|*Subsequent* tests showed no problems.|이후 시험에서는 문제가 없었다.
+supplement|Vitamins *supplement* a healthy diet.|비타민은 건강한 식단을 보충한다.
+counterargument|She answered the *counterargument* with data.|그녀는 반대 논증에 데이터로 답했다.
+deliberate|The delay was not *deliberate*.|지연은 의도적인 것이 아니었다.
+emphatic|The vote was an *emphatic* yes.|투표 결과는 압도적인 찬성이었다.
+enumerate|The report *enumerates* ten risks.|보고서는 위험 열 가지를 열거한다.
+hypothetical|Let's look at a *hypothetical* customer.|가상의 고객을 한 명 살펴봅시다.
+inference|We can make an *inference* from the trend.|추세로부터 추론할 수 있습니다.
+intonation|Korean and English *intonation* are very different.|한국어와 영어의 억양은 아주 다르다.
+metaphor|"Time is money" is a common *metaphor*.|"시간은 돈이다"는 흔한 은유다.
+moderator|The *moderator* kept the debate on time.|사회자가 토론 시간을 지켰다.
+narrative|The company changed its brand *narrative*.|회사는 브랜드 이야기를 바꿨다.
+pitch|We have five minutes to *pitch* our idea.|아이디어를 홍보할 시간이 5분 있다.
+podium|She stood at the *podium* and smiled.|그녀는 연단에 서서 미소 지었다.
+rebuttal|His *rebuttal* used the same data.|그의 반박은 같은 데이터를 썼다.
+recap|Let's *recap* before we move on.|넘어가기 전에 요점을 정리합시다.
+tangent|His talk was full of *tangents*.|그의 강연은 딴 이야기투성이였다.
+verbal|Give *verbal* praise right away.|칭찬은 바로 말로 해 주세요.
+vivid|I have a *vivid* memory of that day.|그날이 생생하게 기억난다.
+audible|There was an *audible* sigh from the crowd.|청중에게서 들릴 만한 한숨이 나왔다.
+`);

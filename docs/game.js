@@ -962,7 +962,7 @@ function hostView(s,t){
  $('inQR').hidden=testMode||s.phase!=='play'
  if(s.phase==='wait'||s.phase==='count'||s.phase==='intro'){
   panelTo('lobby')
-  $('linkin').hidden=!connected;$('qr').hidden=testMode||!connected;$('invite').hidden=!connected
+  $('linkin').hidden=!testMode||!connected;$('qr').hidden=testMode||!connected;$('invite').hidden=!connected
   buttonText($('roomTitle'),!connected?'연결 중…':s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':'친구들을 기다려요')
   buttonText($('count'),'입장 '+list.length+' / 30　준비 '+list.filter(p=>p.ready).length+'명')
   let yes=list.filter(p=>p.ready).length,late=list.length-yes

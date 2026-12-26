@@ -12,3 +12,5 @@
 #cover .start:hover{background:#fff6e2}#cover .start:active{opacity:.8}#cover .start:focus-visible{outline:3px solid #e88a63;outline-offset:4px}
 @media(max-width:640px){#cover{background:linear-gradient(0deg,#1b2b30fa 34%,#25413f40),#16262b url(title.jpg) 62% center/cover;align-items:flex-end}}
 @media(max-height:420px){#cover p{margin:.5em 0 .8em;line-height:1.5}#cover .start{min-height:48px}#cover h1{font-size:min(17vw,34dvh)}}
+/* 태블릿에서 누를 때 화면이 파랗게 표시되거나 글자가 선택되지 않게 합니다 */
+*{-webkit-tap-highlight-color:transparent}html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}canvas,img,button,a,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}canvas{outline:0}input{-webkit-user-select:text;user-select:text}

@@ -58,3 +58,5 @@ body{background:#16262b}
 #film.film p{bottom:45vh;width:max-content;max-width:90vw;margin:auto;padding:14px 28px;border-radius:14px;background:#1b2b30e6}
 #film button{display:none;position:absolute;right:max(1.4vw,12px);top:max(1.8vh,12px);min-height:46px;padding:10px 20px;border:1.5px solid var(--edge);border-radius:12px;background:#1b2b30d9;color:var(--paper);font-weight:700;font-size:18px;cursor:pointer}#film.film button:not([hidden]){display:block}
 @media(prefers-reduced-motion:reduce){#film.go b{animation:none}}
+/* 태블릿에서 누를 때 화면이 파랗게 표시되거나 글자가 선택되지 않게 합니다 */
+*{-webkit-tap-highlight-color:transparent}html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}canvas,img,button,a,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}canvas{outline:0}input{-webkit-user-select:text;user-select:text}

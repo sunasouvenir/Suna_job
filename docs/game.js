@@ -159,7 +159,9 @@ function enterDesk(){tabletMode=true;document.body.classList.add('desk');G.last=
 function leaveDesk(){stop();tabletMode=false;document.body.classList.add('desk');dress=true;sync();play.textContent='태블릿으로 돌아가기';if(G.finished){newRound();play.textContent='태블릿 시작'}}
 function pauseGame(){if(network){if(studentMode&&active>=0){input(-1);stop()}return}if(film)return;if(tabletMode&&!G.waiting&&!G.finished){step(clock());stop();G.pause=true}}
 window.addEventListener('blur',pauseGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()})
-cv.oncontextmenu=e=>e.preventDefault()
+// 꾹 눌러도 브라우저의 선택 표시, 돋보기, 메뉴가 나오지 않게 합니다. 별명 칸은 그대로 둡니다
+for(let k of ['contextmenu','selectstart','dragstart'])document.addEventListener(k,e=>{if(e.target.closest?.('input,a')&&k!=='dragstart')return;e.preventDefault()})
+for(let k of ['touchstart','touchmove'])cv.addEventListener(k,e=>{if(e.cancelable&&tabletMode&&!(studentMode&&mode))e.preventDefault()},{passive:false}) // 캐릭터 고르기는 클릭을 쓰므로 막지 않습니다
 cv.onpointerdown=e=>{
 if(studentMode&&mode)return
 let desk=tabletMode&&!bigScreen&&!film&&!G.pause&&!G.finished&&!G.view&&!G.waiting

@@ -139,10 +139,10 @@ function itemHud(g){
  if(g.toast){let u=now-g.toast.at;if(u<2){let a=Math.min(1,u/.15,(2-u)/.3);c.save();c.globalAlpha=a;c.font=F(700,27);let w=c.measureText(g.toast.s).width+54;panel(800-w/2,342+10*(1-a),w,58,15,PAPER);T(g.toast.s,800,372+10*(1-a),27,{fill:INK});c.restore()}}
 }
 // 교실 모니터: 날아가는 아이템과 맞은 친구 머리 위 표시
-let shotHeard=0
+
 function shotsHud(shots,pupils,t){
  for(let p of pupils){let h=p.hit,s=seatAt.get(p.id);if(!h||!s||t<h.at||t>h.end)continue;let [x,y,k]=s;c.save();c.translate(x,y-150*k);c.scale(k,k);c.globalAlpha=Math.min(1,(h.end-t)/.4);if(h.k===1)for(let i=0;i<5;i++)puff(-44+22*i,20+9*S(t*2+i),44,.55);else if(h.k===2)for(let i=0;i<3;i++)splat(-34+34*i,16+12*(i%2),22,paints[i],i+2);else for(let i=0;i<3;i++)plane(64*Math.cos(t*2.6+i*2.1),14+16*S(t*2.6+i*2.1),.42,0,S(t*2.6+i*2.1)>0?-1:1);itemIcon(h.k,0,-22+4*S(t*5),.8);c.restore()}
- for(let s of shots){let u=(t-s.at)/.8,a=seatAt.get(s.from),b=seatAt.get(s.to);if(u<0||u>=1||!a||!b)continue;if(s.at>shotHeard||s.at<shotHeard-20){shotHeard=s.at;chime(1.7)}
+ for(let s of shots){let u=(t-s.at)/.8,a=seatAt.get(s.from),b=seatAt.get(s.to);if(u<0||u>=1||!a||!b)continue;
   let x=a[0]+(b[0]-a[0])*u,A=a[1]-90*a[2],B=b[1]-110*b[2],y=A+(B-A)*u-190*S(Math.PI*u);for(let i=1;i<6;i++){let v=Math.max(0,u-i*.035);oval(a[0]+(b[0]-a[0])*v,A+(B-A)*v-190*S(Math.PI*v),9-i*1.4,9-i*1.4,`rgba(255,248,220,${.6-i*.1})`)}
   c.save();c.translate(x,y);if(s.k<3)c.rotate(u*7);itemIcon(s.k,0,0,1.25);c.restore()}
 }

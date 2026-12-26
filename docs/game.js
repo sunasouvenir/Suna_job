@@ -87,7 +87,7 @@ let rollTo=5,rollNow=5,lastTick=0
 const loopIndex=x=>(x%11+11)%11
 const distSeat=x=>((x+16.5)%11+11)%11-5.5
 const seatX=d=>800+d*129+82*Math.max(-1,Math.min(1,d))
-function selectPet(i){chime(1.3);selected=i;rollTo+=distSeat(lineup.indexOf(i)-rollTo);if(studentMode)choose();else sync()}
+function selectPet(i){sound('pick');selected=i;rollTo+=distSeat(lineup.indexOf(i)-rollTo);if(studentMode)choose();else sync()}
 function closetScene(t){
  let dt=Math.min(.1,Math.max(0,t-lastTick));lastTick=t
  rollNow+=(rollTo-rollNow)*(1-Math.exp(-11*dt))
@@ -546,12 +546,8 @@ function monitor(t){
  }
  classroom(m,t,pupils,25,0)
 }
-let lastLook=false
 const seatAt=new Map()
 function classroom(m,t,pupils,total,queued){
- if(m.watch&&!lastLook)chime(m.rushAt>=0?1.1:.85)
- if(m.rushAt>=0&&!m.pause)heartbeat(t)
- lastLook=m.watch
 let u=t-m.since,f=t-m.fake,half=!m.watch&&(m.next-t<.19||f>=0&&f<.48)
 let num=pupils.filter(p=>p.until).length,held2=[]
  c.drawImage(pics[12],0,0,1600,900)
@@ -976,7 +972,7 @@ function hostView(s,t){
  }
  if(s.phase==='rank'){
   panelTo('results');let people=s.rank.map(id=>s.players.find(p=>p.id===id))
-  if(lastPhase!=='rank'){chime(1.15);
+  if(lastPhase!=='rank'){
    $('winner').textContent=people[0].name+' 1등!　우리 반 순위'
    $('ranking').replaceChildren(...people.map((p,j)=>{let el=document.createElement('div');el.textContent=(j+1)+'등　'+p.name+'　'+Math.floor(p.pr.reduce((a,b)=>a+b,0)*100/6)+'%　'+p.points+'점';return el}))
   }
@@ -1027,16 +1023,11 @@ window.addEventListener('pagehide',()=>{if(studentMode&&joined)send('leave')})
 window.addEventListener('pageshow',e=>{if(e.persisted&&studentMode&&profile)announce()})
 if(host)setInterval(()=>{if(document.hidden&&game)networkFrame(clock())},100)
 
-const snd=new Audio(cueFile)
-let soundOn=false
-function chime(rate=1){if(!soundOn)return;snd.volume=.22;snd.playbackRate=rate;snd.currentTime=0;snd.play().catch(()=>{})}
-// 집중 감시 시간에는 심장 소리가 납니다. 파일 없이 직접 만듭니다
-let beatCtx,lastBeat=-1
-function heartbeat(t){let n=Math.floor(t/.85);if(!soundOn||n===lastBeat)return;lastBeat=n;beatCtx??=new AudioContext();for(let d of [0,.17]){let a=beatCtx.currentTime+.02+d,o=beatCtx.createOscillator(),v=beatCtx.createGain();o.frequency.setValueAtTime(95,a);o.frequency.exponentialRampToValueAtTime(42,a+.13);v.gain.setValueAtTime(d?.22:.34,a);v.gain.exponentialRampToValueAtTime(.001,a+.16);o.connect(v).connect(beatCtx.destination);o.start(a);o.stop(a+.18)}}
 let audioButton=document.createElement('button')
 audioButton.id='snd'
-audioButton.textContent='소리 켜기'
-audioButton.onclick=()=>{soundOn=!soundOn;audioButton.textContent=soundOn?'소리 끄기':'소리 켜기';if(soundOn)chime();else snd.pause()}
+soundOn=host // 선생님 화면은 처음부터 켜져 있고, 첫 클릭 뒤부터 소리가 납니다
+audioButton.textContent=soundOn?'소리 끄기':'소리 켜기'
+audioButton.onclick=()=>{soundOn=!soundOn;audioButton.textContent=soundOn?'소리 끄기':'소리 켜기';if(soundOn){wakeAudio();heard={}}else audio?.ctx.suspend()}
 if(bigScreen||solo)document.body.appendChild(audioButton);if(solo)audioButton.className='top'
 newRound();play.onclick=enterDesk;enterDesk()
 if(bigScreen)document.title='쉿! 선생님 몰래! · 모의 교실 시안 2'

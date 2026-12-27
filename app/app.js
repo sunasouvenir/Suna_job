@@ -38,11 +38,74 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
   clearTimeout(timer); timer = setTimeout(push, 800);
 }
+let remoteS = null, pendingS = null, lastAt = 0;
+// 다른 폰의 기록과 합치기: 단어마다 더 최근에 공부한 쪽을 쓰고, 아무것도 버리지 않아요
+function mergeState(a, b) {
+  if (!b) return a; if (!a) return b;
+  const nw = (a.at || 0) >= (b.at || 0) ? a : b, od = nw === a ? b : a;
+  const out = JSON.parse(JSON.stringify(nw)), O = JSON.parse(JSON.stringify(od));
+  const lt = c => c ? (c.last || c.seen || 0) : -1;
+  out.cards = out.cards || {}; out.wrong = out.wrong || {};
+  for (const w of new Set([...Object.keys(O.cards || {}), ...Object.keys(O.wrong || {})])) {
+    if (lt((O.cards || {})[w]) > lt(out.cards[w])) {
+      if (O.cards[w]) out.cards[w] = O.cards[w];
+      if ((O.wrong || {})[w]) out.wrong[w] = O.wrong[w]; else delete out.wrong[w];
+    } else if (!out.cards[w] && (O.wrong || {})[w] && !out.wrong[w]) out.wrong[w] = O.wrong[w];
+  }
+  out.days = out.days || {};
+  for (const [d, r] of Object.entries(O.days || {})) {
+    if (!out.days[d]) { out.days[d] = r; continue; }
+    for (const [k, v] of Object.entries(r)) if (typeof v === 'number') out.days[d][k] = Math.max(out.days[d][k] || 0, v);
+  }
+  out.xp = Math.max(out.xp || 0, O.xp || 0); out.level = Math.max(out.level || 0, O.level || 0);
+  if ((O.lastDay || '') > (out.lastDay || '')) { out.lastDay = O.lastDay; out.streak = O.streak; }
+  else if (O.lastDay === out.lastDay) out.streak = Math.max(out.streak || 0, O.streak || 0);
+  const X = out.px = out.px || {}, Y = O.px || {};
+  X.g = Object.assign({}, Y.g || {}, X.g || {}); X.gs = Math.max(X.gs || 0, Y.gs || 0);
+  X.r = X.r || {}; for (const [k, v] of Object.entries(Y.r || {})) if (!X.r[k] || (v.at || 0) > (X.r[k].at || 0)) X.r[k] = v;
+  for (const k of ['lh', 'sh', 'gh']) { const m = new Map(); for (const h of [...(Y[k] || []), ...(X[k] || [])]) m.set(h.at, h); X[k] = [...m.values()].sort((p, q) => p.at - q.at).slice(-30); }
+  const ga = X.gm || {}, gb = Y.gm || {};
+  X.gm = { mb: Math.min(ga.mb || 1e9, gb.mb || 1e9) < 1e9 ? Math.min(ga.mb || 1e9, gb.mb || 1e9) : undefined, sb: Math.max(ga.sb || 0, gb.sb || 0), sc: Math.max(ga.sc || 0, gb.sc || 0), n: Math.max(ga.n || 0, gb.n || 0) };
+  out.at = Math.max(a.at || 0, b.at || 0);
+  return out;
+}
+const busy = () => !!(sess || pt || dr);
+// 어느 폰이 쓴 기록인지 구분하고, 내용이 실제로 달라졌는지 비교해요(서로 계속 저장하는 일을 막아요)
+const devId = Math.random().toString(36).slice(2);
+let ready = false;
+const fp = x => JSON.stringify([Object.keys(x.cards || {}).sort().map(w => [w, x.cards[w].last || x.cards[w].seen || 0, x.cards[w].reps]), Object.keys(x.wrong || {}).sort(), x.xp || 0, x.level || 0, Object.keys((x.px || {}).g || {}).length, Object.keys((x.px || {}).r || {}).length]);
+// 다른 폰에서 저장한 기록이 오면: 공부 중이면 끝난 뒤에, 아니면 바로 합쳐요
+function takeRemote(r) {
+  if (!r || (r.by === devId && r.at === lastAt)) return;
+  let j; try { j = JSON.parse(r.s); } catch (e) { return; }
+  if (!j || j.v !== 1) return;
+  remoteS = j;
+  const m = mergeState(S, j);
+  if (fp(m) !== fp(S)) { pendingS = j; flushRemote(); }
+  else if (fp(m) !== fp(j)) push();
+}
+function flushRemote() {
+  if (!pendingS || busy()) return;
+  const before = Object.keys(S.cards).length;
+  S = Object.assign(fresh(), mergeState(S, pendingS)); pendingS = null; fixPick();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  const got = Object.keys(S.cards).length - before;
+  setSync(got > 0 ? `다른 기기 기록을 합쳤어요 (+${got}단어)` : '다른 기기와 맞췄어요');
+  render();
+  if (fp(S) !== fp(remoteS || {})) push();
+}
+// 서버의 최신 기록을 한 번이라도 받은 뒤에만 저장해요(오래된 기록으로 덮어쓰지 않게)
+function onFresh(sn) {
+  if (sn.metadata && sn.metadata.fromCache) return;
+  const first = !ready; ready = true;
+  if (sn.exists) takeRemote(sn.data());
+  if (first && S.at && (!remoteS || fp(mergeState(S, remoteS)) !== fp(remoteS))) push();
+}
 async function push() {
-  if (!docRef) return;
+  if (!docRef || !ready) return;
   if (saving) { again = true; return; }
   saving = true;
-  try { await docRef.set({ s: JSON.stringify(S), at: S.at }); setSync('계정에 저장됨'); }
+  try { const m = mergeState(S, remoteS); lastAt = m.at; await docRef.set({ s: JSON.stringify(m), at: m.at, by: devId }); remoteS = m; setSync('계정에 저장됨 · 다른 폰과 이어져요'); }
   catch (e) { setSync('계정 저장 실패 · 이 기기에는 저장됨'); }
   saving = false;
   if (again) { again = false; push(); }
@@ -241,7 +304,7 @@ function show(v) {
   scrollTo(0, 0);
 }
 function go(t) { tab = t; sess = null; pt = null; dr = null; clearInterval(dtick); show(t); render(); }
-function render() { if (tab === 'home') home(); else if (tab === 'wrong') wrongView(); else if (tab === 'list') listView(); else if (tab === 'drill') drillView(); }
+function render() { if (pendingS && !busy()) return flushRemote(); if (tab === 'home') home(); else if (tab === 'wrong') wrongView(); else if (tab === 'list') listView(); else if (tab === 'drill') drillView(); }
 let tt = 0;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(() => el.classList.add('hide'), 3200); }
 
@@ -1254,15 +1317,15 @@ if (window.claude && claude.use) {
       const ref = d.doc('data/users/' + id + '/progress');
       let to; const snap = await Promise.race([ref.get(), new Promise((_, r) => { to = setTimeout(() => r(new Error('timeout')), 10000); })]);
       clearTimeout(to);
-      const remote = snap.exists ? snap.data() : null;
-      if (remote && remote.at > (S.at || 0)) {
-        const j = JSON.parse(remote.s);
-        if (j && j.v === 1) { S = Object.assign(fresh(), j); fixPick(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!sess && !pt) render(); }
-      }
-      docRef = ref; setSync('계정에 저장됨');
-      const cached = snap.metadata && snap.metadata.fromCache;
-      if (!cached && S.at && (!remote || S.at > remote.at)) push();
-    } catch (e) { setSync('이 기기에 저장 중'); }
+      docRef = ref; setSync('계정에 저장됨 · 다른 폰과 이어져요');
+      onFresh(snap);
+      // 다른 폰에서 공부하면 바로 받아요. 앱 화면으로 돌아왔을 때도 한 번 더 확인해요
+      ref.onSnapshot(onFresh, () => {});
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') { clearTimeout(timer); push(); return; }
+        ref.get().then(onFresh).catch(() => {});
+      });
+    } catch (e) { setSync('이 기기에만 저장 중'); }
   })();
 }
 }

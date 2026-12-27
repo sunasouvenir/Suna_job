@@ -298,3 +298,15 @@ th{font-size:13px;font-weight:500;color:var(--sub)}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.tile,.tile.bad,.q.game .opt.bad{animation:none;transition:none}}
 @media (max-width:420px){.tile{font-size:16px;padding:10px 8px}.tile.kr{font-size:14px}.gword{font-size:34px}}
+
+/* ── 가로로 눕힌 폰처럼 화면 높이가 낮을 때: 위쪽 여백을 줄여 문제가 한눈에 들어오게 */
+@media (max-height:500px) and (orientation:landscape){
+  header .wrap{padding-block:6px}
+  .top{margin-bottom:8px}
+  .q{padding:16px 22px;border-radius:22px}
+  .tile{min-height:44px;padding:8px 10px}
+  .mgrid>div{gap:6px}
+  .gword{font-size:32px;margin:4px 0 12px}
+  .opt{min-height:48px;padding:10px 16px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}

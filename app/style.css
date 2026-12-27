@@ -310,3 +310,6 @@ th{font-size:13px;font-weight:500;color:var(--sub)}
   .opt{min-height:48px;padding:10px 16px}
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
+
+/* ── 기록 옮기기 */
+.xcode{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical;word-break:break-all}

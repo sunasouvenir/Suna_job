@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+// 웹앱(../../app)을 그대로 앱 안에 담아요. 개발용 스크린샷(png)은 빼요.
+def webDir = layout.buildDirectory.dir('web')
+tasks.register('copyWeb', Sync) {
+    from(rootProject.file('../app')) { exclude '**/*.png' }
+    into webDir.map { it.dir('www') }
+}
+
+android {
+    namespace 'kr.malmun.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'kr.malmun.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    // 서명 키는 저장소에 넣지 않아요. keystore.properties(git 제외)가 있으면 그 키로 서명해요.
+    def kp = rootProject.file('keystore.properties')
+    def kprops = new Properties()
+    if (kp.exists()) kp.withInputStream { kprops.load(it) }
+    signingConfigs {
+        if (kp.exists()) {
+            malmun {
+                storeFile rootProject.file(kprops['storeFile'])
+                storePassword kprops['storePassword']
+                keyAlias kprops['keyAlias']
+                keyPassword kprops['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig kp.exists() ? signingConfigs.malmun : signingConfigs.debug
+        }
+    }
+    sourceSets { main { assets.srcDirs += webDir } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+tasks.named('preBuild') { dependsOn 'copyWeb' }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+}

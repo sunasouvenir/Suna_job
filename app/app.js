@@ -113,8 +113,11 @@ async function push() {
 
 // ── 오디오(발음 듣기)·받아쓰기(따라 말하기)
 let tts = null, dict = null;
-const canSpeak = () => !!tts || 'speechSynthesis' in window;
+// 안드로이드 앱(APK)에서는 폰의 기본 음성 읽기·음성 인식을 씁니다
+const NATIVE = window.MalmunApp || null;
+const canSpeak = () => !!tts || !!NATIVE || 'speechSynthesis' in window;
 async function speak(text, rate = .9) {
+  if (NATIVE) { try { NATIVE.speak(String(text), rate); } catch (e) {} return; }
   if (tts) {
     try { await tts.speak(text, { language: 'en', rate }); return; }
     catch (e) { if (e && e.code === 'not_granted') tts = null; else return; }
@@ -139,7 +142,22 @@ function webDict() {
     onPartial(f) { cb.p = f; }, onFinal(f) { cb.f = f; }, onState(f) { cb.s = f; }
   };
 }
-if (!window.claude) { dict = webDict(); if (dict) { dict.onPartial(e => MIC.partial(e)); dict.onFinal(e => MIC.final(e)); dict.onState(e => MIC.state(e)); } }
+// 안드로이드 앱: 폰의 음성 인식. 네이티브 쪽이 window.__mn으로 결과를 보내요
+function nativeDict() {
+  const cb = { p() {}, f() {}, s() {} }; let wait = null;
+  window.__mn = {
+    partial: t => cb.p({ text: t }), final: t => cb.f({ text: t }),
+    state: st => { if (st === 'listening' && wait) { wait.res(); wait = null; } cb.s({ state: st }); },
+    error: code => { if (wait) { wait.rej({ code }); wait = null; } cb.s({ state: 'idle' }); }
+  };
+  return {
+    start() { return new Promise((res, rej) => { wait = { res, rej }; try { NATIVE.startListen(); } catch (e) { wait = null; rej(e); } }); },
+    stop() { try { NATIVE.stopListen(); } catch (e) {} return Promise.resolve(); },
+    onPartial(f) { cb.p = f; }, onFinal(f) { cb.f = f; }, onState(f) { cb.s = f; }
+  };
+}
+if (NATIVE) setTimeout(() => setSync('이 폰에 저장 중'), 0);
+if (!window.claude) { dict = NATIVE ? (NATIVE.hasMic() ? nativeDict() : null) : webDict(); if (dict) { dict.onPartial(e => MIC.partial(e)); dict.onFinal(e => MIC.final(e)); dict.onState(e => MIC.state(e)); } }
 
 // ── 카드 상태와 통계
 const dayRec = () => S.days[dkey()] || (S.days[dkey()] = { xp: 0, n: 0, r: 0, c: 0, t: 0 });
@@ -303,6 +321,12 @@ function show(v) {
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.tab === v)));
   scrollTo(0, 0);
 }
+window.malmunBack = () => {
+  const q = document.querySelector('#v-learn:not(.hide) [data-quit], #v-learn:not(.hide) [data-dquit], #v-learn:not(.hide) [data-tquit]');
+  if (q) { q.click(); return true; }
+  if (tab !== 'home') { go('home'); return true; }
+  return false;
+};
 function go(t) { tab = t; sess = null; pt = null; dr = null; clearInterval(dtick); show(t); render(); }
 function render() { if (pendingS && !busy()) return flushRemote(); if (tab === 'home') home(); else if (tab === 'wrong') wrongView(); else if (tab === 'list') listView(); else if (tab === 'drill') drillView(); }
 let tt = 0;
@@ -326,7 +350,8 @@ const IC = {
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
-  bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3z"/>'
+  bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3z"/>',
+  swap: '<path d="M7 7h12l-3.5-3.5M17 17H5l3.5 3.5"/>'
 };
 const ic = (k, c = 'ic') => `<i class="${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></i>`;
 const ring = p => { const r = 52, C = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" class="tr"/>${p > 0 ? `<circle cx="60" cy="60" r="${r}" class="pr" stroke-dasharray="${(C * Math.min(1, p)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ''}</svg>`; };
@@ -451,8 +476,48 @@ function home() {
         <div class="srow">${ic('pen')}<div><b>답하는 방식</b><span>${S.pick === 'write' ? '추측할 때만 고르고 나머지는 직접 써요' : S.pick === 'mix' ? '처음엔 고르고, 익숙해지면 써요' : '고르기와 쓰기가 랜덤으로 섞여요'} · 문제마다 바꿀 수 있어요</span>${seg('answer', S.pick, [['random', '랜덤'], ['mix', '단계별'], ['write', '쓰기만']])}</div></div>
         <div class="srow">${ic('tag')}<div><b>공부할 주제</b><span>${S.topic === '토익' ? `시험에 실제로 나오는 업무 어휘만 배워요(토익 범위를 넘는 고급 단어 ${ADVN}개는 빼요)` : S.topic === '스피치' ? '발표·연설·토론 표현만 새로 배워요' : '레벨마다 토익 96개, 스피치 54개를 섞어요(5·6레벨 일부는 고급 단어)'} · 복습은 주제와 상관없이 나와요</span>${seg('topic', S.topic, [['all', '전체'], ['토익', '토익 실전'], ['스피치', '스피치만']])}</div></div>
         <div class="srow">${ic('flag')}<div><b>하루 새 단어</b><span>목표가 클수록 레벨이 빨리 올라요</span>${seg('goal', S.goal, [5, 10, 15, 20].map(g => [g, g + '개']))}</div></div>
+        <button class="srow" id="b-xfer">${ic('swap')}<div><b>기록 옮기기</b><span>${NATIVE ? '앱 ↔ claude.ai, 다른 폰으로 기록을 코드로 옮겨요' : '안드로이드 앱이나 다른 폰으로 기록을 코드로 옮겨요'}</span></div>${ic('chev', 'ic chev')}</button>
         ${S.level ? `<button class="srow" id="b-place">${ic('gauge')}<div><b>레벨 다시 측정</b><span>10문제 · 지금 ${S.level}레벨 ${esc(lvName(S.level))}</span></div>${ic('chev', 'ic chev')}</button>` : ''}</div>
     </div></div>`;
+}
+
+
+// ── 기록 옮기기: 지금 기록을 코드로 만들고, 받은 코드는 지금 기록과 합쳐요(덮어쓰지 않아요)
+const XPRE = 'MALMUN1:';
+const toCode = () => XPRE + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+function fromCode(t) {
+  t = (t || '').replace(/\s+/g, ''); const i = t.indexOf(XPRE); if (i < 0) return null;
+  try { const j = JSON.parse(decodeURIComponent(escape(atob(t.slice(i + XPRE.length))))); return j && j.v === 1 ? j : null; } catch (e) { return null; }
+}
+function xferView(msg = '') {
+  tab = 'learn'; sess = null; pt = null; dr = null; show('learn');
+  const n = Object.keys(S.cards).length;
+  $('#v-learn').innerHTML = `<div class="learn"><div class="top"><button class="x" data-tquit aria-label="닫기">✕</button><b style="flex:1">기록 옮기기</b></div>
+    <div class="q"><span class="qtype">1. 이 기기의 기록 보내기</span>
+      <p>배운 단어 ${n}개, 오답노트, 실전 연습·게임 기록이 코드 하나에 들어 있어요. 복사해서 다른 폰이나 앱의 "기록 옮기기"에 붙여 넣으세요. 메신저 나에게 보내기를 쓰면 편해요.</p>
+      <textarea id="xout" class="xcode" readonly rows="4">${toCode()}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="b-xcopy">코드 복사</button></div>
+    </div>
+    <div class="q" style="margin-top:16px"><span class="qtype">2. 다른 기기의 기록 받기</span>
+      <p>받은 코드를 붙여 넣으면 지금 기록과 합쳐요. 단어마다 더 최근에 공부한 쪽을 쓰고, 지금 기록은 지워지지 않아요.</p>
+      <textarea id="xin" class="xcode" rows="4" placeholder="MALMUN1: 로 시작하는 코드를 붙여 넣으세요"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="b-xin">가져와서 합치기</button></div>
+      <p class="note" id="xmsg" role="status">${esc(msg)}</p>
+    </div></div>`;
+}
+function xferCopy() {
+  const el = $('#xout'), code = el.value, done = () => { $('#b-xcopy').textContent = '복사했어요'; };
+  if (NATIVE && NATIVE.copy) { try { NATIVE.copy(code); return done(); } catch (e) {} }
+  el.focus(); el.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, () => { try { document.execCommand('copy'); done(); } catch (e) { $('#xmsg').textContent = '자동 복사가 막혔어요. 코드를 길게 눌러 전체 선택 후 복사하세요.'; } });
+  else { try { document.execCommand('copy'); done(); } catch (e) {} }
+}
+function xferIn() {
+  const j = fromCode($('#xin').value);
+  if (!j) { $('#xmsg').textContent = '코드를 읽지 못했어요. MALMUN1: 부터 끝까지 빠짐없이 붙여 넣었는지 확인해 주세요.'; return; }
+  const before = Object.keys(S.cards).length;
+  S = Object.assign(fresh(), mergeState(S, j)); fixPick(); save();
+  xferView(`합쳤어요. 배운 단어 ${before}개 → ${Object.keys(S.cards).length}개`);
 }
 
 // ── 레벨 테스트
@@ -1225,6 +1290,10 @@ document.addEventListener('click', e => {
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.say) return speak(b.dataset.say);
   // 실전 연습
+  if (b.id === 'b-xfer') return xferView();
+  if (b.hasAttribute('data-tquit')) return go('home');
+  if (b.id === 'b-xcopy') return xferCopy();
+  if (b.id === 'b-xin') return xferIn();
   if (b.hasAttribute('data-dquit')) { clearInterval(dtick); if (dict) dict.stop().catch(() => {}); return go('drill'); }
   if (b.dataset.dgo) { const k = b.dataset.dgo; return k === 'lis' ? startListen() : k === 'spk' ? startSpeak() : k === 'gram' ? startGram() : k === 'match' ? startMatch() : k === 'speed' ? startSpeed() : startRead(); }
   if (dr && !dr.over) {

@@ -19,6 +19,12 @@
 - 내용 지문(`fp`: 카드별 마지막 학습 시각과 횟수, 오답 단어, 경험치, 레벨)이 같으면 다시 저장하지 않아 두 폰이 서로 계속 저장하는 일이 없습니다.
 - 화면이 낮은 가로 모드(높이 500px 이하)에서는 여백을 줄이고 보기를 두 칸으로 놓습니다.
 
+### 안드로이드 앱과 기록 옮기기
+- `android/`는 웹앱(`app/`)을 그대로 앱 안(assets/www)에 담는 WebView 앱입니다. `https://appassets.androidplatform.net/assets/www/index.html`로 열어 localStorage가 앱 안에 유지되고 인터넷 없이도 돌아갑니다.
+- 앱은 `window.MalmunApp`을 넣어 줍니다: `speak(text, rate)`는 폰 TTS, `startListen()/stopListen()`은 폰 음성 인식(결과는 `window.__mn.partial/final/state/error`로 돌아옴), `copy(text)`는 클립보드. 웹앱은 `MalmunApp`이 있으면 이걸 먼저 씁니다. 마이크 권한을 거절하면 claude.ai에서처럼 말하기 문제를 쓰기로 바꿉니다.
+- 안드로이드 뒤로 가기는 `window.malmunBack()`을 부릅니다: 학습·연습 중이면 그만두기, 다른 탭이면 홈, 홈이면 앱을 닫습니다.
+- 앱에는 claude.ai 계정이 없으므로 기록은 폰 안에만 있습니다. **기록 옮기기**(홈 설정)는 지금 상태를 `MALMUN1:` + base64(JSON) 코드로 만들고, 받은 코드는 `mergeState`로 합칩니다. 그래서 앱 ↔ claude.ai, 폰 ↔ 폰 어느 방향이든 기록을 잃지 않고 옮길 수 있습니다.
+
 ## 1. 전체 흐름
 
 레벨 테스트 → 오늘의 학습(복습 먼저) → 새 단어를 예문 빈칸에서 추측 → 단어 카드 확인 → 다른 예문으로 빈칸 채우기 → 오답 학습과 재출제 → 간격 복습

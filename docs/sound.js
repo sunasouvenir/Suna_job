@@ -64,7 +64,7 @@ function wakeAudio(){if(!soundOn)return;audio??=makeAudio(new AudioContext());if
 function sound(name){if(soundOn&&audio?.ctx.state==='running')audio.play(name)}
 function hearNow(){
  if(network){const s=packet;if(!host||!s)return {};const live=s.phase==='play'
-  return {phase:s.phase,digit:s.phase==='count'?Math.ceil(3-s.age-(clock()-prevShot)):0,round:s.round,live,watch:live&&s.watch,rush:live&&s.rushAt>=0,caught:live&&s.watch&&s.at-s.stage>=cfg.grace&&s.players.some(p=>p.until>s.turn),shot:game.shots.at(-1)?.at??-1}}
+  return {phase:s.phase,digit:s.phase==='count'?Math.ceil(3-s.age-(clock()-prevShot)):0,round:s.round,show:s.phase==='rank'?awardStep(s,s.age+clock()-prevShot):null,live,watch:live&&s.watch,rush:live&&s.rushAt>=0,caught:live&&s.watch&&s.at-s.stage>=cfg.grace&&s.players.some(p=>p.until>s.turn),shot:game.shots.at(-1)?.at??-1}}
  if(bigScreen)return {phase:'play',live:!mon.pause,watch:mon.watch,caught:mon.watch&&mon.checked&&pupils.some(p=>p.until>mon.turn),shot:-1}
  if(film)return {phase:'movie'}
  if(!tabletMode||G.waiting||G.pause||G.finished)return {phase:'off'}
@@ -76,7 +76,7 @@ function soundFrame(){
  if(n.digit>0&&n.digit!==o.digit)audio.play('tick')
  if(n.phase==='play'&&o.phase==='count')audio.play('start')
  if(n.phase==='movie'&&o.phase==='play')audio.play('item')
- if(n.phase==='rank'&&o.phase!=='rank')audio.play('win')
+ if(n.show&&n.show.n!==(o.show?.n??-1)&&n.show.n<99)audio.play(n.show.kind==='first'?'win':n.show.kind==='intro'?'start':n.show.item.kind==='caught'?'caught':'item')
  if(n.live&&o.live){
   if(n.watch&&!o.watch){audio.play('turn');beat=audio.ctx.currentTime+.5}
   if(n.caught&&!o.caught)audio.play('caught')
@@ -84,7 +84,7 @@ function soundFrame(){
   if(n.item>o.item)audio.play('item')
  }
  if(n.live&&n.watch&&n.rush&&audio.ctx.currentTime>=beat){beat=audio.ctx.currentTime+.75;audio.play('heart')}
- audio.music(n.live?n.watch?'':n.rush?'rush':'play':n.phase==='movie'?'soft':'')
+ audio.music(n.live?n.watch?'':n.rush?'rush':'play':n.phase==='movie'||n.show&&n.show.kind!=='done'?'soft':'')
  audio.pump(audio.ctx.currentTime+.3)
 }
 setInterval(soundFrame,40)

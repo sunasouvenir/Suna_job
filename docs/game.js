@@ -597,7 +597,7 @@ const page=decodeURIComponent(location.pathname.split('/').pop()),demo=page==='�
 function makeClass(config,random=Math.random){
  const seats=new Map(),pick=([a,b])=>a+(b-a)*random(),zero=()=>[0,0,0,0,0,0]
  let phase='wait',since=0,last=0,at=0,stage=0,end=0,turn=0,watch=false,fake=-10,round=0,rank=[],rushAt=-1,double=false,intro=0
- const noItem=()=>({item:0,gift:0,gifted:false,hit:null,safe:0,esc:-1,sent:null}),shots=[]
+ const noItem=()=>({item:0,gift:0,gifted:false,hit:null,safe:0,esc:-1,sent:null,st:{caught:0,shots:0,took:0,close:0,hold:0}}),shots=[]
  let judged=true,baitOk=0,hits=0,shotOk=0
  const online=()=>[...seats.values()].filter(p=>p.on), team=()=>[...seats.values()].filter(p=>p.in)
  function join(id,data,time){
@@ -626,6 +626,7 @@ function makeClass(config,random=Math.random){
   if(!watch||at<stage+config.grace-1e-6||p.until||!p.on)return
   let fun=p.act>=0&&p.act<5
   if(!fun&&!(config.pretend&&p.act!==5))return // 어려움에서는 접시를 누르고 있지 않아도 들킵니다
+  p.st.caught++;if(fun)p.st.hold=Math.max(p.st.hold,at-p.held)
   p.until=turn+1;if(fun)p.pr[p.act]=Math.max(0,p.pr[p.act]-config.loss);p.act=-1;p.points--
  }
  // 아이템: 들키기 직전에 가장 늦게 뗀 몇 명과, 딴짓 하나를 처음 끝낸 친구가 얻습니다
@@ -639,7 +640,7 @@ function makeClass(config,random=Math.random){
   let others=team().filter(q=>q.on&&q!==p),open=others.filter(q=>!q.until&&at>=q.safe)
   if(!open.length||others.filter(q=>q.hit&&at<q.hit.end).length>=Math.ceil(others.length/4))return false
   let q=open[Math.floor(random()*open.length)]
-  q.hit={k:p.item,at:at+.8,end:at+.8+config.blind,n:++hits};q.safe=q.hit.end+10;q.bait=false
+  q.hit={k:p.item,at:at+.8,end:at+.8+config.blind,n:++hits};q.safe=q.hit.end+10;q.bait=false;p.st.shots++;q.st.took++
   shots.push({from:id,to:q.id,k:p.item,at});if(shots.length>12)shots.shift()
   shotOk=at+1.2;p.item=0;p.sent={name:q.name,n:hits};return true
  }
@@ -649,7 +650,8 @@ function makeClass(config,random=Math.random){
  function act(id,n,seq,r,t){
   let p=seats.get(id)
   if(!p?.in||!p.on||phase!=='play'||r!==round||!Number.isSafeInteger(seq)||seq<=p.seq||!Number.isInteger(n)||n< -1||n>5)return
-  if(watch&&at<stage+config.grace&&p.act>=0&&p.act<5&&!(n>=0&&n<5)&&at-p.held>=1)p.esc=at
+  if(watch&&at<stage+config.grace&&p.act>=0&&p.act<5&&!(n>=0&&n<5)&&at-p.held>=1){p.esc=at;if(at>=stage+config.grace*.45)p.st.close++}
+  if(p.act>=0&&p.act<5&&n!==p.act)p.st.hold=Math.max(p.st.hold,at-p.held)
   p.seq=seq;p.act=p.until||p.pr[n]===1&&!(n===5&&config.pretend)?-1:n;p.held=at;p.expires=t+4
   catchOne(p)
  }
@@ -664,6 +666,13 @@ function makeClass(config,random=Math.random){
  // 설명 영상 길이를 주면 영상부터 보고, 그동안 교실에 있던 친구는 모두 준비한 것으로 칩니다
  function start(t,film=0){if(phase==='wait'&&canStart()){intro=film;phase=film?'intro':'count';since=t;return true}return false}
  function endIntro(t){if(phase!=='intro')return;for(let p of seats.values())if(p.on)p.ready=true;phase='count';since=t}
+ // 시상식은 저절로 넘어가지 않습니다. 바로 보기는 전원 화면으로, 한 판 더는 3·2·1로 갑니다
+ function endShow(t){if(phase==='rank')since=t-999}
+ function again(t){
+  if(phase!=='rank'||online().length<2)return false
+  for(let p of seats.values()){p.in=false;p.ready=p.on;p.until=0;p.pr=zero();p.points=0}
+  phase='count';since=t;return true
+ }
  function tick(t){
   let dt=Math.max(0,t-last);last=t
   for(let [id,p] of seats)if(!p.on&&!p.in&&t-p.left>25)seats.delete(id)
@@ -676,13 +685,7 @@ function makeClass(config,random=Math.random){
    return
   }
   if(phase==='movie'){if(t-since>=11.5){phase='rank';since=t}return}
-  if(phase==='rank'){
-   if(t-since>=10){
-    for(let p of seats.values()){p.in=false;p.ready=p.on;p.until=0;p.pr=zero();p.points=0}
-    if(list.length>=2)begin(t);else phase='wait'
-   }
-   return
-  }
+  if(phase==='rank')return
   let players=team()
   if(!players.some(p=>p.on)&&players.every(p=>t-p.left>25)){
    phase='wait';for(let p of seats.values()){p.in=false;p.ready=p.on}return
@@ -714,8 +717,8 @@ function makeClass(config,random=Math.random){
    if(watch&&!judged&&at>=stage+config.grace-1e-6)judge()
   }
  }
- function state(t){return {rushAt,phase,age:t-since,round,at,stage,end,turn,watch,fake,rank,players:[...seats.values()].filter(p=>p.on||p.in).map(({id,name,i,style,on,ready,act,points,until,pr,seq,...p})=>({id,name,i,style,on,ready,act,points,until,item:p.item,itemId:p.itemId,hit:p.hit&&{...p.hit},sent:p.sent,pr:pr.map(v=>Math.floor(v*10000)/10000),seq,in:p.in}))}}
- return {seats,shots,start,endIntro,join,act,fire,wipe,leave,tick,state}
+ function state(t){return {rushAt,phase,age:t-since,round,at,stage,end,turn,watch,fake,rank,players:[...seats.values()].filter(p=>p.on||p.in).map(({id,name,i,style,on,ready,act,points,until,pr,seq,...p})=>({id,name,i,style,on,ready,act,points,until,item:p.item,itemId:p.itemId,hit:p.hit&&{...p.hit},sent:p.sent,pr:pr.map(v=>Math.floor(v*10000)/10000),seq,in:p.in,...(phase==='rank'?{st:p.st}:{})}))}}
+ return {seats,shots,start,endIntro,endShow,again,join,act,fire,wipe,leave,tick,state}
 }
 
 const $=id=>document.getElementById(id), args=new URLSearchParams(location.search), hash=new URLSearchParams(location.hash.slice(1))
@@ -748,6 +751,7 @@ function initNet(){
    openRoom()
   }
   $('startBtn').onclick=()=>{if(connected&&!guideWait()&&game?.start(clock(),$('guideOn').checked?guideFilm.length:0))dirty=true}
+  $('showBtn').onclick=()=>{if(connected&&(showKind==='again'?game.again(clock()):(game.endShow(clock()),true)))dirty=true}
   $('guideOn').onchange=()=>{dirty=true;if($('guideOn').checked)loadGuide()}
   $('resetRoom').onclick=()=>{if(confirm('이 방을 닫으면 이번 판의 기록이 사라져요. 닫을까요?'))location.href='index.html'}
   if(testMode||cfgOK())openRoom();else panelTo('setup') // 연결 정보가 있으면 바로 큐알코드를 띄웁니다
@@ -907,9 +911,10 @@ function applyStudent(p){
  readyState=p.ready;if(!lobby||s.phase==='intro')wantReady=null;else if(wantReady!==null&&p.ready!==wantReady&&clock()-readyAt>1){readyAt=clock();send('ready',{value:wantReady})} // 준비 신호가 사라지면 다시 보냅니다
  $('outBtn').hidden=!lobby&&p.in // 접시를 누르던 손가락이 나가기를 누르지 않게, 방금 한 판을 한 친구에게는 숨깁니다
  $('readyBtn').hidden=!lobby;$('readyBtn').textContent=p.ready?'준비 취소':'준비 완료'
- $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'선생님을 기다리는 중':'준비됐어?'):p.in?'모니터를 봐 줘!':'다음 판에 함께해!'
+ const show=s.phase==='rank'&&p.in&&awardStep(s,s.age).kind==='done'?awardsOf(s).got.get(myid):null
+ $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'선생님을 기다리는 중':'준비됐어?'):show?show.title:p.in?'앞 화면을 봐 줘!':'다음 판에 함께해!'
  if($('rule2'))$('rule2').textContent=lobby?cfg.note:''
- $('info').textContent=lobby?n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':s.phase==='play'?'지금 판이 끝나면 자동으로 시작해.':(p.in?(s.rank.indexOf(myid)+1)+'등 · '+p.points+'점　':'')+'다음 판을 준비하고 있어.'
+ $('info').textContent=lobby?n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':show?(show.rank<4?show.rank+'등 · ':'')+show.why:p.in?(s.phase==='rank'?'딴짓 시상식을 하고 있어.':'곧 딴짓 시상식이 시작돼.'):'선생님이 한 판 더를 누르면 시작해.'
 }
 function input(n){
  if(!connected||mode||!studentMode)return
@@ -957,7 +962,13 @@ function guideFrame(s,t,wait){
  buttonText(big,step==='count'?String(Math.max(1,Math.ceil(3-age))):step==='go'?'START!':'')
 }
 function setStyle(p){sets.forEach(([,a],j)=>a[p.i]=p.style[j])}
+let showKind=''
+function showBtn(kind,n=0){
+ const b=$('showBtn');if(kind!==showKind){showKind=kind;b.hidden=!kind;buttonText(b,kind==='again'?'한 판 더':'바로 보기');b.className=kind==='again'?'go':''}
+ b.disabled=kind==='again'&&n<2
+}
 function hostView(s,t){
+ if(s.phase!=='rank')showBtn('')
  let list=s.players.filter(p=>p.on)
  $('inQR').hidden=testMode||s.phase!=='play'
  if(s.phase==='wait'||s.phase==='count'||s.phase==='intro'){
@@ -973,12 +984,7 @@ function hostView(s,t){
   return
  }
  if(s.phase==='rank'){
-  panelTo('results');let people=s.rank.map(id=>s.players.find(p=>p.id===id))
-  if(lastPhase!=='rank'){
-   $('winner').textContent=people[0].name+' 1등!　우리 반 순위'
-   $('ranking').replaceChildren(...people.map((p,j)=>{let el=document.createElement('div');el.textContent=(j+1)+'등　'+p.name+'　'+Math.floor(p.pr.reduce((a,b)=>a+b,0)*100/6)+'%　'+p.points+'점';return el}))
-  }
-  buttonText($('restart'),Math.ceil(10-s.age)+'초 뒤 다음 판');return
+  panelTo('');film=null;const age=s.age,done=awardStep(s,age).kind==='done';awardShow(s,age,t);showBtn(done?'again':'skip',list.length);return
  }
  panelTo('')
  if(s.phase==='movie'){

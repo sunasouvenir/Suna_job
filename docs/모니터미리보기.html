@@ -15,8 +15,7 @@ main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3p
 #ui #student{width:min(880px,95vw);display:grid;grid-template-columns:40% 60%;align-items:center}#doll{width:100%;max-height:52vh;object-fit:contain}#options button{padding:7px 12px;font-size:15px;margin:4px}#options button.on{background:#ffd662}
 #notice{position:fixed;z-index:8;left:50%;top:5px;transform:translateX(-50%);color:white;background:#a53626;padding:8px 15px;border-radius:16px}
 #inQR{position:fixed;right:1vw;top:max(1vh,calc(50vh - 27.5vw));background:white;color:#16324a;padding:.35vw;border-radius:10px;cursor:pointer;font-size:min(1.4vw,2.5vh)}#inQR canvas{display:block;width:min(10vw,17vh)!important;height:auto!important}#inQR.large{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);padding:18px;font-size:30px;box-shadow:0 0 0 200vmax #132838af}#inQR.large canvas{width:min(62vw,64vh)!important}
-#ui #results{width:min(1050px,96vw)}#ranking{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:clamp(13px,2.3vh,23px)}#ranking div{padding:5px;background:#e6eff5;border-radius:8px}#ranking div:first-child{background:#ffdf68}
-@media(max-width:650px){#ui #student,#ui #lobby{display:block}#doll{height:23vh}#qr{width:44vw!important}#ranking{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){#ui #student,#ui #lobby{display:block}#doll{height:23vh}#qr{width:44vw!important}}
 </style>
 <div id=notice hidden></div><div id=inQR hidden><canvas id=smallqr></canvas><span id=smcode></span></div>
 <div id=ui hidden>
@@ -42,7 +41,6 @@ main{padding-bottom:16px}#panel{background:#0e263a;border-radius:18px;padding:3p
 <label>별명<input id=nick maxlength=5 required autocomplete=off placeholder="실명 대신 한글이나 숫자 다섯 글자"></label>
 <p class=err id=problem></p><button class=go id=joinBtn>교실 들어가기</button></form></div></section>
 <section id=waiting hidden><h2 id=myname></h2><h1 id=statusText></h1><p id=info></p><button id=readyBtn class=go>준비 완료</button><button id=outBtn>나가기</button></section>
-<section id=results hidden><h2 id=winner></h2><div id=ranking></div><p id=restart></p></section>
 </div>
 <link rel="stylesheet" href="ui.css"><script src="connect.js"></script>
-<script src="settings.js"></script><script src="ui.js"></script><script src="sound.js"></script><script src="game.js"></script></html>
+<script src="settings.js"></script><script src="ui.js"></script><script src="sound.js"></script><script src="awards.js"></script><script src="game.js"></script></html>

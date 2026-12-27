@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>말문 영어 단어</title>
-<meta name="claude:search" content="말문은 토익 빈출 어휘와 발표·연설·토론(스피치) 표현 900개를 단어마다 예문 세 개씩, 업무 예문 빈칸 채우기로 익히는 학습 앱입니다. 토익만, 스피치만 골라 공부할 수 있습니다. 새 단어를 문맥으로 추측하고, 해석 있는 빈칸, 문맥만 보는 빈칸, 듣기, 직접 쓰기 문제를 풀며(쓰기만 하는 방식도 선택 가능) 간격 반복으로 복습하고 오답노트와 단어장으로 진도를 확인합니다. 밝은 바탕에 둥근 흰 카드, 진도 링, 주간 막대그래프, 남색 "오늘의 단어" 카드가 있는 차분한 모바일 앱 같은 화면이며 휴대폰에서는 아래쪽 탭 바로 이동합니다. 영단어장이나 단어 암기 앱, 플래시카드와 비슷합니다.">
+<meta name="claude:search" content="말문은 토익 빈출 어휘와 발표·연설·토론(스피치) 표현 900개를 단어마다 예문 세 개씩, 업무 예문 빈칸 채우기로 익히는 학습 앱입니다. 토익만, 스피치만 골라 공부할 수 있습니다. 새 단어를 문맥으로 추측하고, 해석 있는 빈칸, 문맥만 보는 빈칸, 듣기, 직접 쓰기 문제를 풀며(쓰기만 하는 방식도 선택 가능) 간격 반복으로 복습하고 오답노트와 단어장으로 진도를 확인합니다. 밝은 바탕에 둥근 흰 카드, 진도 링, 주간 막대그래프, 남색 "오늘의 단어" 카드가 있는 차분한 모바일 앱 같은 화면이며 휴대폰에서는 아래쪽 탭 바로 이동합니다. "실전" 탭에서는 속도가 올라가는 듣기 훈련, 음성 인식 말하기, 초급부터 고급(도치·가정법)까지 단계가 오르는 토익 Part 5 문법 135문제, 초급 공지부터 고급 이중 지문까지 시간을 재는 Part 7 독해 지문 20개를 연습하고 토익 준비도를 막대로 확인합니다. 토익 범위를 넘는 고급 단어는 표시되고 "토익 실전" 주제에서는 빠집니다. 영단어장이나 단어 암기 앱, 플래시카드, 토익 문제집과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -19,6 +19,7 @@
     <nav aria-label="메뉴">
       <button data-tab="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</button>
       <button data-tab="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg>오답노트</button>
+      <button data-tab="drill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13" width="4" height="7" rx="1.5"/><rect x="16.5" y="13" width="4" height="7" rx="1.5"/></svg>실전</button>
       <button data-tab="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20"/></svg>단어장</button>
       <button data-tab="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>학습 설계</button>
     </nav>
@@ -32,6 +33,7 @@
     <section id="v-learn" class="hide"></section>
     <section id="v-wrong" class="hide"></section>
     <section id="v-list" class="hide"></section>
+    <section id="v-drill" class="hide"></section>
 
     <section id="v-guide" class="hide doc">
       <h2>단어 하나가 장기 기억이 되기까지</h2>
@@ -58,7 +60,8 @@
           <tr><td>6 고급</td><td>고득점 · 경제 기사와 고급 연설</td><td>volatile, robust, unprecedented</td><td>cogent, juxtapose, reiterate</td></tr>
         </tbody>
       </table></div>
-      <p>홈의 "공부할 주제"에서 <b>전체 · 토익만 · 스피치만</b>을 고르면 그 주제의 새 단어만 나옵니다. 주제를 좁히면 레벨당 단어 수가 줄어서 레벨이 더 빨리 오릅니다. 이미 배운 단어의 복습은 주제와 상관없이 계속 나옵니다.</p>
+      <p>5·6레벨에는 토익 시험 범위를 넘는 고급 단어(ameliorate, embezzle, peroration 같은 단어 56개)가 섞여 있고, 단어 카드와 단어장에 "고급"으로 표시됩니다. 홈의 "공부할 주제"에서 <b>토익 실전</b>을 고르면 토익 단어 중 이 고급 단어는 빼고 시험에 실제로 나오는 단어만 배웁니다.</p>
+      <p>홈의 "공부할 주제"에서 <b>전체 · 토익 실전 · 스피치만</b>을 고르면 그 주제의 새 단어만 나옵니다. 주제를 좁히면 레벨당 단어 수가 줄어서 레벨이 더 빨리 오릅니다. 이미 배운 단어의 복습은 주제와 상관없이 계속 나옵니다.</p>
       <p>레벨 말고도 두 가지가 더 어려워집니다. 같은 단어도 복습할수록 문제 유형이 해석 있는 빈칸 → 문맥만 보는 빈칸 → 듣기 → 직접 쓰기로 바뀌고, 정답률이 높으면 보기가 헷갈리게 바뀝니다.</p>
       <p>최근 20문제 정답률을 계속 봅니다.</p>
       <div class="scroll"><table class="stack">
@@ -150,6 +153,19 @@
         <div><b>즉시 재도전</b><span>3문제 뒤 다시 출제, 오답노트에 기록</span></div>
       </div>
 
+      <h2>실전 연습: 단어를 시험과 말하기로 잇기</h2>
+      <p>단어를 알아도 듣기 속도, 문법, 긴 지문 읽기, 말하기는 따로 연습해야 늘어요. "실전" 탭에서 네 가지를 연습하고, 토익 준비도에서 고르게 차오르는지 확인합니다. 준비도는 점수 예측이 아니라 다섯 가지 영역이 얼마나 준비됐는지 보여주는 막대예요. 가장 약한 연습에 "오늘 추천"이 붙어요.</p>
+      <p>네 가지 모두 초급부터 토익 고급까지 이어져요. 문법과 독해는 초급·중급·고급 세 단계로 나뉘고, 처음에는 단어 레벨에 맞는 단계(1·2레벨은 초급, 3·4레벨은 중급, 5·6레벨은 고급)에서 시작해 잘하면 올라가고 어려우면 한 단계 내려가요. 듣기와 말하기는 배운 단어의 예문을 쓰니까 단어 레벨이 오를수록 문장도 어려워지고, 듣기는 속도가, 말하기는 내 문장 만들기 비중이 함께 올라가요.</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>연습</th><th>하는 것</th><th>어려워지는 방식</th></tr></thead>
+        <tbody>
+          <tr><td>듣기 훈련</td><td>배운 단어의 예문을 글자 없이 듣고 뜻 고르기, 문장 받아쓰기 (10문장)</td><td>정답률 80% 이상에 거의 한 번에 알아들으면 다음 회차 속도가 0.8배 → 1.4배로 올라가요. 1.0배가 보통 원어민 속도, 목표는 1.1배. 목표 속도에 닿으면 받아쓰기가 10문장 중 5문장으로 늘어요</td></tr>
+          <tr><td>말하기</td><td>따라 말하기 → 해석 보고 영어로 말하기 → 단어로 내 문장 만들기 (8문장)</td><td>음성 인식으로 예문과 겹친 단어와 핵심 단어를 채점해요. 최근 두 번을 75% 이상 해내면 따라 말하기를 줄이고 내 문장 만들기를 늘려요. 마이크가 없으면 소리 내어 말한 뒤 예시와 비교해요</td></tr>
+          <tr><td>문법 · Part 5</td><td>토익 빈칸 문법 135문제, 15가지 유형 (10문제). 초급은 품사 자리·시제·수 일치, 중급은 관계사·분사·접속사, 고급은 도치·가정법·복합관계사·짝꿍 어휘(comply with, meet the deadline)</td><td>지금 단계 문제를 80% 이상 맞히면 다음 단계로, 정답률이 50%보다 낮으면 한 단계 아래로. 틀린 문제는 다음 회차에 다시 나오고, 정답률이 낮은 유형이 먼저 나와요. 한 문제 20초가 목표</td></tr>
+          <tr><td>독해 · Part 7</td><td>지문 20개. 초급은 짧은 공지·광고, 중급은 이메일·기사, 고급은 200단어 안팎의 이중 지문(두 글을 함께 봐야 푸는 문제), 문장 넣기, 채팅 속 말의 의도 파악, 단어 뜻 문제</td><td>지금 단계 지문 두 개를 연달아 80% 이상 맞히면 다음 단계로. 시간을 재고 분당 읽은 단어 수를 기록해요. 문제당 1분, 분당 150단어가 목표. 지문에 나온 단어장 단어도 보여줘요</td></tr>
+        </tbody>
+      </table></div>
+
       <h2>꾸준함을 만드는 장치</h2>
       <p>하루 새 단어 목표(5·10·15·20개), 연속 학습일, 경험치(정답 10, 빠른 정답 +5, 학습 완료 +20), 7일 복습 예보, 최근 14일 학습 기록을 홈에서 보여줍니다.</p>
     </section>
@@ -163,6 +179,8 @@
 <script src="words/lv4.js"></script>
 <script src="words/lv5.js"></script>
 <script src="words/lv6.js"></script>
+<script src="drills/grammar.js"></script>
+<script src="drills/reading.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -33,3 +33,5 @@ window.addSents = text => {
     else console.warn('addSents: 없는 단어', w);
   }
 };
+// 토익 시험 범위를 넘는 고급 단어 표시: "토익 실전" 주제에서는 새로 내지 않아요
+window.markAdv = text => { for (const w of text.split(/\s+/).filter(Boolean)) { const x = window.WORDS.find(y => y.w === w); if (x) x.adv = true; else console.warn('markAdv: 없는 단어', w); } };

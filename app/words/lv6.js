@@ -256,3 +256,4 @@ polemic|The book is more *polemic* than research.|그 책은 연구라기보다 
 vernacular|The ad speaks in the *vernacular* of teenagers.|그 광고는 10대들의 말투로 말한다.
 gravitas|The new CEO brings *gravitas* to the role.|새 CEO는 그 자리에 무게감을 더한다.
 `);
+markAdv(`complacent tenacious pervasive superfluous proliferate ubiquitous buoyant entrench fledgling nascent onerous preempt rampant tumultuous unequivocal watershed surmount ameliorate amortize circumvent debacle embezzle magnate myriad precarious protracted tenuous unilateral aplomb bombastic didactic equivocate exhort laconic pithy polemic peroration demagogue cajole allegory obfuscate`);

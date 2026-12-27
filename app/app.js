@@ -17,7 +17,7 @@ const lvName = n => (LV.find(l => l.lv === n) || LV[0]).name;
 // ── 상태
 const STAGES = ['새 단어', '학습 중', '익숙해짐', '장기 기억'];
 const SCOL = ['var(--line)', 'var(--sun)', 'var(--red)', '#2f6fdb'];
-const fresh = () => ({ v: 1, style: 'sent', answer: 'mix', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0, topic: 'all' });
+const fresh = () => ({ v: 1, style: 'sent', answer: 'mix', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0, topic: 'all', px: { lr: 1, lh: [], sh: [], g: {}, gs: 0, gh: [], r: {}, gl: 0, rl: 0 } });
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) S = Object.assign(fresh(), j); } catch (e) {}
 // 답하는 방식: random(고르기·쓰기 랜덤, 기본) · mix(단계별) · write(쓰기만)
@@ -25,6 +25,7 @@ try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) S = O
 const fixPick = () => {
   if (!S.pick) S.pick = S.answer === 'write' ? 'write' : 'random';
   if (!['all', '토익', '스피치'].includes(S.topic)) S.topic = 'all';
+  S.px = Object.assign({ lr: 1, lh: [], sh: [], g: {}, gs: 0, gh: [], r: {}, gl: 0, rl: 0 }, S.px || {}); // 실전 연습 기록
   for (const k of ['cards', 'wrong']) for (const w of Object.keys(S[k])) if (!byW[w]) delete S[k][w];
 };
 fixPick();
@@ -50,14 +51,32 @@ async function push() {
 // ── 오디오(발음 듣기)·받아쓰기(따라 말하기)
 let tts = null, dict = null;
 const canSpeak = () => !!tts || 'speechSynthesis' in window;
-async function speak(text) {
+async function speak(text, rate = .9) {
   if (tts) {
-    try { await tts.speak(text, { language: 'en', rate: .9 }); return; }
+    try { await tts.speak(text, { language: 'en', rate }); return; }
     catch (e) { if (e && e.code === 'not_granted') tts = null; else return; }
   }
-  try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 const MIC = { partial() {}, final() {}, state() {} };
+// claude.ai 밖(파일로 열기 등)에서는 브라우저 음성 인식이 있으면 그걸 씁니다
+function webDict() {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
+  let r = null; const cb = { p() {}, f() {}, s() {} };
+  return {
+    start() { return new Promise((res, rej) => {
+      r = new R(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true;
+      r.onresult = e => { let mid = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) cb.f({ text: t }); else mid += t; } cb.p({ text: mid }); };
+      r.onstart = () => { cb.s({ state: 'listening' }); res(); };
+      r.onerror = ev => { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') rej({ code: 'not_granted' }); };
+      r.onend = () => cb.s({ state: 'idle' });
+      try { r.start(); } catch (e) { rej(e); }
+    }); },
+    stop() { try { if (r) r.stop(); } catch (e) {} return Promise.resolve(); },
+    onPartial(f) { cb.p = f; }, onFinal(f) { cb.f = f; }, onState(f) { cb.s = f; }
+  };
+}
+if (!window.claude) { dict = webDict(); if (dict) { dict.onPartial(e => MIC.partial(e)); dict.onFinal(e => MIC.final(e)); dict.onState(e => MIC.state(e)); } }
 
 // ── 카드 상태와 통계
 const dayRec = () => S.days[dkey()] || (S.days[dkey()] = { xp: 0, n: 0, r: 0, c: 0, t: 0 });
@@ -75,7 +94,9 @@ function newQuota() {
   return Math.max(0, g - (t ? t.n : 0));
 }
 // 주제: all(전체) · 토익 · 스피치
-const inTopic = x => S.topic === 'all' || x.tag === S.topic;
+// 토익 실전: 토익 단어 중 시험 범위를 넘는 고급 단어(adv)는 빼요
+const inTopic = x => S.topic === 'all' || (x.tag === S.topic && !(S.topic === '토익' && x.adv));
+const ADVN = W.filter(x => x.adv && x.tag === '토익').length;
 function nextNew(n) {
   const out = [];
   for (let lv = S.level || 1; lv <= 6 && out.length < n; lv++)
@@ -214,13 +235,13 @@ const spkBtn = (text, label = '발음 듣기') => canSpeak() ? `<button class="s
 // ── 화면 전환
 let tab = 'home', sess = null, pt = null;
 function show(v) {
-  for (const s of ['home', 'learn', 'wrong', 'list', 'guide']) $('#v-' + s).classList.toggle('hide', s !== v);
+  for (const s of ['home', 'learn', 'wrong', 'list', 'guide', 'drill']) $('#v-' + s).classList.toggle('hide', s !== v);
   document.body.dataset.v = v;
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.tab === v)));
   scrollTo(0, 0);
 }
-function go(t) { tab = t; sess = null; pt = null; show(t); render(); }
-function render() { if (tab === 'home') home(); else if (tab === 'wrong') wrongView(); else if (tab === 'list') listView(); }
+function go(t) { tab = t; sess = null; pt = null; dr = null; clearInterval(dtick); show(t); render(); }
+function render() { if (tab === 'home') home(); else if (tab === 'wrong') wrongView(); else if (tab === 'list') listView(); else if (tab === 'drill') drillView(); }
 let tt = 0;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(() => el.classList.add('hide'), 3200); }
 
@@ -237,7 +258,10 @@ const IC = {
   gauge: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
   chev: '<path d="M9 6l6 6-6 6"/>',
   check: '<path d="M6 12.5l4 4 8-9"/>',
-  play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>'
+  play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
+  ear: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13" width="4" height="7" rx="1.5"/><rect x="16.5" y="13" width="4" height="7" rx="1.5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
 };
 const ic = (k, c = 'ic') => `<i class="${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></i>`;
 const ring = p => { const r = 52, C = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" class="tr"/>${p > 0 ? `<circle cx="60" cy="60" r="${r}" class="pr" stroke-dasharray="${(C * Math.min(1, p)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ''}</svg>`; };
@@ -316,7 +340,7 @@ function home() {
         <div class="rg">${ring(p)}<div><b>${Math.round(p * 100)}<small>%</small></b><span>${S.level}레벨 진도</span></div></div>
         <div class="gl">${pg.left ? `<strong>${pg.left}개 더 배우면 ${S.level < 6 ? '레벨 업' : '완주'}</strong><span>${S.level < 6 ? `다음은 ${S.level + 1}레벨 ${esc(lvName(S.level + 1))} · ` : ''}하루 ${perDay}개면 약 ${Math.ceil(pg.left / perDay)}일</span>`
           : `<strong>${S.level < 6 ? '다음 학습에서 레벨 업' : '6레벨까지 모두 배웠어요'}</strong><span>${S.level < 6 ? '이 레벨 단어를 모두 배웠어요' : '이제 복습으로 기억을 굳혀요'}</span>`}
-          <span class="lvn">${esc(lvName(S.level))} · ${pg.done}/${pg.total}${S.topic === 'all' ? '' : ' · ' + esc(S.topic) + '만'}</span></div>
+          <span class="lvn">${esc(lvName(S.level))} · ${pg.done}/${pg.total}${S.topic === 'all' ? '' : S.topic === '토익' ? ' · 토익 실전' : ' · 스피치만'}</span></div>
         ${ART}
       </div>
       <div class="quad">
@@ -354,10 +378,13 @@ function home() {
         <div class="dw"><div><div class="w">${esc(tw.w)}</div><p>${esc(tw.pos)} · ${esc(tw.ko)}</p></div>${canSpeak() ? `<button class="play" data-say="${esc(tw.w)}" aria-label="${esc(tw.w)} 발음 듣기">${IC.play.replace('<path', '<svg viewBox="0 0 24 24" aria-hidden="true"><path') + '</svg>'}</button>` : ''}</div>
         <p class="ex">${marked(te)}</p><p class="exk">${esc(te.ko)}</p>
         ${canSpeak() ? `<button class="spk lt" data-say="${esc(plain(te))}">${ICON}예문 듣기</button>` : ''}</div>
+      <div class="card"><div class="hd"><h3>실전 연습</h3><span>듣기 · 말하기 · 문법 · 독해</span></div>
+        ${readiness().slice(1).map(r => `<button class="srow" data-dgo="${r.k}">${ic(r.ic)}<div><b>${r.t}</b><span>${esc(r.v)}</span></div>${ic('chev', 'ic chev')}</button>`).join('')}
+        <button class="btn ghost sm" data-tab="drill" style="margin-top:12px">토익 준비도 보기</button></div>
       <div class="card"><div class="hd"><h3>설정</h3><span>말문을 내 방식대로</span></div>
         <div class="srow">${ic('text')}<div><b>학습 방식</b><span>${S.style === 'sent' ? '새 단어를 예문 빈칸에서 먼저 추측해요' : '뜻과 예문 카드를 먼저 보고 퀴즈로 익혀요'}</span>${seg('style', S.style === 'sent' ? 'sent' : 'card', [['sent', '문장으로'], ['card', '단어 카드로']])}</div></div>
         <div class="srow">${ic('pen')}<div><b>답하는 방식</b><span>${S.pick === 'write' ? '추측할 때만 고르고 나머지는 직접 써요' : S.pick === 'mix' ? '처음엔 고르고, 익숙해지면 써요' : '고르기와 쓰기가 랜덤으로 섞여요'} · 문제마다 바꿀 수 있어요</span>${seg('answer', S.pick, [['random', '랜덤'], ['mix', '단계별'], ['write', '쓰기만']])}</div></div>
-        <div class="srow">${ic('tag')}<div><b>공부할 주제</b><span>${S.topic === '토익' ? '토익 빈출 업무 어휘만 새로 배워요' : S.topic === '스피치' ? '발표·연설·토론 표현만 새로 배워요' : '레벨마다 토익 96개, 스피치 54개를 섞어요'} · 복습은 주제와 상관없이 나와요</span>${seg('topic', S.topic, [['all', '전체'], ['토익', '토익만'], ['스피치', '스피치만']])}</div></div>
+        <div class="srow">${ic('tag')}<div><b>공부할 주제</b><span>${S.topic === '토익' ? `시험에 실제로 나오는 업무 어휘만 배워요(토익 범위를 넘는 고급 단어 ${ADVN}개는 빼요)` : S.topic === '스피치' ? '발표·연설·토론 표현만 새로 배워요' : '레벨마다 토익 96개, 스피치 54개를 섞어요(5·6레벨 일부는 고급 단어)'} · 복습은 주제와 상관없이 나와요</span>${seg('topic', S.topic, [['all', '전체'], ['토익', '토익 실전'], ['스피치', '스피치만']])}</div></div>
         <div class="srow">${ic('flag')}<div><b>하루 새 단어</b><span>목표가 클수록 레벨이 빨리 올라요</span>${seg('goal', S.goal, [5, 10, 15, 20].map(g => [g, g + '개']))}</div></div>
         ${S.level ? `<button class="srow" id="b-place">${ic('gauge')}<div><b>레벨 다시 측정</b><span>10문제 · 지금 ${S.level}레벨 ${esc(lvName(S.level))}</span></div>${ic('chev', 'ic chev')}</button>` : ''}</div>
     </div></div>`;
@@ -436,7 +463,7 @@ function frame(inner) {
 const pattern = (w, n) => [...w].map((ch, i) => `<i${i < n ? ' class="on"' : ''}>${i < n ? esc(ch) : ''}</i>`).join('');
 // 단어 카드: 단어·뜻·예문 세 개·팁
 const wordCard = x => `<div class="word">${esc(x.w)}</div>
-  <div class="meta">${esc(x.pos)} · ${x.lv}레벨 · ${esc(x.tag)}</div>
+  <div class="meta">${esc(x.pos)} · ${x.lv}레벨 · ${esc(x.tag)}${x.adv ? ' · <span class="tag adv">고급 · 토익 범위 밖</span>' : ''}</div>
   <div class="ko">${esc(x.ko)}</div>
   ${x.ss.map(s => `<p class="sent">${marked(s)}</p><p class="meta">${esc(s.ko)}</p>`).join('')}
   <div class="tip">${esc(x.tip)}</div>
@@ -600,7 +627,7 @@ function checkTyped() {
   else if (best.d === 1 && best.t.length >= 5) answer(true, { near: true, typed: v, target: best.t });
   else answer(false, { typed: v, target: s.type === 'spell' ? x.w : f });
 }
-const toks = t => t.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+const toks = t => t.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
 function checkSpeech() {
   const s = sess, x = s.x;
   const heard = (s.heard + ' ' + s.partial).trim();
@@ -664,21 +691,352 @@ function listView() {
   if (!el.dataset.ready) {
     el.innerHTML = `<div class="toolbar"><input id="lq" type="search" placeholder="단어나 뜻 검색" aria-label="검색">
       <div class="row">${[0, ...LV.map(l => l.lv)].map(l => `<button class="chip" data-lv="${l}" aria-pressed="${lf.lv === l}">${l ? l + ' ' + esc(lvName(l)) : '전체'}</button>`).join('')}</div>
-      <div class="row">${[['', '모든 주제'], ['토익', '토익'], ['스피치', '스피치']].map(([k, l]) => `<button class="chip" data-tp="${k}" aria-pressed="${lf.tp === k}">${l}</button>`).join('')}</div></div><div class="list" id="ll"></div>`;
+      <div class="row">${[['', '모든 주제'], ['토익', '토익'], ['스피치', '스피치'], ['고급', '고급']].map(([k, l]) => `<button class="chip" data-tp="${k}" aria-pressed="${lf.tp === k}">${l}</button>`).join('')}</div></div><div class="list" id="ll"></div>`;
     el.dataset.ready = '1';
   }
   document.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.lv === lf.lv)));
   document.querySelectorAll('[data-tp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tp === lf.tp)));
   const q = lf.q.toLowerCase();
-  const rows = W.filter(x => (!lf.lv || x.lv === lf.lv) && (!lf.tp || x.tag === lf.tp) && (!q || x.w.includes(q) || x.ko.includes(q)));
+  const rows = W.filter(x => (!lf.lv || x.lv === lf.lv) && (!lf.tp || (lf.tp === '고급' ? x.adv : x.tag === lf.tp)) && (!q || x.w.includes(q) || x.ko.includes(q)));
   $('#ll').innerHTML = rows.length ? rows.map(x => { const c = S.cards[x.w], st = stage(c);
     const nx = c && c.st === 'review' ? Math.round((c.due - sod()) / 864e5) : null;
-    return `<div class="item"><h3>${esc(x.w)} <small>${x.lv}레벨 · ${esc(x.tag)}</small></h3><p><b>${esc(x.ko)}</b> · ${esc(x.pos)}</p>
+    return `<div class="item"><h3>${esc(x.w)} <small>${x.lv}레벨 · ${esc(x.tag)}${x.adv ? ' · 고급' : ''}</small></h3><p><b>${esc(x.ko)}</b> · ${esc(x.pos)}</p>
       <p><span class="tag" style="${st ? `background:${SCOL[st]};color:${st === 1 ? '#1d1b3a' : '#fff'}` : ''}">${STAGES[st]}</span>
       ${nx != null ? `<span class="meta"> · ${nx <= 0 ? '오늘 복습' : nx + '일 뒤 복습'}</span>` : ''}</p></div>`; }).join('')
     : '<div class="empty"><b>찾는 단어가 없어요</b>검색어를 바꿔 보세요.</div>';
 }
 addEventListener('claude:export', e => e.detail.setRows('#ll', W.map(x => { const c = S.cards[x.w]; return { 단어: x.w, 레벨: x.lv, 주제: x.tag, 품사: x.pos, 뜻: x.ko, 예문: x.ss.map(plain).join(' / '), 해석: x.ss.map(o => o.ko).join(' / '), 단계: STAGES[stage(c)], '다음 복습': c && c.st === 'review' ? dkey(c.due) : '' }; })));
+
+// ── 실전 연습: 듣기 · 말하기 · 문법(Part 5) · 독해(Part 7)
+// 단어 앱이 못 채우는 네 가지(듣기 속도, 말하기, 문법, 긴 지문 읽기)를 시험·실제 상황 형식으로 연습해요.
+const GR = window.GRAMMAR || [], RD = window.READING || [];
+const RATES = [0.8, 0.9, 1, 1.1, 1.25, 1.4], RATE_GOAL = 3; // 1.0배 = 보통 원어민 속도, 목표 1.1배
+const rlabel = r => (r === 1 ? '1.0' : String(r)) + '배';
+const WPM_GOAL = 150; // 토익 Part 7을 시간 안에 풀려면 분당 150단어 안팎이 필요해요
+let dr = null, dtick = 0;
+// 문법·독해 단계: 1 초급 · 2 중급 · 3 고급. 처음에는 단어 레벨에 맞춰 시작하고, 잘하면 올라가요
+const LV3N = ['', '초급', '중급', '고급'];
+const lv3 = () => (S.level || 1) <= 2 ? 1 : S.level <= 4 ? 2 : 3;
+const gLv = () => S.px.gl || lv3(), rLv = () => S.px.rl || lv3();
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const mmss = s => Math.floor(s / 60) + ':' + pad(Math.floor(s % 60));
+const pick1 = a => a[Math.floor(Math.random() * a.length)];
+const stemOf = w => w.length > 4 ? w.slice(0, w.length - (/[ey]$/.test(w) ? 1 : 0)) : w;
+// 순서를 지키며 겹치는 단어(LCS): 몇 단어를 맞게 썼는지·말했는지
+function lcsHit(want, got) {
+  const m = want.length, n = got.length, d = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = want[i - 1] === got[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]);
+  const hit = new Array(m).fill(false); let i = m, j = n;
+  while (i && j) { if (want[i - 1] === got[j - 1]) { hit[i - 1] = true; i--; j--; } else if (d[i - 1][j] >= d[i][j - 1]) i--; else j--; }
+  return { n: d[m][n], hit };
+}
+const wdiff = (want, r) => `<p class="wdiff">${want.map((w, i) => r.hit[i] ? esc(w) : `<span class="m">${esc(w)}</span>`).join(' ')}</p>`;
+// 배운 단어의 예문으로 연습해요 (배운 단어가 적으면 지금 레벨까지의 단어)
+function sentPool() {
+  let ws = Object.keys(S.cards).filter(w => byW[w]);
+  if (ws.length < 12) ws = W.filter(x => x.lv <= Math.max(1, S.level || 1)).map(x => x.w);
+  return ws;
+}
+function drFrame(inner) {
+  const pct = Math.round(dr.i / dr.n * 100);
+  $('#v-learn').innerHTML = `<div class="learn">
+    <div class="top"><button class="x" data-dquit aria-label="그만하기">✕</button><div class="bar"><i style="width:${pct}%"></i></div><span class="meta">${dr.i}/${dr.n}</span></div>
+    ${inner}</div>`;
+}
+function drBegin(d) { clearInterval(dtick); sess = null; pt = null; dr = d; tab = 'learn'; show('learn'); }
+function drCount(ok) { const d = dayRec(); d.t++; dr.done++; if (ok) { d.c++; dr.right++; S.xp += 5; d.xp += 5; } }
+const nextRow = (label = '계속하기') => `<div class="row" style="margin-top:14px"><button class="btn" data-dnext>${label}</button></div>`;
+function drShowFb(h, label) { $('#fb').innerHTML = h + nextRow(label); const n = $('[data-dnext]'); if (n) n.focus({ preventScroll: true }); $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+function drNext() { dr.i++; ({ lis: lisStep, spk: spkStep, gram: gramStep })[dr.kind](); }
+function drDone(title, stats, msgs, extra = '') {
+  clearInterval(dtick);
+  const k = dr.kind; dr = null; save();
+  $('#v-learn').innerHTML = `<div class="learn"><div class="q done">
+    <span class="qtype">${esc(title)}</span>
+    <div class="stats">${stats.map(([b, l]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+    ${msgs.filter(Boolean).map(m => `<p class="note">${esc(m)}</p>`).join('')}${extra}
+    <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" data-dgo="${k}">한 번 더</button><button class="btn ghost sm" data-dquit>실전 연습으로</button></div>
+  </div></div>`;
+}
+function tickStart() {
+  clearInterval(dtick);
+  dtick = setInterval(() => {
+    const el = $('#tm'); if (!el || !dr || !dr.cur || dr.cur.answered) return clearInterval(dtick);
+    const s = (Date.now() - dr.cur.t0) / 1000;
+    el.textContent = mmss(s) + ' · 목표 ' + mmss(dr.goal); el.classList.toggle('over', s > dr.goal);
+  }, 1000);
+}
+
+// ── 듣기 훈련: 글자 없이 소리만 듣고 풀기. 잘 들으면 다음 회차 속도가 올라가요
+function startListen() {
+  if (!canSpeak()) { toast('이 기기에서는 소리를 낼 수 없어요'); return; }
+  const pool = sentPool();
+  const items = shuffle(pool).slice(0, 10).map((w, i) => { const x = byW[w]; return { x, s: pick1(x.ss), t: i % (S.px.lr >= RATE_GOAL ? 2 : 3) === (S.px.lr >= RATE_GOAL ? 1 : 2) ? 'dict' : 'mean' }; });
+  drBegin({ kind: 'lis', items, pool, i: 0, n: items.length, right: 0, done: 0, plays: 0, rate: RATES[S.px.lr] });
+  lisStep();
+}
+function lisPlay(r) { const it = dr.items[dr.i]; if (!r) dr.cur.plays++; speak(plain(it.s), r || dr.rate); const p = $('#plays'); if (p && !dr.cur.answered) p.textContent = `${dr.cur.plays}번 들었어요 · 한 번에 알아듣는 게 목표예요`; }
+function lisStep() {
+  if (dr.i >= dr.n) return lisDone();
+  const it = dr.items[dr.i]; dr.cur = { plays: 0, answered: false, pick: null };
+  const head = `<div class="qhead"><span class="qtype">듣기 훈련 · ${rlabel(dr.rate)} · ${it.t === 'mean' ? '듣고 뜻 고르기' : '문장 받아쓰기'}</span></div>`;
+  const play = `<button class="spk huge" data-lplay aria-label="문장 다시 듣기">${ICON}</button><p class="meta" style="text-align:center" id="plays">글자 없이 소리만 듣고 풀어요</p>`;
+  let body;
+  if (it.t === 'mean') {
+    const others = shuffle(dr.pool.filter(w => w !== it.x.w)).slice(0, 3).map(w => pick1(byW[w].ss));
+    const opts = dr.cur.opts = shuffle([it.s, ...others]);
+    body = `<div class="opts">${opts.map((o, i) => `<button class="opt" data-di="${i}"><kbd>${i + 1}</kbd>${esc(o.ko)}</button>`).join('')}</div><button class="idk" data-di="-1">잘 안 들려요</button>`;
+  } else {
+    body = `<form class="type" id="df"><input id="dti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="들린 문장" placeholder="들린 문장을 그대로 쓰세요"><button class="btn sm">확인</button></form>
+      <div class="hint">${toks(plain(it.s)).length}단어 · 대소문자와 문장 부호는 안 봐요 · 80% 이상 맞으면 정답</div>
+      <button class="idk" data-dgive>잘 안 들려요</button>`;
+  }
+  drFrame(`<div class="q">${head}${play}${body}</div><div id="fb"></div>`);
+  lisPlay();
+  const ti = $('#dti'); if (ti) ti.focus();
+}
+function lisAnswer(ok, extra = '') {
+  const it = dr.items[dr.i]; dr.cur.answered = true; drCount(ok); dr.plays += dr.cur.plays;
+  document.querySelectorAll('[data-di]').forEach(b => { b.disabled = true; const k = +b.dataset.di; if (k >= 0 && dr.cur.opts && dr.cur.opts[k] === it.s) b.classList.add('ok'); else if (k >= 0 && k === dr.cur.pick) b.classList.add('bad'); });
+  const ti = $('#dti'); if (ti) ti.disabled = true;
+  save();
+  drShowFb(`<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${ok ? (dr.cur.plays <= 1 ? '한 번에 알아들었어요' : '정답!') : '이렇게 말했어요'}</h3>${extra}
+    <p class="sent">${marked(it.s)}</p><p class="meta">${esc(it.s.ko)}</p>
+    <div class="row"><button class="spk" data-lagain>${ICON}다시 듣기 (${rlabel(dr.rate)})</button><button class="spk" data-lslow>${ICON}느리게 듣기</button></div>
+    ${ok ? '' : '<p class="next">글자를 보면서 한 번 더 들어 보세요. 소리와 글자를 맞춰 보면 다음엔 들려요.</p>'}</div>`);
+}
+function lisCheck() {
+  const it = dr.items[dr.i], v = $('#dti').value.trim(); if (!v) return;
+  const want = toks(plain(it.s)), r = lcsHit(want, toks(v));
+  lisAnswer(r.n / want.length >= .8, `<p class="meta">내 답: ${esc(v)}</p>${wdiff(want, r)}<p class="meta">맞힌 단어 ${r.n}/${want.length}${r.n < want.length ? ' · 노란 단어를 놓쳤어요' : ''}</p>`);
+}
+function lisDone() {
+  const acc = dr.done ? dr.right / dr.done : 0, ap = dr.plays / Math.max(1, dr.done), li = S.px.lr;
+  let msg = '';
+  if (dr.done >= 6) {
+    if (acc >= .8 && ap <= 1.6 && li < RATES.length - 1) { S.px.lr = li + 1; msg = `잘 들었어요. 다음 듣기는 ${rlabel(RATES[li + 1])}로 빨라져요.`; }
+    else if (acc < .5 && li > 0) { S.px.lr = li - 1; msg = `조금 빨랐어요. 다음 듣기는 ${rlabel(RATES[li - 1])}로 천천히 해요.`; }
+    else msg = `다음에도 ${rlabel(RATES[li])}로 연습해요. 정답률 80% 이상에 다시 듣기를 줄이면 빨라져요.`;
+    S.px.lh.push({ at: Date.now(), acc, r: RATES[li] }); S.px.lh = S.px.lh.slice(-30);
+  }
+  drDone('듣기 훈련 완료', [[Math.round(acc * 100) + '%', '정답률'], [ap.toFixed(1) + '번', '문장당 들은 횟수'], [rlabel(RATES[li]), '이번 속도']],
+    [msg, '1.0배가 보통 원어민 속도예요. 1.1배를 편하게 알아들으면 토익 듣기 속도에 여유가 생겨요.']);
+}
+
+// ── 말하기: 따라 말하기 → 해석 보고 말하기 → 단어로 내 문장 만들기
+const SPKN = { shadow: '따라 말하기', trans: '해석 보고 영어로 말하기', free: '이 단어로 내 문장 말하기' };
+function startSpeak() {
+  const good = S.px.sh.length >= 2 && avg(S.px.sh.slice(-2).map(h => h.acc)) >= .75;
+  const types = good ? ['shadow', 'shadow', 'trans', 'trans', 'trans', 'free', 'free', 'free'] : ['shadow', 'shadow', 'shadow', 'trans', 'trans', 'trans', 'free', 'free'];
+  const items = shuffle(sentPool()).slice(0, 8).map((w, i) => { const x = byW[w]; return { x, s: pick1(x.ss), t: types[i] }; });
+  drBegin({ kind: 'spk', items, i: 0, n: items.length, right: 0, done: 0, heard: '', partial: '' });
+  spkStep();
+}
+function spkStep() {
+  if (dr.i >= dr.n) return spkDone();
+  const it = dr.items[dr.i]; dr.cur = { answered: false }; dr.heard = ''; dr.partial = '';
+  const head = `<div class="qhead"><span class="qtype">말하기 · ${SPKN[it.t]}</span></div>`;
+  const prompt = it.t === 'shadow' ? `<p class="sent">${marked(it.s)}</p><p class="meta">${esc(it.s.ko)}</p><div class="row" style="margin-top:12px">${spkBtn(plain(it.s), '예문 듣기')}</div><div class="hint">먼저 듣고, 같은 속도와 억양으로 따라 말하세요.</div>`
+    : it.t === 'trans' ? `<p class="sent">${esc(it.s.ko)}</p><div class="meta">핵심 단어: <b>${esc(it.x.w)}</b> · ${esc(it.x.ko)}</div><div class="hint">해석을 보고 영어로 말하세요. 예문과 똑같지 않아도 핵심 단어를 넣고 60% 이상 비슷하면 정답이에요.</div>`
+    : `<div class="word">${esc(it.x.w)}</div><div class="meta">${esc(it.x.pos)} · ${esc(it.x.ko)}</div><div class="hint">이 단어를 넣어 다섯 단어 이상인 내 문장을 말하세요. 회의나 이메일 상황을 떠올리면 쉬워요.</div>`;
+  const ctrl = dict ? `<button class="spk huge" id="mic" aria-label="말하기 시작">${MICI}</button>
+      <p class="meta" id="heard" style="text-align:center">마이크를 누르고 말하세요. 다 말하면 확인을 누르세요.</p>
+      <div class="row" style="justify-content:center"><button class="btn sm" id="b-dcheck">확인</button><button class="idk" data-dself>마이크 없이 하기</button></div>`
+    : `<p class="meta" style="text-align:center;margin-top:18px">이 기기에서는 음성 인식을 쓸 수 없어요. 소리 내어 말한 다음 예시와 비교해 보세요.</p>
+      <div class="row" style="justify-content:center"><button class="btn sm" data-dself>말했어요 · 예시 보기</button></div>`;
+  drFrame(`<div class="q">${head}${prompt}${ctrl}</div><div id="fb"></div>`);
+}
+function spkRef(it) {
+  return it.t === 'free' ? `<p class="meta" style="margin-top:10px">예문과 비교해 보세요</p>${it.x.ss.map(s => `<p>${marked(s)}</p>`).join('')}`
+    : `<p class="sent">${marked(it.s)}</p><p class="meta">${esc(it.s.ko)}</p>`;
+}
+function spkCheck() {
+  const it = dr.items[dr.i], heard = (dr.heard + ' ' + dr.partial).trim();
+  if (dict) dict.stop().catch(() => {});
+  const got = toks(heard), want = toks(plain(it.s)), f = form(it.s).toLowerCase();
+  const keyOk = got.some(t => t === f || t.startsWith(stemOf(it.x.w)));
+  const r = lcsHit(want, got), p = r.n / want.length;
+  const ok = it.t === 'shadow' ? p >= .7 && keyOk : it.t === 'trans' ? p >= .6 && keyOk : keyOk && got.length >= 5;
+  dr.cur.answered = true; drCount(ok); save();
+  const detail = it.t === 'free' ? `<p class="meta">${keyOk ? '핵심 단어를 넣었어요' : '핵심 단어가 안 들렸어요'} · ${got.length}단어${got.length < 5 ? ' (다섯 단어 이상으로)' : ''}</p>`
+    : `${wdiff(want, r)}<p class="meta">예문과 겹친 단어 ${r.n}/${want.length}${keyOk ? '' : ' · 핵심 단어가 안 들렸어요'}</p>`;
+  const title = ok ? { shadow: '잘 따라 했어요', trans: '잘 말했어요', free: '좋은 문장이에요' }[it.t] : '한 번 더 들어 보고 말해 보세요';
+  drShowFb(`<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${title}</h3><p class="meta">들린 말: ${esc(heard || '(인식된 말 없음)')}</p>${detail}${spkRef(it)}
+    <div class="row">${spkBtn(plain(it.s), '예문 듣기')}</div></div>`);
+}
+// 마이크 없이: 소리 내어 말한 뒤 예시를 보고 스스로 채점
+function spkSelf() {
+  const it = dr.items[dr.i]; if (dict) dict.stop().catch(() => {});
+  dr.cur.answered = true;
+  $('#fb').innerHTML = `<div class="fb new"><h3>예시와 비교해 보세요</h3>${spkRef(it)}<div class="row">${spkBtn(plain(it.s), '예문 듣기')}</div></div>
+    <div class="row" style="margin-top:14px"><button class="btn" data-dselfok="1">비슷하게 말했어요</button><button class="btn ghost sm" data-dselfok="0">막혔어요</button></div>`;
+  $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function spkDone() {
+  const acc = dr.done ? dr.right / dr.done : 0;
+  if (dr.done) { S.px.sh.push({ at: Date.now(), acc }); S.px.sh = S.px.sh.slice(-30); }
+  drDone('말하기 완료', [[Math.round(acc * 100) + '%', '잘 말한 비율'], [String(dr.done), '문장'], ['3단계', '따라→해석→내 문장']],
+    [acc >= .75 ? '배운 단어가 입에서 나오고 있어요. 내 문장 만들기를 늘리면 실제 회화에 가까워져요.' : '막힌 문장은 예문 듣기를 두세 번 따라 한 다음 다시 말해 보세요. 따라 말하기가 쌓이면 해석 보고 말하기가 쉬워져요.']);
+}
+
+// ── 문법 (토익 Part 5): 틀린 문제는 다음 회차에, 약한 유형은 먼저
+function typeAcc() {
+  const t = {};
+  for (const q of GR) { const r = S.px.g[q.id]; if (!r) continue; const o = t[q.type] || (t[q.type] = { n: 0, ok: 0 }); o.n += r.n; o.ok += r.ok; }
+  for (const k in t) t[k].p = t[k].ok / t[k].n;
+  return t;
+}
+function startGram() {
+  if (!GR.length) return;
+  const P = S.px; P.gs++; P.gl = gLv();
+  const L = P.gl, ta = typeAcc(), pa = q => ta[q.type] ? ta[q.type].p : .5;
+  // 틀린 문제 복습(최대 3) → 지금 단계의 새 문제(약한 유형부터, 7문제까지) → 아래 단계 새 문제 → 오래된 복습
+  const due = shuffle(GR.filter(q => q.lv <= L && P.g[q.id] && P.g[q.id].miss && P.g[q.id].due <= P.gs)).slice(0, 3);
+  const at = shuffle(GR.filter(q => q.lv === L && !P.g[q.id])).sort((a, b) => pa(a) - pa(b));
+  const low = shuffle(GR.filter(q => q.lv < L && !P.g[q.id]));
+  const seen = GR.filter(q => q.lv <= L && P.g[q.id] && !due.includes(q)).sort((a, b) => P.g[a.id].due - P.g[b.id].due);
+  const pickd = [...due];
+  for (const q of at) if (pickd.length < 7) pickd.push(q);
+  for (const q of [...low, ...at, ...seen]) if (pickd.length < 10 && !pickd.includes(q)) pickd.push(q);
+  const items = shuffle(pickd).map(q => ({ q, order: shuffle([0, 1, 2, 3]) }));
+  drBegin({ kind: 'gram', items, i: 0, n: items.length, right: 0, done: 0, secs: [], miss: [], goal: 20, lv: L, atN: 0, atOk: 0 });
+  gramStep();
+}
+function gramStep() {
+  if (dr.i >= dr.n) return gramDone();
+  const it = dr.items[dr.i], q = it.q; dr.cur = { answered: false, t0: Date.now() };
+  const again = S.px.g[q.id] && S.px.g[q.id].miss;
+  drFrame(`<div class="q"><div class="qhead"><span class="qtype">문법 ${LV3N[q.lv]} · ${esc(q.type)}${again ? ' · 지난번에 틀린 문제' : ''}</span><span class="tm" id="tm">0:00 · 목표 0:20</span></div>
+    <p class="sent">${esc(q.q).replace('___', '<u>&nbsp;</u>')}</p>
+    <div class="opts">${it.order.map((k, i) => `<button class="opt" data-di="${i}"><kbd>${i + 1}</kbd>${esc(q.opts[k])}</button>`).join('')}</div>
+    <button class="idk" data-di="-1">모르겠어요</button></div><div id="fb"></div>`);
+  tickStart();
+}
+function gramAnswer(k) {
+  const it = dr.items[dr.i], q = it.q, sec = (Date.now() - dr.cur.t0) / 1000;
+  dr.cur.answered = true; clearInterval(dtick);
+  const chosen = k >= 0 ? it.order[k] : -1, ok = chosen === q.a;
+  document.querySelectorAll('[data-di]').forEach(b => { b.disabled = true; const j = +b.dataset.di; if (j >= 0 && it.order[j] === q.a) b.classList.add('ok'); else if (j >= 0 && j === k) b.classList.add('bad'); });
+  drCount(ok); dr.secs.push(sec);
+  if (q.lv === dr.lv) { dr.atN++; if (ok) dr.atOk++; }
+  const r = S.px.g[q.id] || (S.px.g[q.id] = { n: 0, ok: 0, miss: false, due: 0 });
+  r.n++;
+  if (ok) { r.ok++; r.due = S.px.gs + (r.miss ? 3 : 8); r.miss = false; } else { r.miss = true; r.due = S.px.gs + 1; dr.miss.push(q.type); }
+  save();
+  const full = esc(q.q).replace('___', `<mark>${esc(q.opts[q.a])}</mark>`);
+  drShowFb(`<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${ok ? `정답 · ${Math.round(sec)}초` : `정답: ${esc(q.opts[q.a])}`}</h3>
+    <p class="sent">${full}</p><div class="tip">${esc(q.ex)}</div>
+    ${sec > 20 ? `<p class="next">${Math.round(sec)}초 걸렸어요. Part 5는 한 문제 20초 안팎으로 풀어야 독해 시간이 남아요.</p>` : ''}
+    ${ok ? '' : '<p class="next">이 문제는 다음 문법 연습에서 다시 나와요.</p>'}</div>`);
+}
+function gramDone() {
+  const acc = dr.done ? dr.right / dr.done : 0, sec = avg(dr.secs) || 0;
+  const P = S.px, L = dr.lv, atAcc = dr.atN ? dr.atOk / dr.atN : acc;
+  let lvMsg = '';
+  if (dr.done) { P.gh.push({ at: Date.now(), acc, sec, lv: L }); P.gh = P.gh.slice(-30); }
+  if (dr.atN >= 5 && atAcc >= .8 && L < 3) { P.gl = L + 1; lvMsg = `${LV3N[L]} 문제를 ${Math.round(atAcc * 100)}% 맞혔어요. 다음 문법은 ${LV3N[L + 1]} 문제가 나와요.`; }
+  else if (dr.done >= 6 && acc < .5 && L > 1) { P.gl = L - 1; lvMsg = `조금 어려웠어요. 다음 문법은 ${LV3N[L - 1]} 문제로 다지고 다시 올라가요.`; }
+  else lvMsg = L < 3 ? `지금 ${LV3N[L]} 단계예요. ${LV3N[L]} 문제를 80% 이상 맞히면 ${LV3N[L + 1]}으로 올라가요.` : '고급 단계예요. 도치, 가정법, 짝꿍 어휘까지 토익 고득점 유형이에요.';
+  const weak = [...new Set(dr.miss)];
+  const seen = GR.filter(q => S.px.g[q.id]).length;
+  drDone('문법 연습 완료', [[Math.round(acc * 100) + '%', '정답률'], [Math.round(sec) + '초', '문제당 평균'], [`${seen}/${GR.length}`, '풀어 본 문제']],
+    [lvMsg, weak.length ? `다시 볼 유형: ${weak.join(', ')}. 틀린 문제는 다음 회차에 다시 나와요.` : '틀린 문제 없이 끝냈어요.', sec > 20 ? '정답률을 지키면서 문제당 20초를 목표로 속도를 올려 보세요.' : '']);
+}
+
+// ── 독해 (토익 Part 7): 시간을 재고 분당 읽은 단어 수를 기록
+const wcount = t => t.split(/\s+/).filter(Boolean).length;
+function wordsIn(text) {
+  const lt = ' ' + text.toLowerCase().replace(/[^a-z]+/g, ' ') + ' ';
+  return W.filter(x => x.w.length > 4 ? lt.includes(' ' + stemOf(x.w)) : lt.includes(' ' + x.w + ' ') || lt.includes(' ' + x.w + 's ')).sort((a, b) => b.lv - a.lv).slice(0, 12); // 어려운 단어부터
+}
+function startRead(id) {
+  if (!RD.length) return;
+  const P = S.px, R = P.r; P.rl = rLv();
+  // 지금 단계의 안 읽은 지문 → 아래 단계의 안 읽은 지문 → 정답률이 낮았던 지문
+  let p = id ? RD.find(x => x.id === id) : RD.find(x => x.lv === P.rl && !R[x.id]) || RD.find(x => x.lv < P.rl && !R[x.id]);
+  if (!p) p = RD.filter(x => x.lv <= P.rl).sort((a, b) => R[a.id].ok / R[a.id].n - R[b.id].ok / R[b.id].n || R[a.id].at - R[b.id].at)[0];
+  const qs = p.qs.map(q => ({ q: q[0], o: q[1], a: q[2] - 1, ex: q[3], order: q[4] ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]), pick: -1 }));
+  drBegin({ kind: 'read', p, qs, i: 0, n: qs.length, right: 0, done: 0, goal: qs.length * 60, cur: { answered: false, t0: Date.now() } });
+  const paras = p.text.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('');
+  drFrame(`<div class="q read"><div class="qhead"><span class="qtype">독해 ${LV3N[p.lv]} · ${esc(p.kind)} · ${wcount(p.text)}단어</span><span class="tm" id="tm">0:00 · 목표 ${mmss(dr.goal)}</span></div>
+    <div class="psg">${paras}</div>
+    ${qs.map((q, qi) => `<div class="rq"><p class="rqq"><b>${qi + 1}.</b> ${esc(q.q)}</p><div class="opts">${q.order.map((k, i) => `<button class="opt" data-ri="${qi}:${i}" aria-pressed="false"><kbd>${'ABCD'[i]}</kbd>${esc(q.o[k])}</button>`).join('')}</div></div>`).join('')}
+    <div class="row" style="margin-top:18px"><button class="btn" id="b-rsub" disabled>답 제출</button><span class="meta" id="rleft">${qs.length}문제 남음</span></div></div><div id="fb"></div>`);
+  tickStart();
+}
+function readPick(qi, i) {
+  if (dr.cur.answered) return;
+  dr.qs[qi].pick = i;
+  document.querySelectorAll(`[data-ri^="${qi}:"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ri === qi + ':' + i)));
+  const left = dr.qs.filter(q => q.pick < 0).length;
+  dr.i = dr.n - left; $('.top .bar i').style.width = Math.round(dr.i / dr.n * 100) + '%'; $('.top .meta').textContent = dr.i + '/' + dr.n;
+  $('#rleft').textContent = left ? left + '문제 남음' : '다 골랐어요';
+  $('#b-rsub').disabled = !!left;
+}
+function readSubmit() {
+  const p = dr.p, sec = Math.max(1, (Date.now() - dr.cur.t0) / 1000); dr.cur.answered = true; clearInterval(dtick);
+  let ok = 0;
+  dr.qs.forEach((q, qi) => {
+    const good = q.order[q.pick] === q.a; if (good) ok++; drCount(good);
+    document.querySelectorAll(`[data-ri^="${qi}:"]`).forEach(b => { b.disabled = true; const i = +b.dataset.ri.split(':')[1]; if (q.order[i] === q.a) b.classList.add('ok'); else if (i === q.pick) b.classList.add('bad'); });
+  });
+  const wpm = wcount(p.text) / (sec / 60), n = dr.qs.length, real = wpm <= 450; // 분당 450단어보다 빠르면 읽지 않고 고른 것으로 보고 속도 기록에서 빼요
+  S.px.r[p.id] = { ok, n, sec: Math.round(sec), wpm: real ? Math.round(wpm) : null, at: Date.now() };
+  // 단계 조정: 지금 단계 지문 최근 두 개를 모두 80% 이상 맞히면 올라가고, 두 개 모두 50%보다 낮으면 내려가요
+  const L = S.px.rl, mine = RD.filter(x => x.lv === L && S.px.r[x.id]).map(x => S.px.r[x.id]).sort((a, b) => a.at - b.at).slice(-2);
+  let lvMsg = '';
+  if (p.lv === L && mine.length === 2 && mine.every(r => r.ok / r.n >= .8) && L < 3) { S.px.rl = L + 1; lvMsg = `${LV3N[L]} 지문 두 개를 잘 풀었어요. 다음 지문은 ${LV3N[L + 1]}${L + 1 === 3 ? '(이중 지문, 문장 넣기)' : ''}으로 올라가요.`; }
+  else if (p.lv === L && mine.length === 2 && mine.every(r => r.ok / r.n < .5) && L > 1) { S.px.rl = L - 1; lvMsg = `다음 지문은 ${LV3N[L - 1]}으로 다지고 다시 올라가요.`; }
+  save();
+  const vocab = wordsIn(p.text);
+  $('#fb').innerHTML = `<div class="fb ${ok === n ? 'ok' : 'bad'}"><h3>${ok}/${n} 정답 · ${mmss(sec)}</h3>
+    <p>${!real ? '너무 빨리 풀어서 이번 속도는 기록하지 않았어요. 지문을 읽고 풀어 보세요.' : `분당 <b>${Math.round(wpm)}</b>단어 · ${sec > dr.goal ? `목표(${mmss(dr.goal)})보다 ${mmss(sec - dr.goal)} 더 걸렸어요` : ok === n ? '토익 속도 안에 다 맞혔어요' : '시간은 충분해요. 속도보다 정확도를 먼저 올려 보세요'}`}</p>
+    ${dr.qs.map((q, qi) => `<p class="meta" style="margin-top:10px"><b>${qi + 1}. ${q.order[q.pick] === q.a ? '정답' : '오답 · 정답은 ' + esc(q.o[q.a])}</b></p><p>${esc(q.ex)}</p>`).join('')}
+    ${vocab.length ? `<p class="meta" style="margin-top:14px">이 지문에 나온 단어장 단어</p><div class="vchips">${vocab.map(x => `<span><b>${esc(x.w)}</b> ${esc(x.ko)}</span>`).join('')}</div>` : ''}
+    ${lvMsg ? `<p><b>${esc(lvMsg)}</b></p>` : ''}
+    <p class="next">토익 Part 7은 문제당 1분 안팎이에요. 처음엔 정확하게, 익숙해지면 분당 ${WPM_GOAL}단어를 목표로 하세요.</p></div>
+    <div class="row" style="margin-top:14px"><button class="btn" data-dgo="read">다음 지문</button><button class="btn ghost sm" data-dquit>실전 연습으로</button></div>`;
+  $('#fb').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  dr = { kind: 'read', over: true };
+}
+
+// ── 실전 연습 화면: 토익 준비도 + 네 가지 연습
+function readiness() {
+  const P = S.px, toe = W.filter(x => x.tag === '토익' && !x.adv), toeK = toe.filter(x => stage(S.cards[x.w]) >= 2).length;
+  const ga = avg(P.gh.slice(-3).map(h => h.acc)), gseen = GR.filter(q => P.g[q.id]).length;
+  const rds = Object.values(P.r).sort((a, b) => a.at - b.at), rw = avg(rds.filter(r => r.wpm).slice(-3).map(r => r.wpm)), racc = avg(rds.slice(-3).map(r => r.ok / r.n));
+  const sa = avg(P.sh.slice(-3).map(h => h.acc));
+  return [
+    { k: 'word', ic: 'book', t: '토익 단어', p: toeK / toe.length, v: `${toeK}/${toe.length}개 익숙해짐`, n: '토익 실전 단어 중 "익숙해짐" 이상' },
+    { k: 'lis', ic: 'ear', t: '듣기 속도', p: Math.min(1, (P.lr + 1) / (RATE_GOAL + 1)), v: `${rlabel(RATES[P.lr])} · 목표 ${rlabel(RATES[RATE_GOAL])}`, n: P.lh.length ? `${P.lh.length}회 연습` : '아직 안 해 봤어요' },
+    { k: 'gram', ic: 'check', t: '문법', p: ga == null ? 0 : (gLv() - 1 + ga) / 3, v: ga == null ? `${LV3N[gLv()]}부터 시작` : `${LV3N[gLv()]} · 최근 정답률 ${Math.round(ga * 100)}%`, n: `${gseen}/${GR.length}문제 풀어 봄 · 초급→중급→고급` },
+    { k: 'read', ic: 'clock', t: '독해', p: racc == null ? 0 : (rLv() - 1 + (rw == null ? .5 : Math.min(1, rw / WPM_GOAL)) * racc) / 3,
+      v: racc == null ? `${LV3N[rLv()]}부터 시작` : `${LV3N[rLv()]} · ${rw == null ? `정답률 ${Math.round(racc * 100)}%` : `분당 ${Math.round(rw)}단어`}`,
+      n: racc == null ? `${RD.length}개 지문 · 초급→중급→고급` : `최근 정답률 ${Math.round(racc * 100)}% · ${rds.length}/${RD.length}개 읽음 · ${rw == null ? '속도는 지문을 다 읽고 풀면 기록돼요' : `목표 분당 ${WPM_GOAL}단어`}` },
+    { k: 'spk', ic: 'mic', t: '말하기', p: sa ?? 0, v: sa == null ? '아직 안 해 봤어요' : `최근 ${Math.round(sa * 100)}% 잘 말함`, n: dict ? '음성 인식으로 채점' : '스스로 비교해서 채점' }
+  ];
+}
+function drillView() {
+  const el = $('#v-drill'), P = S.px, rows = readiness();
+  const pr = rows.filter(r => r.k !== 'word').sort((a, b) => a.p - b.p)[0].k;
+  const cards = [
+    { k: 'lis', ic: 'ear', t: '듣기 훈련', d: '글자 없이 소리만 듣고 뜻 고르기와 문장 받아쓰기. 잘 들으면 속도가 0.8배에서 1.4배까지 올라가고, 배운 단어의 예문이라 레벨이 오를수록 문장도 어려워져요.', s: `지금 ${rlabel(RATES[P.lr])} · 10문장 · 약 4분`, off: !canSpeak() && '이 기기에서는 소리를 낼 수 없어요' },
+    { k: 'spk', ic: 'mic', t: '말하기', d: '따라 말하기 → 해석 보고 영어로 말하기 → 단어로 내 문장 만들기. 배운 단어를 입으로 꺼내는 연습이에요.', s: `8문장 · 약 5분 · ${dict ? '음성 인식으로 채점' : '마이크가 없으면 예시와 비교'}` },
+    { k: 'gram', ic: 'check', t: '문법 · Part 5', d: `토익 빈칸 문법 ${GR.length}문제, ${new Set(GR.map(q => q.type)).size}가지 유형. 초급 기본 자리 문제부터 고급 도치·가정법·짝꿍 어휘까지, 80% 이상 맞히면 단계가 올라가요.`, s: `지금 ${LV3N[gLv()]} · 10문제 · 한 문제 20초 목표` },
+    { k: 'read', ic: 'clock', t: '독해 · Part 7', d: `지문 ${RD.length}개: 초급 짧은 공지부터 고급 이중 지문·문장 넣기·의도 파악까지. 시간을 재고 분당 읽은 단어 수를 보여줘요.`, s: `지금 ${LV3N[rLv()]} · 지문 1개 · 문제당 1분 목표` }
+  ];
+  el.innerHTML = `<div class="dhead"><h2>실전 연습</h2><p>단어를 시험 문제와 실제 말하기로 이어 주는 네 가지 연습이에요. 하루 하나씩, 추천부터 해 보세요.</p></div>
+    <div class="grid"><div class="side">
+      <div class="dgrid">${cards.map(c => `<div class="card dcard${c.k === pr ? ' rec' : ''}">
+        <div class="dt">${ic(c.ic)}<h3>${c.t}</h3>${c.k === pr ? '<span class="tag hot">오늘 추천</span>' : ''}</div>
+        <p>${c.d}</p><p class="note">${c.off || c.s}</p>
+        <button class="btn sm" data-dgo="${c.k}"${c.off ? ' disabled' : ''}>시작</button></div>`).join('')}</div>
+    </div><div class="side">
+      <div class="card"><div class="hd"><h3>토익 준비도</h3><span>점수 예측이 아니에요</span></div>
+        ${rows.map(r => `<div class="rrow">${ic(r.ic)}<div><div class="rt"><b>${r.t}</b><span>${esc(r.v)}</span></div><div class="rbar"><i style="width:${Math.round(Math.min(1, r.p) * 100)}%"></i></div><small>${esc(r.n)}</small></div></div>`).join('')}
+        <p class="note">시험에 필요한 다섯 가지가 얼마나 준비됐는지 보여줘요. 막대가 고르게 차야 점수가 안정적으로 올라요.</p></div>
+    </div></div>`;
+}
 
 // 좁은 화면에서 세로로 쌓이는 표: 각 칸에 열 제목을 붙여요
 document.querySelectorAll('table.stack').forEach(t => {
@@ -691,6 +1049,29 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.tab) return go(b.dataset.tab);
   if (b.dataset.say) return speak(b.dataset.say);
+  // 실전 연습
+  if (b.hasAttribute('data-dquit')) { clearInterval(dtick); if (dict) dict.stop().catch(() => {}); return go('drill'); }
+  if (b.dataset.dgo) { const k = b.dataset.dgo; return k === 'lis' ? startListen() : k === 'spk' ? startSpeak() : k === 'gram' ? startGram() : startRead(); }
+  if (dr && !dr.over) {
+    if (b.hasAttribute('data-dnext')) return drNext();
+    if (b.dataset.di != null && !dr.cur.answered) { const k = +b.dataset.di; if (dr.kind === 'gram') return gramAnswer(k); dr.cur.pick = k; return lisAnswer(k >= 0 && dr.cur.opts[k] === dr.items[dr.i].s); }
+    if (b.hasAttribute('data-lplay')) return lisPlay();
+    if (b.hasAttribute('data-lagain')) return speak(plain(dr.items[dr.i].s), dr.rate);
+    if (b.hasAttribute('data-lslow')) return speak(plain(dr.items[dr.i].s), .8);
+    if (b.hasAttribute('data-dgive') && !dr.cur.answered) return lisAnswer(false);
+    if (b.dataset.ri) { const [q, i] = b.dataset.ri.split(':').map(Number); return readPick(q, i); }
+    if (b.id === 'b-rsub') return readSubmit();
+    if (b.id === 'b-dcheck' && !dr.cur.answered) return spkCheck();
+    if (b.hasAttribute('data-dself') && !dr.cur.answered) return spkSelf();
+    if (b.dataset.dselfok) { drCount(b.dataset.dselfok === '1'); save(); return drNext(); }
+    if (b.id === 'mic') {
+      if (!dict || dr.cur.answered) return;
+      if (b.dataset.on) { dict.stop().catch(() => {}); return; }
+      dr.heard = ''; dr.partial = '';
+      dict.start().catch(err => { if (err && err.code === 'not_granted') { dict = null; spkStep(); } });
+      return;
+    }
+  }
   if (b.dataset.answer) { S.pick = b.dataset.answer; save(); return home(); }
   if (b.dataset.switch && sess && !sess.answered) { sess.q[sess.i].force = b.dataset.switch; return step(); }
   if (b.dataset.topic) { S.topic = b.dataset.topic; save(); return home(); }
@@ -727,16 +1108,19 @@ document.addEventListener('click', e => {
     }
   }
 });
-document.addEventListener('submit', e => { if (e.target.id === 'tf') { e.preventDefault(); if (sess && !sess.answered) checkTyped(); } });
+document.addEventListener('submit', e => {
+  if (e.target.id === 'tf') { e.preventDefault(); if (sess && !sess.answered) checkTyped(); }
+  if (e.target.id === 'df') { e.preventDefault(); if (dr && dr.cur && !dr.cur.answered) lisCheck(); }
+});
 document.addEventListener('input', e => { if (e.target.id === 'lq') { lf.q = e.target.value.trim(); listView(); } });
 document.addEventListener('keydown', e => {
   if (tab !== 'learn' || e.target.tagName === 'INPUT') return;
   const n = +e.key;
-  if (n >= 1 && n <= 4) { const b = document.querySelector(`[data-oi="${n - 1}"]:not(:disabled),[data-pi="${n - 1}"]:not(:disabled)`); if (b) { e.preventDefault(); b.click(); } }
-  else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { const b = $('[data-next]'); if (b) { e.preventDefault(); b.click(); } }
+  if (n >= 1 && n <= 4) { const b = document.querySelector(`[data-oi="${n - 1}"]:not(:disabled),[data-pi="${n - 1}"]:not(:disabled),[data-di="${n - 1}"]:not(:disabled)`); if (b) { e.preventDefault(); b.click(); } }
+  else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { const b = $('[data-next],[data-dnext]'); if (b) { e.preventDefault(); b.click(); } }
 });
-MIC.partial = ({ text }) => { if (!sess) return; sess.partial = text; const h = $('#heard'); if (h) h.textContent = (sess.heard + ' ' + text).trim(); };
-MIC.final = ({ text }) => { if (!sess) return; sess.heard = (sess.heard + ' ' + text).trim(); sess.partial = ''; const h = $('#heard'); if (h) h.textContent = sess.heard; };
+MIC.partial = ({ text }) => { const m = sess || dr; if (!m) return; m.partial = text; const h = $('#heard'); if (h) h.textContent = (m.heard + ' ' + text).trim(); };
+MIC.final = ({ text }) => { const m = sess || dr; if (!m) return; m.heard = (m.heard + ' ' + text).trim(); m.partial = ''; const h = $('#heard'); if (h) h.textContent = m.heard; };
 MIC.state = ({ state }) => { const m = $('#mic'); if (!m) return; const on = state === 'listening'; m.style.background = on ? 'var(--red)' : ''; if (on) m.dataset.on = '1'; else delete m.dataset.on; m.setAttribute('aria-label', on ? '말하기 멈추기' : '말하기 시작'); };
 
 render();

@@ -256,3 +256,4 @@ concur|The judges *concurred* with the decision.|심사위원들은 그 결정�
 verbatim|The quote was printed *verbatim*.|인용문은 글자 그대로 실렸다.
 dissent|She voiced *dissent* at the meeting.|그녀는 회의에서 반대 의견을 냈다.
 `);
+markAdv(`insolvent underwrite arrears cartel divest escrow fiduciary jurisdiction moratorium quorum dichotomy antithesis innuendo postulate tenet`);

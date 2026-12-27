@@ -597,7 +597,7 @@ const page=decodeURIComponent(location.pathname.split('/').pop()),demo=page==='�
 function makeClass(config,random=Math.random){
  const seats=new Map(),pick=([a,b])=>a+(b-a)*random(),zero=()=>[0,0,0,0,0,0]
  let phase='wait',since=0,last=0,at=0,stage=0,end=0,turn=0,watch=false,fake=-10,round=0,rank=[],rushAt=-1,double=false,intro=0
- const noItem=()=>({item:0,gift:0,gifted:false,hit:null,safe:0,esc:-1,sent:null,st:{caught:0,shots:0,took:0,close:0,hold:0}}),shots=[]
+ const noItem=()=>({item:0,gift:0,gifted:false,hit:null,safe:0,esc:-1,sent:null,st:{caught:0,shots:0,took:0,close:0,hold:0,art:-1}}),shots=[]
  let judged=true,baitOk=0,hits=0,shotOk=0
  const online=()=>[...seats.values()].filter(p=>p.on), team=()=>[...seats.values()].filter(p=>p.in)
  function join(id,data,time){
@@ -707,7 +707,7 @@ function makeClass(config,random=Math.random){
    for(let p of players)if(p.act!==-1){
     const n=p.act,d=n===5?config.paint:config.fun
     p.pr[n]=Math.min(1,p.pr[n]+Math.max(0,next-at)*speed(n,at-p.held)/d)
-    if(p.pr[n]>=1-1e-8){p.pr[n]=1;if(!(n===5&&config.pretend))p.act=-1;if(n<5&&!p.gifted){p.gifted=true;p.gift=1}}
+    if(p.pr[n]>=1-1e-8){p.pr[n]=1;if(n===5&&p.st.art<0)p.st.art=next;if(!(n===5&&config.pretend))p.act=-1;if(n<5&&!p.gifted){p.gifted=true;p.gift=1}}
     if(p.expires<=t-(goal-next)+1e-7)p.act=-1
    }
    at=next;if(rushAt<0&&rushNow(at,heatOf(at,players.map(p=>p.pr))))rushAt=at
@@ -914,7 +914,7 @@ function applyStudent(p){
  const show=s.phase==='rank'&&p.in&&awardStep(s,s.age).kind==='done'?awardsOf(s).got.get(myid):null
  $('statusText').textContent=lobby?(s.phase==='count'?Math.max(1,Math.ceil(3-s.age))+'초 뒤 시작':p.ready?'선생님을 기다리는 중':'준비됐어?'):show?show.title:p.in?'앞 화면을 봐 줘!':'다음 판에 함께해!'
  if($('rule2'))$('rule2').textContent=lobby?cfg.note:''
- $('info').textContent=lobby?n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':show?(show.rank<4?show.rank+'등 · ':'')+show.why:p.in?(s.phase==='rank'?'딴짓 시상식을 하고 있어.':'곧 딴짓 시상식이 시작돼.'):'선생님이 한 판 더를 누르면 시작해.'
+ $('info').textContent=lobby?n+'명 입장 · '+s.players.filter(q=>q.ready&&q.on).length+'명 준비':show?(show.rank<4?show.rank+'등 · ':'')+show.why+(show.rank<4&&awardsOf(s).artist?.p.id===myid?' · 특별상 '+artTitle:''):p.in?(s.phase==='rank'?'딴짓 시상식을 하고 있어.':'곧 딴짓 시상식이 시작돼.'):'선생님이 한 판 더를 누르면 시작해.'
 }
 function input(n){
  if(!connected||mode||!studentMode)return

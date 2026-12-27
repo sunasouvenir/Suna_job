@@ -1,5 +1,13 @@
 // 딴짓 시상식: 한 판이 끝나면 모두에게 웃긴 별명을 하나씩 줍니다. 말을 바꾸고 싶으면 아래 글자만 고치면 됩니다
 const topTitles=['딴짓계의 전설','선생님 속인 2인자','몰래 하기 국가대표']
+// 특별상: 도자기 그림을 가장 먼저 완성한 친구 (아무도 못 끝내면 가장 많이 그린 친구)
+const artTitle='그림 모범생'
+function artistOf(people){
+ const done=people.filter(p=>p.st.art>=0).sort((a,b)=>a.st.art-b.st.art)[0]
+ if(done){const s=Math.floor(done.st.art);return [done,(s>=60?Math.floor(s/60)+'분 ':'')+s%60+'초 만에 완성']}
+ const most=people.filter(p=>p.pr[5]>=.01).sort((a,b)=>b.pr[5]-a.pr[5])[0]
+ return most&&[most,'그림 '+Math.floor(most.pr[5]*100)+'%로 최고']
+}
 // [별명, 고르는 값(클수록 받음, 0 이하면 아무도 안 받음), 이유]
 const funOf=p=>p.pr.slice(0,5).reduce((a,b)=>a+b,0)
 const specials=[
@@ -25,6 +33,9 @@ function awardsOf(s){
  const people=s.rank.map(id=>s.players.find(p=>p.id===id)).filter(Boolean),got=new Map(),stage=[],left=people.slice(3)
  const give=(p,title,why,kind)=>{got.set(p.id,{p,title,why,kind,rank:people.indexOf(p)+1});return got.get(p.id)}
  people.slice(0,3).forEach((p,j)=>give(p,topTitles[j],Math.floor(p.pr.reduce((a,b)=>a+b,0)*100/6)+'% 완성'))
+ // 특별상은 1~3등도 함께 받을 수 있습니다
+ const art=artistOf(people);let artist=null
+ if(art){artist={p:art[0],title:artTitle,why:art[1],special:true};if(left.includes(art[0])){left.splice(left.indexOf(art[0]),1);artist=Object.assign(give(art[0],artTitle,art[1]),{special:true})}}
  for(const [title,score,why,kind] of specials){
   const best=left.filter(p=>score(p)>0).sort((a,b)=>score(b)-score(a))[0];if(!best)continue
   left.splice(left.indexOf(best),1);stage.push(give(best,title,why(best),kind))
@@ -35,9 +46,9 @@ function awardsOf(s){
   const order=p.pr.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]),i=order.find(i=>used[i]<likes[i].length)??0
   give(p,likes[i][used[i]++%likes[i].length],likeWhy[i][0]+' '+Math.floor(p.pr[i]*100)+'% '+likeWhy[i][1])
  }
- return awardMemo={round:s.round,n:s.rank.length,people,got,stage:stage.slice(0,5)}
+ return awardMemo={round:s.round,n:s.rank.length,people,got,artist,stage:artist?[...stage.slice(0,4),artist]:stage.slice(0,5)}
 }
-// 순서: 제목 → 웃긴 상(최대 5개) → 3등 → 2등 → 1등 → 전원
+// 순서: 제목 → 웃긴 상(최대 4개) → 특별상 → 3등 → 2등 → 1등 → 전원
 const INTRO=2,EACH=2.7,FIRST=4.2
 function awardStep(s,age){
  const a=awardsOf(s),top=a.people.slice(0,3).reverse().map(p=>a.got.get(p.id)),list=[...a.stage,...top]
@@ -62,17 +73,24 @@ function awardShow(s,age,t){
  const it=st.item,first=st.kind==='first',glow=c.createRadialGradient(470,520,30,470,520,470);glow.addColorStop(0,first?'#ffe9b0cc':'#f1e6d088');glow.addColorStop(1,'#f1e6d000');c.fillStyle=glow;c.fillRect(0,0,1000,900)
  c.save();c.globalAlpha=q;c.fillStyle='#0c1a1e70';c.beginPath();c.ellipse(470,806,210,34,0,0,7);c.fill();if(first)dance(it.p,470,800+60*(1-q),1.28,t);else standee(it.p,470,800+60*(1-q),1.28,t,it.kind==='caught');c.restore()
  const x=1110+80*(1-q),o={a:q};panel(770+80*(1-q),200,690,480,26)
- if(st.kind==='award')T('웃긴 상',x,262,36,{fill:SOFT,...o});else T(it.rank+'등',x,272,first?92:74,{h:1,fill:'#e9c46a',...o})
+ if(st.kind==='award')T(it.special?'특별상':'웃긴 상',x,262,it.special?48:36,{fill:it.special?'#e9c46a':SOFT,...o});else T(it.rank+'등',x,272,first?92:74,{h:1,fill:'#e9c46a',...o})
  fitText(it.title,x,first?390:380,82,620,{h:1,fill:'#ffa67e',...o});fitText(it.p.name,x,505,72,600,{h:1,fill:PAPER,...o});fitText(it.why,x,602,38,620,{fill:SOFT,...o})
  if(first)confetti(t)
 }
 function awardBoard(a,t){
  T('오늘의 딴짓 시상식',800,54,52,{h:1,fill:PAPER})
- const top=a.people.slice(0,3),rest=a.people.slice(3).sort((p,q)=>p.name.localeCompare(q.name,'ko')),big=!rest.length,H=big?560:290,w=480,x0=800-(top.length*w+(top.length-1)*30)/2
- top.forEach((p,j)=>{const it=a.got.get(p.id),x=x0+j*(w+30),y=big?170:104,k=big?.72:.5;panel(x,y,w,H,20,j?0:PAPER)
-  const ink=j?PAPER:INK;c.save();c.beginPath();c.roundRect(x,y,w,H,20);c.clip();(j?standee:dance)(p,big?x+w/2:x+122,y+(big?395:H-14),k,t+j,j?0:.7);c.restore()
-  const X=big?x+w/2:x+340,Y=big?y+410:y;if(!big){T((j+1)+'등',X,Y+60,56,{h:1,fill:j?'#e9c46a':RED});fitText(p.name,X,Y+136,46,220,{h:1,fill:ink});fitText(it.title,X,Y+200,30,232,{fill:j?'#ffa67e':RED});T(it.why,X,Y+244,24,{fill:j?SOFT:'#4a5a5c'})}
-  else{T((j+1)+'등  '+p.name,X,Y+26,46,{h:1,fill:ink});fitText(it.title,X,Y+84,36,430,{fill:j?'#ffa67e':RED});T(it.why,X,Y+126,24,{fill:j?SOFT:'#4a5a5c'})}})
+ // 윗줄: 1등, 2등, 3등, 그 옆에 특별상
+ const top=a.people.slice(0,3).map(p=>a.got.get(p.id)),cards=a.artist?[...top,a.artist]:top,rest=a.people.slice(3).filter(p=>p.id!==a.artist?.p.id).sort((p,q)=>p.name.localeCompare(q.name,'ko'))
+ const m=cards.length,big=!rest.length,H=big?560:290,gap0=m>3?16:30,w=m>3?363:480,x0=800-(m*w+(m-1)*gap0)/2,z=w/480
+ cards.forEach((it,j)=>{
+  const p=it.p,art=it===a.artist,lead=!j&&!art,x=x0+j*(w+gap0),y=big?170:104,k=big?.72*Math.min(1,z*1.15):m>3?.4:.5
+  panel(x,y,w,H,20,lead?PAPER:art?'#2f6b5e':0)
+  const ink=lead?INK:PAPER,soft=lead?'#4a5a5c':SOFT,hot=lead?RED:art?'#ffe2a3':'#ffa67e',head=art?'특별상':it.rank+'등'
+  c.save();c.beginPath();c.roundRect(x,y,w,H,20);c.clip();(lead?dance:standee)(p,big?x+w/2:x+122*z-(m>3?14:0),y+(big?395:H-14),k,t+j,lead?(big||m<4?.7:.4):0);c.restore()
+  const X=big?x+w/2:x+340*z+(m>3?4:0),Y=big?y+410:y,wide=big?w-36:w-232*z-18
+  if(big){fitText(head+'  '+p.name,X,Y+26,46,wide,{h:1,fill:ink});fitText(it.title,X,Y+84,36,wide,{fill:hot});fitText(it.why,X,Y+126,24,wide,{fill:soft})}
+  else{fitText(head,X,Y+60,56,wide,{h:1,fill:lead?RED:'#e9c46a'});fitText(p.name,X,Y+136,46,wide,{h:1,fill:ink});fitText(it.title,X,Y+200,30,wide,{fill:hot});fitText(it.why,X,Y+244,24,wide,{fill:soft})}
+ })
  const n=rest.length;if(!n)return
  const cols=n<=3?n:n<=8?4:n<=15?5:n<=24?5:6,rows=Math.ceil(n/cols),gap=12,W=Math.min(420,(1500-gap*(cols-1))/cols),h=Math.min(150,(458-gap*(rows-1))/rows)
  rest.forEach((p,j)=>{const it=a.got.get(p.id),r=Math.floor(j/cols),inRow=r===rows-1?n-r*cols:cols,x=800-(inRow*W+(inRow-1)*gap)/2+(j%cols)*(W+gap),y=418+r*(h+gap),f=Math.min(1,h/90),pw=h*.86

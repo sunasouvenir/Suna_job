@@ -17,7 +17,7 @@ const lvName = n => (LV.find(l => l.lv === n) || LV[0]).name;
 // ── 상태
 const STAGES = ['새 단어', '학습 중', '익숙해짐', '장기 기억'];
 const SCOL = ['var(--line)', 'var(--sun)', 'var(--red)', '#2f6fdb'];
-const fresh = () => ({ v: 1, style: 'sent', answer: 'mix', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0, topic: 'all', px: { lr: 1, lh: [], sh: [], g: {}, gs: 0, gh: [], r: {}, gl: 0, rl: 0 } });
+const fresh = () => ({ v: 1, style: 'sent', answer: 'mix', at: 0, level: 0, goal: 10, xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, wrong: {}, recent: [], slow: false, extra: 0, topic: 'all', px: { lr: 1, lh: [], sh: [], g: {}, gs: 0, gh: [], r: {}, gl: 0, rl: 0, gm: {} } });
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) S = Object.assign(fresh(), j); } catch (e) {}
 // 답하는 방식: random(고르기·쓰기 랜덤, 기본) · mix(단계별) · write(쓰기만)
@@ -25,7 +25,7 @@ try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v === 1) S = O
 const fixPick = () => {
   if (!S.pick) S.pick = S.answer === 'write' ? 'write' : 'random';
   if (!['all', '토익', '스피치'].includes(S.topic)) S.topic = 'all';
-  S.px = Object.assign({ lr: 1, lh: [], sh: [], g: {}, gs: 0, gh: [], r: {}, gl: 0, rl: 0 }, S.px || {}); // 실전 연습 기록
+  S.px = Object.assign({ lr: 1, lh: [], sh: [], g: {}, gs: 0, gh: [], r: {}, gl: 0, rl: 0, gm: {} }, S.px || {}); // 실전 연습 기록
   for (const k of ['cards', 'wrong']) for (const w of Object.keys(S[k])) if (!byW[w]) delete S[k][w];
 };
 fixPick();
@@ -261,7 +261,9 @@ const IC = {
   play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
   ear: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13" width="4" height="7" rx="1.5"/><rect x="16.5" y="13" width="4" height="7" rx="1.5"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
-  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3z"/>'
 };
 const ic = (k, c = 'ic') => `<i class="${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></i>`;
 const ring = p => { const r = 52, C = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" class="tr"/>${p > 0 ? `<circle cx="60" cy="60" r="${r}" class="pr" stroke-dasharray="${(C * Math.min(1, p)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ''}</svg>`; };
@@ -1016,6 +1018,105 @@ function readiness() {
     { k: 'spk', ic: 'mic', t: '말하기', p: sa ?? 0, v: sa == null ? '아직 안 해 봤어요' : `최근 ${Math.round(sa * 100)}% 잘 말함`, n: dict ? '음성 인식으로 채점' : '스스로 비교해서 채점' }
   ];
 }
+// ── 단어 게임: 초급도 놀듯이. 배운 단어로, 배운 단어가 적으면 지금 레벨 단어로 해요
+const G_ROUNDS = 3, G_PAIRS = 6, SPEED_SECS = 60;
+function gamePool() {
+  let ws = Object.keys(S.cards).filter(w => byW[w]).map(w => byW[w]);
+  if (ws.length < 12) ws = W.filter(x => x.lv === Math.max(1, S.level || 1));
+  return ws;
+}
+const missChips = ws => ws.length ? `<p class="meta" style="margin-top:14px">헷갈린 단어 · 누르면 소리가 나와요</p><div class="vchips">${ws.map(w => `<button class="chip" data-say="${esc(w)}"><b>${esc(w)}</b> ${esc(byW[w].ko)}</button>`).join('')}</div>` : '';
+// 짝 맞추기: 영어와 뜻을 짝지어 없애요. 6쌍씩 3판, 걸린 시간이 기록이에요
+function startMatch() {
+  const seen = new Set(), words = [];
+  for (const x of shuffle(gamePool())) if (words.length < G_ROUNDS * G_PAIRS && !seen.has(x.ko)) { seen.add(x.ko); words.push(x.w); }
+  drBegin({ kind: 'match', words, i: 0, n: Math.ceil(words.length / G_PAIRS), right: 0, done: 0, miss: 0, combo: 0, best: 0, bad: new Set(), t0: Date.now(), sel: null, cur: {} });
+  matchRound();
+  dtick = setInterval(() => { const el = $('#tm'); if (!el || !dr || dr.kind !== 'match') return clearInterval(dtick); el.textContent = mmss((Date.now() - dr.t0) / 1000); }, 500);
+}
+const comboTxt = c => c >= 3 ? `${c}연속!` : '';
+function matchRound() {
+  const ws = dr.words.slice(dr.i * G_PAIRS, dr.i * G_PAIRS + G_PAIRS);
+  dr.left = ws.length; dr.sel = null;
+  const tile = (side, w) => `<button class="tile${side === 'k' ? ' kr' : ''}" data-mt="${side}:${esc(w)}">${esc(side === 'k' ? byW[w].ko : w)}</button>`;
+  drFrame(`<div class="q game"><div class="qhead"><span class="qtype">짝 맞추기 · ${dr.i + 1}/${dr.n}판</span><span class="tm" id="tm">${mmss((Date.now() - dr.t0) / 1000)}</span></div>
+    <p class="gsub">영어와 뜻을 하나씩 눌러 짝을 지어요. <b class="combo" id="gcombo">${comboTxt(dr.combo)}</b></p>
+    <div class="mgrid"><div>${shuffle([...ws]).map(w => tile('e', w)).join('')}</div><div>${shuffle([...ws]).map(w => tile('k', w)).join('')}</div></div></div>`);
+}
+function matchTap(b) {
+  if (b.disabled) return;
+  const side = b.dataset.mt[0], w = b.dataset.mt.slice(2), s = dr.sel;
+  if (side === 'e' && canSpeak()) speak(w);
+  if (!s || s.side === side) { if (s) s.b.classList.remove('on'); dr.sel = { side, w, b }; b.classList.add('on'); return; }
+  dr.sel = null; s.b.classList.remove('on');
+  if (s.w === w) {
+    drCount(!dr.bad.has(w));
+    [s.b, b].forEach(t => { t.classList.add('ok'); t.disabled = true; });
+    dr.combo++; dr.best = Math.max(dr.best, dr.combo);
+    if (!--dr.left) setTimeout(() => { if (!dr || dr.kind !== 'match') return; dr.i++; dr.i < dr.n ? matchRound() : matchEnd(); }, 350);
+  } else {
+    dr.miss++; dr.combo = 0; dr.bad.add(s.w); dr.bad.add(w);
+    [s.b, b].forEach(t => { t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 450); });
+  }
+  const c = $('#gcombo'); if (c) c.textContent = comboTxt(dr.combo);
+}
+function matchEnd() {
+  const sec = Math.round((Date.now() - dr.t0) / 1000), g = S.px.gm, full = dr.words.length === G_ROUNDS * G_PAIRS;
+  const prev = g.mb, rec = full && (!prev || sec < prev); if (rec) g.mb = sec;
+  g.n = (g.n || 0) + 1;
+  const missed = [...dr.bad].filter(w => byW[w]);
+  drDone('짝 맞추기 끝', [[mmss(sec), '걸린 시간'], [String(dr.miss), '틀린 짝'], [`${dr.best}연속`, '최고 콤보']],
+    [rec ? (prev ? `새 기록이에요! 지난 기록 ${mmss(prev)}보다 ${prev - sec}초 빨라요.` : '첫 기록을 세웠어요. 다음엔 이 기록을 깨 보세요!') : g.mb ? `최고 기록은 ${mmss(g.mb)}예요.` : '',
+     dr.miss ? '헷갈린 단어는 아래에서 다시 들어 보세요.' : '한 번도 안 틀렸어요. 완벽해요!'], missChips(missed));
+}
+// 60초 스피드 퀴즈: 시간 안에 최대한 많이. 연속으로 맞히면 점수가 2배, 3배
+const mult = c => c >= 10 ? 3 : c >= 5 ? 2 : 1;
+function startSpeed() {
+  drBegin({ kind: 'speed', pool: gamePool(), i: 0, n: 1, right: 0, done: 0, score: 0, combo: 0, best: 0, missed: [], t0: Date.now(), cur: {} });
+  speedStep();
+  dtick = setInterval(() => {
+    if (!dr || dr.kind !== 'speed') return clearInterval(dtick);
+    const left = SPEED_SECS - (Date.now() - dr.t0) / 1000; if (left <= 0) return speedEnd();
+    speedClock(left);
+  }, 200);
+}
+function speedClock(left) {
+  const el = $('#tm'); if (el) { el.textContent = Math.ceil(left) + '초'; el.classList.toggle('over', left <= 10); }
+  const bar = $('#v-learn .bar i'); if (bar) bar.style.width = Math.max(0, left / SPEED_SECS * 100) + '%';
+}
+function speedStep() {
+  const prev = dr.cur.x; let x = pick1(dr.pool);
+  for (let k = 0; k < 5 && prev && x.w === prev.w; k++) x = pick1(dr.pool);
+  const p0 = x.pos.split('·')[0], ok = y => y.w !== x.w && y.ko !== x.ko;
+  let dis = shuffle(W.filter(y => ok(y) && y.lv === x.lv && y.pos.split('·')[0] === p0)).slice(0, 3);
+  if (dis.length < 3) dis = dis.concat(shuffle(W.filter(y => ok(y) && !dis.includes(y))).slice(0, 3 - dis.length));
+  const rev = dr.done % 3 === 2, opts = shuffle([x, ...dis]);
+  dr.cur = { x, opts, rev, answered: false };
+  drFrame(`<div class="q game"><div class="qhead"><span class="qtype">60초 스피드 퀴즈 · ${rev ? '뜻 보고 영어 고르기' : '영어 보고 뜻 고르기'}</span><span class="tm" id="tm"></span></div>
+    <p class="gsub"><b id="gscore">${dr.score}점</b> <b class="combo">${dr.combo >= 3 ? `${dr.combo}연속 · 점수 ${mult(dr.combo)}배` : ''}</b></p>
+    <div class="gword${rev ? ' kr' : ''}">${esc(rev ? x.ko : x.w)}</div>
+    <div class="opts">${opts.map((o, i) => `<button class="opt" data-si="${i}"><kbd>${i + 1}</kbd>${esc(rev ? o.w : o.ko)}</button>`).join('')}</div></div>`);
+  $('#v-learn .top .meta').textContent = dr.score + '점';
+  speedClock(SPEED_SECS - (Date.now() - dr.t0) / 1000);
+}
+function speedAnswer(i) {
+  if (dr.cur.answered) return; dr.cur.answered = true;
+  const { x, opts } = dr.cur, ok = opts[i] === x;
+  drCount(ok);
+  document.querySelectorAll('[data-si]').forEach((b, j) => { b.disabled = true; if (opts[j] === x) b.classList.add('ok'); else if (j === i) b.classList.add('bad'); });
+  if (ok) { dr.combo++; dr.best = Math.max(dr.best, dr.combo); dr.score += 10 * mult(dr.combo); }
+  else { dr.combo = 0; if (!dr.missed.includes(x.w)) dr.missed.push(x.w); }
+  setTimeout(() => { if (dr && dr.kind === 'speed' && !dr.over) speedStep(); }, ok ? 250 : 900);
+}
+function speedEnd() {
+  clearInterval(dtick); dr.over = true;
+  const g = S.px.gm, prev = g.sb || 0, rec = dr.score > prev && dr.done > 0;
+  if (rec) g.sb = dr.score; g.sc = Math.max(g.sc || 0, dr.best); g.n = (g.n || 0) + 1;
+  drDone('60초 끝!', [[`${dr.score}점`, '점수'], [`${dr.right}/${dr.done}`, '맞힌 문제'], [`${dr.best}연속`, '최고 콤보']],
+    [rec ? (prev ? `새 기록이에요! 지난 기록 ${prev}점을 넘었어요.` : '첫 기록을 세웠어요. 다음엔 이 점수를 넘어 보세요!') : prev ? `최고 기록은 ${prev}점이에요.` : '',
+     '5연속이면 점수 2배, 10연속이면 3배예요. 빠르게, 그리고 정확하게!'], missChips(dr.missed));
+}
+
 function drillView() {
   const el = $('#v-drill'), P = S.px, rows = readiness();
   const pr = rows.filter(r => r.k !== 'word').sort((a, b) => a.p - b.p)[0].k;
@@ -1025,12 +1126,23 @@ function drillView() {
     { k: 'gram', ic: 'check', t: '문법 · Part 5', d: `토익 빈칸 문법 ${GR.length}문제, ${new Set(GR.map(q => q.type)).size}가지 유형. 초급 기본 자리 문제부터 고급 도치·가정법·짝꿍 어휘까지, 80% 이상 맞히면 단계가 올라가요.`, s: `지금 ${LV3N[gLv()]} · 10문제 · 한 문제 20초 목표` },
     { k: 'read', ic: 'clock', t: '독해 · Part 7', d: `지문 ${RD.length}개: 초급 짧은 공지부터 고급 이중 지문·문장 넣기·의도 파악까지. 시간을 재고 분당 읽은 단어 수를 보여줘요.`, s: `지금 ${LV3N[rLv()]} · 지문 1개 · 문제당 1분 목표` }
   ];
-  el.innerHTML = `<div class="dhead"><h2>실전 연습</h2><p>단어를 시험 문제와 실제 말하기로 이어 주는 네 가지 연습이에요. 하루 하나씩, 추천부터 해 보세요.</p></div>
-    <div class="grid"><div class="side">
-      <div class="dgrid">${cards.map(c => `<div class="card dcard${c.k === pr ? ' rec' : ''}">
+  const g = P.gm, card = c => `<div class="card dcard${c.k === pr ? ' rec' : ''}">
         <div class="dt">${ic(c.ic)}<h3>${c.t}</h3>${c.k === pr ? '<span class="tag hot">오늘 추천</span>' : ''}</div>
         <p>${c.d}</p><p class="note">${c.off || c.s}</p>
-        <button class="btn sm" data-dgo="${c.k}"${c.off ? ' disabled' : ''}>시작</button></div>`).join('')}</div>
+        <button class="btn sm" data-dgo="${c.k}"${c.off ? ' disabled' : ''}>${c.b || '시작'}</button></div>`;
+  const games = [
+    { k: 'match', ic: 'grid', t: '짝 맞추기', d: '영어 단어와 뜻을 짝지어 하나씩 없애요. 영어를 누르면 소리도 나와요. 빠를수록 좋은 기록!', s: g.mb ? `최고 기록 ${mmss(g.mb)} · 6쌍 × 3판` : '6쌍 × 3판 · 약 2분', b: '놀이 시작' },
+    { k: 'speed', ic: 'bolt', t: '60초 스피드 퀴즈', d: '60초 안에 최대한 많이 맞혀요. 5연속이면 점수 2배, 10연속이면 3배!', s: g.sb ? `최고 ${g.sb}점 · 최고 콤보 ${g.sc || 0}연속` : '60초 · 연속 정답 보너스', b: '놀이 시작' }
+  ];
+  // 초급(1·2레벨)이거나 배운 단어가 적으면 단어 게임을 맨 위에 보여줘요
+  const beg = (S.level || 1) <= 2 && Object.keys(S.cards).length < 150;
+  const gameSec = `<div class="dhead gh"><h3>단어 게임</h3><p>초급도 가볍게! 배운 단어로, 처음이면 지금 레벨 단어로 놀듯이 익혀요.</p></div>
+      <div class="dgrid">${games.map(card).join('')}</div>`;
+  el.innerHTML = `<div class="dhead"><h2>실전 연습</h2><p>단어를 시험 문제와 실제 말하기로 이어 주는 네 가지 연습과, 놀듯이 단어를 익히는 게임이 있어요. 하루 하나씩, 추천부터 해 보세요.</p></div>
+    <div class="grid"><div class="side">
+      ${beg ? gameSec + `<div class="dhead gh"><h3>토익 실전</h3><p>단어가 익숙해지면 시험 형식으로 넘어가요. 문법과 독해는 초급부터 시작해요.</p></div>` : ''}
+      <div class="dgrid">${cards.map(card).join('')}</div>
+      ${beg ? '' : gameSec}
     </div><div class="side">
       <div class="card"><div class="hd"><h3>토익 준비도</h3><span>점수 예측이 아니에요</span></div>
         ${rows.map(r => `<div class="rrow">${ic(r.ic)}<div><div class="rt"><b>${r.t}</b><span>${esc(r.v)}</span></div><div class="rbar"><i style="width:${Math.round(Math.min(1, r.p) * 100)}%"></i></div><small>${esc(r.n)}</small></div></div>`).join('')}
@@ -1051,8 +1163,10 @@ document.addEventListener('click', e => {
   if (b.dataset.say) return speak(b.dataset.say);
   // 실전 연습
   if (b.hasAttribute('data-dquit')) { clearInterval(dtick); if (dict) dict.stop().catch(() => {}); return go('drill'); }
-  if (b.dataset.dgo) { const k = b.dataset.dgo; return k === 'lis' ? startListen() : k === 'spk' ? startSpeak() : k === 'gram' ? startGram() : startRead(); }
+  if (b.dataset.dgo) { const k = b.dataset.dgo; return k === 'lis' ? startListen() : k === 'spk' ? startSpeak() : k === 'gram' ? startGram() : k === 'match' ? startMatch() : k === 'speed' ? startSpeed() : startRead(); }
   if (dr && !dr.over) {
+    if (b.dataset.mt && dr.kind === 'match') return matchTap(b);
+    if (b.dataset.si != null && dr.kind === 'speed') return speedAnswer(+b.dataset.si);
     if (b.hasAttribute('data-dnext')) return drNext();
     if (b.dataset.di != null && !dr.cur.answered) { const k = +b.dataset.di; if (dr.kind === 'gram') return gramAnswer(k); dr.cur.pick = k; return lisAnswer(k >= 0 && dr.cur.opts[k] === dr.items[dr.i].s); }
     if (b.hasAttribute('data-lplay')) return lisPlay();
@@ -1116,7 +1230,7 @@ document.addEventListener('input', e => { if (e.target.id === 'lq') { lf.q = e.t
 document.addEventListener('keydown', e => {
   if (tab !== 'learn' || e.target.tagName === 'INPUT') return;
   const n = +e.key;
-  if (n >= 1 && n <= 4) { const b = document.querySelector(`[data-oi="${n - 1}"]:not(:disabled),[data-pi="${n - 1}"]:not(:disabled),[data-di="${n - 1}"]:not(:disabled)`); if (b) { e.preventDefault(); b.click(); } }
+  if (n >= 1 && n <= 4) { const b = document.querySelector(`[data-oi="${n - 1}"]:not(:disabled),[data-pi="${n - 1}"]:not(:disabled),[data-di="${n - 1}"]:not(:disabled),[data-si="${n - 1}"]:not(:disabled)`); if (b) { e.preventDefault(); b.click(); } }
   else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { const b = $('[data-next],[data-dnext]'); if (b) { e.preventDefault(); b.click(); } }
 });
 MIC.partial = ({ text }) => { const m = sess || dr; if (!m) return; m.partial = text; const h = $('#heard'); if (h) h.textContent = (m.heard + ' ' + text).trim(); };

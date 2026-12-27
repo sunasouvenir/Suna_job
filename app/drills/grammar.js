@@ -151,3 +151,87 @@ addGram(`
 접속사 의미|The proposal will be accepted ___ it meets all the requirements.|provided that/so that/even if/unless|1|provided that = ~라는 조건이면(if). 요건을 갖추면 받아들인다는 뜻이에요.|3
 전치사·접속사|Profits rose ___ 15 percent last year.|by/at/to/with|1|증가·감소의 폭은 by. to는 "~까지(도달한 값)"예요.|3
 `);
+
+// 추가 65문제: 초급은 일상 장면으로 가볍게, 중급·고급은 토익 실전 유형으로
+addGram(`
+시제|My cat ___ on my keyboard every morning.|sleep/sleeps/sleeping/slept|2|every morning(매일 아침)은 습관이라 현재시제. 주어 My cat이 3인칭 단수라 -s가 붙어요.|1
+시제|Look! The dog ___ my sandwich right now!|eats/ate/is eating/has eaten|3|Look!과 right now가 있으면 지금 벌어지는 일: 현재진행형 is eating.|1
+시제|We ___ pizza for dinner last night.|have/has/had/will have|3|last night(어젯밤)은 과거라 had.|1
+시제|I ___ you tomorrow after lunch.|call/called/will call/calling|3|tomorrow는 미래라 will call.|1
+수 일치|There ___ three cookies left in the box.|is/are/was/be|2|There is/are 다음 명사(three cookies, 복수)에 맞춰 are.|1
+수 일치|My friends ___ very funny.|is/are/was/be|2|My friends는 복수라 are.|1
+대명사·비교|This coffee is ___ than the one at the station.|cheap/cheaper/cheapest/more cheap|2|than이 있으면 비교급. 짧은 형용사는 -er: cheaper.|1
+대명사·비교|It was the ___ day of the year.|hot/hotter/hottest/most hot|3|the + 최상급: 가장 더운 날 hottest(t를 한 번 더 써요).|1
+대명사·비교|Is this umbrella ___? It has a cat on it.|you/your/yours/yourself|3|뒤에 명사가 없으니 "너의 것" yours. your는 뒤에 명사가 와야 해요.|1
+전치사·접속사|The meeting starts ___ 9 o'clock.|in/on/at/to|3|시각 앞에는 at. 요일은 on, 월·연도는 in.|1
+전치사·접속사|I was born ___ July.|at/on/in/by|3|달(July) 앞에는 in.|1
+전치사·접속사|The keys are ___ the table, next to my phone.|on/at/to/of|1|탁자 "위에" 붙어 있으니 on.|1
+접속사 의미|I was hungry, ___ I ate two burgers.|but/so/because/or|2|배고팠다 → 그래서 먹었다: 결과를 잇는 so.|1
+접속사 의미|I like coffee, ___ I don't like tea.|so/and/but/or|3|좋아한다 ↔ 안 좋아한다: 반대를 잇는 but.|1
+준동사|I enjoy ___ to music on the bus.|listen/to listen/listening/listened|3|enjoy 뒤에는 -ing: enjoy listening.|1
+형용사 자리|The new manager seems very ___ about the project.|enthusiasm/enthusiastic/enthusiastically/enthuse|2|seem(~처럼 보이다) 뒤에는 형용사 보어가 와요.|2
+형용사 자리|The instructions were ___ enough for everyone to follow.|clarity/clear/clearly/clarify|2|be동사 뒤 보어 자리, enough 앞이니 형용사 clear.|2
+형용사 자리|Please keep all documents ___ in the cabinet.|secure/securely/security/secures|1|keep + 목적어 + 형용사 = ~을 …한 상태로 두다.|2
+부사 자리|The new software is ___ easy to install.|surprise/surprising/surprisingly/surprised|3|형용사 easy를 꾸미는 건 부사 surprisingly.|2
+부사 자리|Ms. Ryu ___ reviewed every page of the contract.|careful/carefully/care/caring|2|동사 reviewed 앞에서 동사를 꾸미는 부사.|2
+명사 자리|We appreciate your ___ during the renovation.|patient/patiently/patience/patients|3|소유격 your 뒤에는 명사. patience(인내)가 문맥에 맞아요. patients는 "환자들".|2
+명사 자리|We received many ___ about the late deliveries.|complain/complained/complaints/complaining|3|형용사 many 뒤에는 복수 명사: complaints(불만).|2
+시제|Mr. Han ___ for the company since 2015.|works/worked/has worked/will work|3|since + 과거 시점이면 현재완료.|2
+시제|The shipment ___ yesterday afternoon.|arrives/arrived/has arrived/will arrive|2|yesterday는 과거라 과거시제. 현재완료는 yesterday 같은 과거 시점과 함께 못 써요.|2
+시제|We will start the meeting when everyone ___.|arrives/will arrive/arrived/arriving|1|시간 부사절(when ~)에서는 미래 대신 현재시제를 써요.|2
+능동·수동|The results of the survey ___ next Monday.|announce/will announce/will be announced/announcing|3|결과는 "발표되는" 쪽이고 next Monday는 미래: will be announced.|2
+능동·수동|The museum ___ by a famous architect in 1990.|designed/was designed/has designed/designs|2|박물관은 "설계된" 쪽, 1990년은 과거: was designed.|2
+능동·수동|Our team ___ the new product next month.|launches/will launch/will be launched/launched|2|팀이 출시"하는" 쪽(능동)이고 뒤에 목적어가 있어요.|2
+수 일치|Every room in the hotel ___ a sea view.|have/has/are having/were|2|Every + 단수 명사는 단수 취급: has.|2
+수 일치|The information in these files ___ confidential.|is/are/were/have|1|information은 셀 수 없는 명사라 단수 취급. in these files는 꾸밈말.|2
+수 일치|Both the manager and the assistant ___ on vacation.|is/are/was/has|2|Both A and B는 복수: are.|2
+관계사|Applicants ___ have sales experience are preferred.|who/which/whose/what|1|사람 선행사(Applicants) + 주어가 빠진 절: who.|2
+관계사|This is the report ___ Mr. Choi wrote last week.|who/which/whose/where|2|사물 선행사 + 목적어가 빠진 절: which(또는 that).|2
+관계사|We visited a client ___ office is near the airport.|who/which/whose/that|3|뒤에 명사(office)가 바로 오고 "그 고객의 사무실"이니 소유격 whose.|2
+관계사|Gangneung is the city ___ the conference will be held.|which/where/when/what|2|장소 선행사 + 완전한 절: where.|2
+분사|The ___ price includes breakfast.|list/listing/listed/lists|3|가격은 "기재된" 쪽이라 과거분사 listed.|2
+분사|Customers ___ in the program receive free shipping.|enroll/enrolled/enrolling/enrolls|3|enroll은 "등록하다"(자동사)지만 be enrolled in(등록된)으로 써요. 등록된 고객 = enrolled.|2
+분사|The movie was so ___ that I watched it twice.|excite/excited/exciting/excitement|3|영화가 신나게 "만드는" 쪽이라 -ing.|2
+분사|Please read the ___ document before the meeting.|attach/attached/attaching/attachment|2|문서는 "첨부된" 쪽: attached.|2
+준동사|Mr. Lim decided ___ the job offer.|accept/to accept/accepting/accepted|2|decide 뒤에는 to부정사.|2
+준동사|Would you mind ___ the window?|close/to close/closing/closed|3|mind 뒤에는 -ing.|2
+준동사|We are looking forward to ___ you at the event.|see/seeing/seen/be seeing|2|look forward to의 to는 전치사라 뒤에 -ing.|2
+준동사|The manager made us ___ the report again.|write/to write/writing/written|1|사역동사 make + 목적어 + 동사원형.|2
+대명사·비교|Ms. Park finished the project by ___.|she/her/hers/herself|4|by oneself = 혼자서, 스스로.|2
+대명사·비교|This year's sales are higher than ___ of last year.|that/those/it/them|2|비교 대상 sales(복수)를 대신하니 those.|2
+대명사·비교|Of all the candidates, Mr. Yoon is the ___ qualified.|more/most/much/very|2|Of all ~ (모든 ~ 중에서)는 최상급: the most.|2
+전치사·접속사|The store will be closed ___ Monday to Wednesday.|at/from/during/since|2|from A to B = A부터 B까지.|2
+전치사·접속사|___ the heavy rain, the event was held outdoors.|Although/Despite/Because/Since|2|뒤에 명사구만 있으니 전치사 Despite.|2
+전치사·접속사|Please submit your report ___ Friday.|until/by/since/for|2|by = ~까지(마감). until은 "~까지 계속".|2
+전치사·접속사|The office will remain open ___ 8 p.m.|by/until/since/at|2|계속 열려 있는 상태가 이어지니 until.|2
+접속사 의미|We will cancel the trip ___ the weather improves.|unless/if/because/so|1|날씨가 좋아지지 않으면 취소: unless = if not.|2
+접속사 의미|Mr. Seo was late ___ his train was delayed.|so/because/although/unless|2|늦은 이유: because.|2
+접속사 의미|___ the product is expensive, it sells very well.|Because/Although/If/So|2|비싸다 ↔ 잘 팔린다: 양보의 Although.|2
+접속사 의미|Please turn off the lights ___ you leave the room.|before/after/until/while|1|방을 나가기 전에 불을 끄세요: before.|2
+명사절·복합관계사|Please tell me ___ the meeting will start.|when/what/which/who|1|뒤가 완전한 절이고 "언제 ~할지": when.|2
+명사절·복합관계사|___ you need is a good night's sleep.|That/What/Which/Who|2|"~하는 것"이 주어 자리, 뒤에 목적어가 빠진 절: What.|2
+어휘|Please ___ your seat belt during the flight.|fasten/attach/fix/tie|1|fasten your seat belt = 안전벨트를 매다.|2
+어휘|The hotel is ___ located near the beach.|convenient/conveniently/convenience/conveniences|2|과거분사 located를 꾸미는 부사 conveniently.|2
+어휘|Can I ___ a table for four at seven?|book/write/take/hold|1|book a table = 테이블을 예약하다.|2
+가정법·도치|Were I in your position, I ___ accept the offer.|will/would/am/had|2|Were I = If I were(가정법 과거 도치). 주절은 would + 동사원형.|3
+가정법·도치|Seldom ___ such a generous offer.|we receive/do we receive/we do receive/receive we|2|부정어 Seldom이 앞에 오면 조동사 do + 주어 + 동사원형으로 도치.|3
+가정법·도치|Under no circumstances ___ the emergency exit be blocked.|should/it should/we/does|1|Under no circumstances(어떤 경우에도 ~않다)가 앞에 오면 조동사 should가 주어 앞으로 나와요.|3
+가정법·도치|So popular ___ the new menu that the cafe ran out of food.|is/was/were/been|2|So + 형용사가 앞에 오면 동사가 주어 앞으로 도치: So popular was the menu that ~.|3
+가정법·도치|Without your help, we ___ the project on time.|could not finish/could not have finished/cannot finish/did not finish|2|Without ~ = If it had not been for ~(과거 사실 반대). 주절은 could not have + 과거분사.|3
+명사절·복합관계사|You may invite ___ you like to the party.|whoever/whomever/whatever/whichever|2|like의 목적어 자리라 목적격 whomever. 뒤 절에 목적어가 빠져 있어요.|3
+명사절·복합관계사|___ of the two plans you choose, we will support you.|Whatever/Whichever/However/Whoever|2|정해진 둘 중 "어느 것이든"은 Whichever.|3
+명사절·복합관계사|The CEO's main concern is ___ the merger will affect employees.|how/what/which/whom|1|뒤가 완전한 절이고 "어떻게 영향을 줄지": how.|3
+명사절·복합관계사|___ is responsible for the error should report it immediately.|Whoever/Anyone/Those who/Whomever|1|동사 is의 주어가 빠진 절을 이끌며 문장 전체 주어가 되는 Whoever.|3
+어휘|The company has decided to ___ its contract with the supplier.|renew/review/remove/renovate|1|contract와 어울리는 건 renew(갱신하다).|3
+어휘|Ms. Jang is ___ qualified for the position.|highly/heavily/deeply/largely|1|highly qualified = 충분한 자격을 갖춘. 짝꿍 표현으로 외워요.|3
+어휘|Please ___ from using your phone during the performance.|refrain/avoid/prevent/stop|1|refrain from -ing = ~을 삼가다. avoid는 from 없이 바로 -ing가 와요.|3
+어휘|The factory is operating at full ___.|capacity/ability/volume/quantity|1|at full capacity = 최대 가동 중인.|3
+어휘|The new policy will go into ___ next month.|effect/affect/action/force|1|go into effect = 시행되다. take effect와 같은 뜻.|3
+어휘|We are ___ to announce the opening of our new store.|pleased/pleasing/pleasant/pleasure|1|be pleased to do = ~하게 되어 기쁘다. 공지의 첫 문장 단골.|3
+분사|___ carefully, the machine will last for years.|Maintaining/Maintained/To maintain/Maintain|2|기계는 "관리되는" 쪽이라 과거분사로 시작하는 분사구문(If it is maintained).|3
+분사|The number of people ___ online has doubled.|shop/shopping/shopped/to shopping|2|사람들이 쇼핑"하는" 쪽이라 현재분사가 뒤에서 꾸며요.|3
+준동사|The manager suggested ___ the meeting to Thursday.|move/to move/moving/moved|3|suggest 뒤에는 -ing(또는 that절).|3
+시제|The plane ___ by the time we reach the airport.|leaves/left/will have left/has left|3|by the time + 현재시제(미래 의미) → 주절은 미래완료.|3
+대명사·비교|The cost of living in Seoul is higher than ___ in Busan.|this/that/those/it|2|비교 대상 the cost(단수)를 대신하니 that.|3
+수 일치|A wide range of products ___ available online.|is/are/be/being|1|A range of ~의 중심 명사는 range(단수)라 is.|3
+`);

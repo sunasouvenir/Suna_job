@@ -358,3 +358,252 @@ Chief Executive Officer`, qs: [
   ['In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Their dedication, especially during the difficult months of the project delays, has been remarkable."', ['[1]', '[2]', '[3]', '[4]'], 4, '"Their"는 바로 앞의 employees를 가리켜요. 직원들에게 감사하는 문장 뒤 [4]가 맞아요.', true],
   ['The word "predictable" in paragraph 2 is closest in meaning to', ['stable', 'lower', 'public', 'flexible'], 1, '장기 계약으로 비용을 "예측 가능하게" 만든다 = 크게 흔들리지 않게(stable) 한다는 뜻이에요.']
 ] });
+
+// ── 추가 지문 12개: 초급은 일상 장면으로 재미있게
+addRead({ id: 'r21', lv: 1, kind: '문자 대화', title: 'Pizza night', text: `Mina [6:02 P.M.]: Pizza night at my place on Friday! Who's in?
+Jun [6:03 P.M.]: Me! Can we get the one with extra cheese?
+Sara [6:05 P.M.]: I'm in too, but I'll be a little late. I have a dentist appointment at six.
+Mina [6:06 P.M.]: No problem. We'll save you two slices.
+Jun [6:07 P.M.]: Only two? I'm very hungry on Fridays.
+Mina [6:08 P.M.]: Then you can bring the drinks, Jun.
+Jun [6:08 P.M.]: Deal. Cola and orange juice?
+Sara [6:09 P.M.]: Perfect. See you Friday!`, qs: [
+  ['What are the friends planning?', ['A pizza party', 'A trip to the dentist', 'A cooking class', 'A birthday dinner at a restaurant'], 1, '첫 메시지: "Pizza night at my place on Friday!" — 금요일에 집에서 피자 파티를 해요.'],
+  ['Why will Sara be late?', ['She has a dentist appointment.', 'She has to work late.', 'She is buying drinks.', 'Her bus is delayed.'], 1, '"I have a dentist appointment at six." — 치과 예약 때문이에요.'],
+  ['What will Jun bring?', ['Drinks', 'Pizza', 'Cheese', 'Dessert'], 1, 'Mina가 "Then you can bring the drinks, Jun."이라고 하자 Jun이 "Deal."이라고 했어요.']
+] });
+
+addRead({ id: 'r22', lv: 1, kind: '공지', title: 'Found cat', text: `FOUND: A VERY FRIENDLY CAT
+
+This orange cat was found in the parking lot of the Daehan Building on Monday morning. He is large, wears a blue collar with a small bell, and loves people. He also loves our sandwiches.
+
+He is now staying with the security team on the first floor. He is safe and happy, but he probably misses his family.
+
+If this is your cat, please visit the security office between 9 a.m. and 6 p.m. Please bring a photo of your cat.
+
+Questions? Call Mr. Oh at extension 214.`, qs: [
+  ['What is the purpose of the notice?', ['To find the owner of a cat', 'To sell a pet', 'To announce a new parking rule', 'To advertise sandwiches'], 1, '고양이를 찾아서(FOUND) 주인을 찾고 있는 공지예요.'],
+  ['Where is the cat now?', ['With the security team', 'In the parking lot', 'At an animal hospital', 'In Mr. Oh\'s home'], 1, '"He is now staying with the security team on the first floor."'],
+  ['What should the owner bring?', ['A photo of the cat', 'A blue collar', 'A sandwich', 'An ID card'], 1, '"Please bring a photo of your cat." 파란 목걸이는 고양이가 이미 하고 있어요.']
+] });
+
+addRead({ id: 'r23', lv: 1, kind: '광고', title: 'Robot cafe', text: `Meet BEANBOT, Seoul's First Robot Barista!
+
+Come to Bean & Byte Cafe and watch our robot make your coffee in just 60 seconds. BEANBOT can make twelve different drinks, and it never forgets your order.
+
+Grand opening: Saturday, March 4
+- The first 100 customers get a free cookie.
+- Take a photo with BEANBOT and get 20% off your next drink.
+
+Don't worry: our human staff are here too! They make our cakes and sandwiches fresh every morning.
+
+Bean & Byte Cafe, 15 Mapo Street. Open every day, 8 a.m. to 9 p.m.`, qs: [
+  ['What is special about the cafe?', ['A robot makes the coffee.', 'Everything is free on Saturday.', 'It is open 24 hours.', 'It sells only cookies.'], 1, '"Meet BEANBOT, Seoul\'s First Robot Barista!" — 로봇이 커피를 만들어요.'],
+  ['How can customers get a discount?', ['By taking a photo with the robot', 'By arriving before 8 a.m.', 'By buying twelve drinks', 'By ordering a cake'], 1, '"Take a photo with BEANBOT and get 20% off your next drink."'],
+  ['Who makes the cakes?', ['Human staff', 'BEANBOT', 'A nearby bakery', 'The customers'], 1, '"our human staff are here too! They make our cakes and sandwiches".']
+] });
+
+addRead({ id: 'r24', lv: 1, kind: '이메일', title: 'Karaoke night', text: `To: All Staff
+From: Hana Yoo, Social Committee
+Subject: Karaoke night!
+
+Hi everyone,
+
+To celebrate the end of a busy quarter, we are having a karaoke night on Thursday, June 22, at Star Sing on 5th Avenue. We will meet at 7 p.m. Snacks and drinks are on the company!
+
+You don't have to sing if you don't want to. Cheering is also very important. There will be prizes for the best singer, the best dancer, and the worst singer.
+
+Please reply by Monday so we can book a big enough room.
+
+See you there,
+Hana`, qs: [
+  ['Why is the company having a karaoke night?', ['To celebrate the end of a busy quarter', 'To welcome a new manager', 'To say goodbye to Hana', 'To practice for a contest'], 1, '"To celebrate the end of a busy quarter" — 바쁜 분기가 끝난 걸 축하하려고요.'],
+  ['What is NOT a prize category?', ['Best song choice', 'Best singer', 'Best dancer', 'Worst singer'], 1, '상은 best singer, best dancer, worst singer 세 가지예요. 선곡상은 없어요.'],
+  ['Why should staff reply by Monday?', ['So a room of the right size can be booked', 'To choose their songs', 'To pay for snacks', 'To join the social committee'], 1, '"Please reply by Monday so we can book a big enough room."']
+] });
+
+addRead({ id: 'r25', lv: 2, kind: '기사', title: 'Bakery wins award', text: `Local Bakery Wins National Award
+
+INCHEON — Morning Crumb, a small bakery on Haean Street, won first prize at the National Bread Festival last weekend. More than 300 bakeries from across the country entered the contest.
+
+The winning bread was a sweet potato loaf made with potatoes from a farm just outside the city. "We wanted to use local ingredients," said owner Ji-woo Bae, who opened the bakery with her brother five years ago.
+
+Since the news broke, the line outside the shop has grown every morning. The loaf now sells out by 10 a.m. To meet demand, Morning Crumb will hire two more bakers and start taking online orders next month.`, qs: [
+  ['What is the article mainly about?', ['A bakery that won a national contest', 'A new farm outside Incheon', 'A festival that was canceled', 'A bakery that is closing'], 1, '첫 문장: Morning Crumb이 전국 빵 축제에서 1등을 했다는 기사예요.'],
+  ['What is mentioned about the winning bread?', ['It uses ingredients from a nearby farm.', 'It was created five years ago.', 'It is sold only online.', 'It contains no sugar.'], 1, '"made with potatoes from a farm just outside the city" — 근처 농장 재료를 써요.'],
+  ['What will the bakery do next month?', ['Begin accepting online orders', 'Open a second shop', 'Enter another contest', 'Raise its prices'], 1, '"start taking online orders next month". 제빵사 두 명도 더 뽑아요.']
+] });
+
+addRead({ id: 'r26', lv: 2, kind: '이메일', title: 'Wrong order', text: `To: support@desklane.com
+From: Brian Cho
+Subject: Order #58213
+
+Hello,
+
+I ordered a standing desk (model SD-40, white) from your website on May 2, and it was delivered yesterday. Unfortunately, the desk I received is black, not white. In addition, one of the legs has a deep scratch.
+
+I would like to exchange it for the correct desk. I am available to receive a delivery any weekday after 3 p.m. Could you also arrange for the black desk to be picked up at the same time? It is quite heavy, and I do not have a car to return it myself.
+
+I have attached photos of the desk and the scratch.
+
+Thank you,
+Brian Cho`, qs: [
+  ['Why did Mr. Cho write the e-mail?', ['To report a problem with an order', 'To order a second desk', 'To cancel his order before delivery', 'To ask about the price of a desk'], 1, '색이 다르고 긁힌 책상이 왔다는 문제를 알리는 이메일이에요.'],
+  ['What does Mr. Cho request?', ['An exchange and a pickup of the desk', 'A full refund', 'A discount on his next order', 'Instructions to repair the leg'], 1, '"exchange it for the correct desk"와 "arrange for the black desk to be picked up".'],
+  ['What is suggested about Mr. Cho?', ['He cannot easily return the desk himself.', 'He works on weekends.', 'He ordered a black desk.', 'He received the desk on May 2.'], 1, '"I do not have a car to return it myself." 주문은 5월 2일에 했고 배송은 어제 받았어요.']
+] });
+
+addRead({ id: 'r27', lv: 2, kind: '공지', title: 'Water shutoff', text: `NOTICE TO ALL TENANTS
+Greenview Office Tower
+
+Please be advised that the water supply will be shut off on Saturday, October 14, from 8 a.m. to 4 p.m. Plumbers will be replacing the main pipe on the third floor.
+
+During this time, restrooms on all floors will be closed. Portable restrooms will be available in the parking lot. The cafe on the ground floor will also be closed for the day.
+
+Tenants who need to work on Saturday are asked to bring bottled water. If the work finishes early, we will send a text message to all registered tenants.
+
+We apologize for any inconvenience. For questions, please contact the management office at 02-555-0147.`, qs: [
+  ['Why will the water be shut off?', ['A pipe is being replaced.', 'The cafe is being renovated.', 'The parking lot is being cleaned.', 'New restrooms are being built.'], 1, '"Plumbers will be replacing the main pipe on the third floor."'],
+  ['What will be available during the work?', ['Portable restrooms in the parking lot', 'Free bottled water', 'Food from the cafe', 'Restrooms on the first floor'], 1, '"Portable restrooms will be available in the parking lot." 생수는 각자 가져와야 해요.'],
+  ['How will tenants learn if the work ends early?', ['By text message', 'By e-mail', 'From a sign in the lobby', 'By calling the office'], 1, '"we will send a text message to all registered tenants."']
+] });
+
+addRead({ id: 'r28', lv: 3, kind: '이중 지문 · 채용 공고 + 이메일', title: 'Graphic designer', text: `JOB OPENING: Graphic Designer (Full-time)
+Pinewood Publishing, Daejeon
+
+Pinewood Publishing is looking for a creative graphic designer to join our children's book team.
+
+Requirements:
+- At least three years of experience in book or magazine design
+- Strong skills in illustration software
+- Ability to work closely with authors and editors
+
+Preferred:
+- Experience designing for children
+- Knowledge of printing processes
+
+To apply, send a résumé and a portfolio of at least five recent projects to jobs@pinewoodpub.com by September 30. Interviews will be held in the first week of October.
+
+* * *
+
+To: jobs@pinewoodpub.com
+From: Yuna Seo
+Date: September 18
+Subject: Application for Graphic Designer position
+
+Dear Hiring Manager,
+
+I am writing to apply for the graphic designer position advertised on your website. For the past four years, I have designed covers and page layouts for Bluebird Magazine, a monthly magazine for young readers. Before that, I worked part-time at a print shop, where I learned how books and magazines are printed.
+
+I have attached my résumé and a portfolio of eight recent projects. I am especially proud of a picture book series I illustrated last year, which won a regional design award.
+
+I will be traveling from October 2 to 5, but I am available for an interview at any other time, including by video call.
+
+Sincerely,
+Yuna Seo`, qs: [
+  ['What is the purpose of the e-mail?', ['To apply for a job', 'To request a book', 'To recommend a colleague', 'To schedule a printing job'], 1, '"I am writing to apply for the graphic designer position" — 지원하려고 썼어요.'],
+  ['Which preferred qualification does Ms. Seo mention having?', ['Knowledge of printing processes', 'Experience as an editor', 'A degree in literature', 'Experience managing a team'], 1, '두 지문을 함께 봐요. 우대 조건 중 "인쇄 과정 지식" — 인쇄소에서 "how books and magazines are printed"를 배웠어요. 어린이 대상 경험도 있지만 보기에는 인쇄 쪽만 있어요.'],
+  ['What is indicated about Ms. Seo\'s portfolio?', ['It contains more projects than required.', 'It includes only magazine covers.', 'It will be sent by mail.', 'It was created for Pinewood Publishing.'], 1, '공고는 "at least five", Seo 씨는 "eight recent projects"를 보냈어요.'],
+  ['What potential problem does Ms. Seo mention?', ['She may be unavailable during part of the interview period.', 'She has less experience than required.', 'She missed the application deadline.', 'She cannot use illustration software.'], 1, '면접은 10월 첫 주인데 10월 2~5일에 출장이에요. 그래서 다른 시간이나 화상 면접을 제안했어요. 경력(4년)과 마감(9월 18일 제출)은 문제없어요.'],
+  ['The word "closely" in the job opening is closest in meaning to', ['carefully and together', 'nearby', 'secretly', 'quickly'], 1, 'work closely with = 긴밀하게(밀접하게) 함께 일하다.']
+] });
+
+addRead({ id: 'r29', lv: 3, kind: '기사 · 문장 넣기', title: 'Four-day week trial', text: `Four-Day Week Trial Shows Mixed Results
+
+BUSAN — A six-month trial of a four-day workweek at 40 local companies has ended, and the results are more complicated than many expected. [1]
+
+On the positive side, most employees reported feeling less stressed and more satisfied with their jobs. Sick days fell by about a quarter, and 32 of the 40 companies said productivity stayed the same or improved. [2]
+
+However, not every business benefited. Several restaurants and retail stores said they struggled to keep enough staff on the floor during busy hours. "Our customers don't take Fridays off," said Dong-hyun Kang, who manages a chain of three cafes. [3]
+
+The city's labor office plans to publish a full report in January. Officials say they will not require any company to adopt the four-day week. Instead, they hope to give businesses the information they need to decide for themselves. [4]`, qs: [
+  ['What is the article mainly about?', ['The results of a shortened workweek trial', 'A new law requiring a four-day week', 'A cafe chain that is expanding', 'Rising stress among office workers'], 1, '40개 회사의 주 4일제 시범 운영 결과를 다룬 기사예요.'],
+  ['What is mentioned as a positive result?', ['Employees took fewer sick days.', 'Restaurants hired more staff.', 'Salaries increased.', 'All companies became more productive.'], 1, '"Sick days fell by about a quarter". 생산성은 40곳 중 32곳만 유지·개선되었어요.'],
+  ['Why does Mr. Kang most likely say, "Our customers don\'t take Fridays off"?', ['His business needs staff on days when employees would be off.', 'His customers prefer to visit on weekends.', 'He wants to close his cafes on Fridays.', 'He thinks customers work too much.'], 1, '손님은 금요일에도 오니까, 직원이 쉬면 바쁜 시간에 일손이 부족하다는 뜻이에요.'],
+  ['In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Some even reported higher sales than in the same period last year."', ['[1]', '[2]', '[3]', '[4]'], 2, '"Some even ~"은 바로 앞의 좋은 결과(생산성 유지·개선한 회사들)에 이어 붙는 말이라 [2]예요.', true],
+  ['What does the city\'s labor office plan to do?', ['Release a detailed report', 'Make the four-day week mandatory', 'Extend the trial to all companies', 'Give money to restaurants'], 1, '"plans to publish a full report in January" 그리고 의무화는 하지 않는다고 했어요.']
+] });
+
+addRead({ id: 'r30', lv: 3, kind: '온라인 채팅 · 의도 파악', title: 'Catering problem', text: `Grace Lim [10:14 A.M.]: Bad news. The caterer just called. Their delivery van broke down, so the lunch for the 12:30 workshop will be at least an hour late.
+Paul Novak [10:15 A.M.]: An hour? We have 60 guests, and the afternoon session starts at 1:30.
+Eun-ji Ko [10:16 A.M.]: What if we move lunch to the end of the morning session and extend the coffee break instead?
+Grace Lim [10:17 A.M.]: That could work, but some people have to leave at 2.
+Paul Novak [10:18 A.M.]: There's a sandwich shop across the street. I could order 60 sandwiches.
+Grace Lim [10:19 A.M.]: On such short notice?
+Paul Novak [10:20 A.M.]: I know the owner. I'll call her now.
+Paul Novak [10:26 A.M.]: Done. She can have everything ready by 12:15. I'll pick it up myself.
+Eun-ji Ko [10:27 A.M.]: Great. Should we cancel the original order?
+Grace Lim [10:28 A.M.]: Yes, I'll call them. Eun-ji, can you print new menu cards so people know about the change?
+Eun-ji Ko [10:29 A.M.]: Sure thing.`, qs: [
+  ['What problem are the writers discussing?', ['A lunch delivery will be late.', 'A workshop speaker canceled.', 'Too many guests registered.', 'A room is not available.'], 1, '케이터링 배달 차량이 고장 나서 점심이 한 시간 이상 늦어요.'],
+  ['At 10:19 A.M., what does Ms. Lim most likely mean when she writes, "On such short notice?"', ['She doubts the order can be prepared so quickly.', 'She thinks sandwiches are too expensive.', 'She wants to wait for the original order.', 'She is surprised that Mr. Novak is hungry.'], 1, '샌드위치 60개를 이렇게 급하게 준비할 수 있을지 의심하는 말이에요. 바로 뒤에 Novak 씨가 "주인을 안다"고 답해요.'],
+  ['What will Mr. Novak do?', ['Pick up the food himself', 'Cancel the original order', 'Print menu cards', 'Extend the coffee break'], 1, '"I\'ll pick it up myself." 원래 주문 취소는 Lim 씨, 메뉴 카드는 Ko 씨가 해요.'],
+  ['Why was Ms. Ko\'s idea not chosen?', ['Some guests must leave early.', 'The caterer refused.', 'The room was too small.', 'The coffee had run out.'], 1, 'Lim 씨가 "some people have to leave at 2"라고 했어요. 점심을 늦추면 그 사람들이 못 먹어요.']
+] });
+
+addRead({ id: 'r31', lv: 3, kind: '이중 지문 · 주문서 + 이메일', title: 'Office supply order', text: `BRIGHT OFFICE SUPPLY — ORDER CONFIRMATION
+Order number: 77105
+Customer: Haneul Design Studio
+Delivery date: Wednesday, April 9
+
+Item / Quantity / Unit price / Total
+A4 paper (box of 5 packs) / 4 / $30 / $120
+Black ink cartridge / 6 / $25 / $150
+Desk organizer / 10 / $12 / $120
+Whiteboard markers (set of 8) / 5 / $9 / $45
+
+Subtotal: $435
+Delivery: Free for orders over $400
+Total: $435
+
+* * *
+
+To: orders@brightoffice.com
+From: Seo-yeon Park, Haneul Design Studio
+Date: April 9
+Subject: Order 77105
+
+Hello,
+
+Our order arrived this morning, thank you. However, we received only 6 desk organizers instead of the 10 we ordered, and the invoice still charges us for all 10.
+
+Also, I'd like to change part of the order. We ordered too much ink, so I would like to return two of the ink cartridges. They are still in their original boxes.
+
+Could you send the missing organizers and adjust the invoice accordingly?
+
+Best regards,
+Seo-yeon Park
+Office Manager`, qs: [
+  ['Why did Ms. Park write the e-mail?', ['To report a problem with a delivery', 'To place a new order', 'To ask about delivery fees', 'To cancel the entire order'], 1, '정리함이 덜 왔는데 요금은 다 청구된 문제를 알리려고 썼어요.'],
+  ['How many desk organizers are missing?', ['4', '6', '10', '2'], 1, '10개 주문했는데 6개만 왔으니 4개가 빠졌어요.'],
+  ['What item does Ms. Park want to return?', ['Ink cartridges', 'Desk organizers', 'A4 paper', 'Whiteboard markers'], 1, '"I would like to return two of the ink cartridges."'],
+  ['If Bright Office Supply accepts the return of the ink, how much will the ink charge be?', ['$100', '$150', '$50', '$125'], 1, '두 지문을 함께 봐요. 잉크 6개 중 2개 반품 → 4개 × $25 = $100.'],
+  ['What is indicated about the order?', ['It qualified for free delivery.', 'It was delivered late.', 'It was paid for in cash.', 'It included a discount.'], 1, '주문서: "Free for orders over $400" — 합계가 $435라 무료 배송이에요. 이메일에서 배송일(4월 9일) 아침에 도착했다고 했으니 늦지 않았어요.']
+] });
+
+addRead({ id: 'r32', lv: 3, kind: '이중 지문 · 웹페이지 + 후기', title: 'Seaside hotel', text: `Seabreeze Hotel, Sokcho — Rooms and Rates
+
+Standard Room: City view, one queen bed. 120,000 won per night.
+Deluxe Room: Ocean view, one king bed, balcony. 180,000 won per night.
+Family Suite: Ocean view, two bedrooms, kitchen. 260,000 won per night.
+
+All rooms include free Wi-Fi and breakfast at our rooftop restaurant (7–10 a.m.).
+Guests staying three nights or more receive a free dinner for two.
+Free airport shuttle on request; please book 24 hours in advance.
+
+* * *
+
+Review by M. Jeong ★★★★☆
+Stayed: 3 nights, August
+
+My husband and I loved our ocean-view room. Watching the sunrise from the balcony every morning was the highlight of our trip, and the bed was huge and comfortable. Breakfast on the rooftop was delicious, although it got very crowded after 8:30, so go early.
+
+The free dinner was a lovely surprise. My only complaint is the airport shuttle. I asked for it at the front desk on the morning we left, but they told me it was too late to book. We had to take a taxi, which cost almost 40,000 won.
+
+I would definitely stay here again.`, qs: [
+  ['What type of room did Ms. Jeong most likely stay in?', ['Deluxe Room', 'Standard Room', 'Family Suite', 'It cannot be determined.'], 1, '두 지문을 함께 봐요. 바다 전망 + 발코니 + 아주 큰 침대(king) = Deluxe Room. Family Suite는 침실 두 개와 부엌이에요.'],
+  ['Why did Ms. Jeong receive a free dinner?', ['She stayed for three nights.', 'She wrote a review.', 'Breakfast was too crowded.', 'The shuttle was unavailable.'], 1, '웹페이지: "three nights or more receive a free dinner for two". 후기에 3박이라고 나와요.'],
+  ['What advice does Ms. Jeong give?', ['Have breakfast early', 'Take a taxi from the airport', 'Book the Family Suite', 'Avoid the balcony'], 1, '"it got very crowded after 8:30, so go early."'],
+  ['Why could Ms. Jeong not use the shuttle?', ['She did not book it 24 hours in advance.', 'The shuttle was broken.', 'It is only for Family Suite guests.', 'She arrived after 10 a.m.'], 1, '웹페이지: "please book 24 hours in advance". 떠나는 날 아침에 요청해서 너무 늦었어요.'],
+  ['In the review, the word "highlight" is closest in meaning to', ['best part', 'brightest light', 'main problem', 'first step'], 1, 'the highlight of our trip = 여행에서 가장 좋았던 부분.']
+] });

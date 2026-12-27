@@ -277,3 +277,24 @@ th{font-size:13px;font-weight:500;color:var(--sub)}
 .vchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .vchips span{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px}
 .row>.idk{margin-top:0}
+
+/* ── 단어 게임 */
+.dhead.gh{margin:28px 0 12px}.dhead.gh h3{margin:0;font-size:22px}.dhead.gh p{margin:4px 0 0}
+.gsub{color:var(--sub);font-size:15px;margin:6px 0 14px;min-height:24px}
+.gsub .combo,.q.game .combo{color:var(--red);font-weight:700}
+#gscore{color:var(--ink);font-size:18px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mgrid>div{display:grid;gap:8px;align-content:start}
+.tile{min-height:56px;padding:10px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:17px;font-weight:600;line-height:1.3;text-align:center;cursor:pointer;transition:transform .12s,opacity .25s}
+.tile.kr{font-size:15px;font-weight:500}
+.tile:hover{border-color:var(--red)}
+.tile.on{border-color:var(--deep);background:var(--soft);transform:scale(1.03)}
+.tile.ok{border-color:var(--ok);background:var(--okbg);opacity:.45;cursor:default;transform:none}
+.tile.bad{border-color:var(--bad);background:var(--badbg);animation:shake .35s}
+.gword{font:800 40px/1.2 'Outfit',system-ui,sans-serif;text-align:center;margin:10px 0 22px;overflow-wrap:anywhere}
+.gword.kr{font:700 28px/1.35 'Noto Sans KR',system-ui,sans-serif}
+.q.game .opt.bad{animation:shake .35s}
+.vchips .chip{display:inline-flex;gap:6px;align-items:center}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.tile,.tile.bad,.q.game .opt.bad{animation:none;transition:none}}
+@media (max-width:420px){.tile{font-size:16px;padding:10px 8px}.tile.kr{font-size:14px}.gword{font-size:34px}}

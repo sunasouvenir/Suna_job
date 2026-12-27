@@ -49,13 +49,18 @@ function awardStep(s,age){
 function fitText(s,x,y,size,max,o){c.font=F(o.w||(o.h?800:700),size,o.h);const w=c.measureText(s).width;T(s,x,y,Math.min(size,size*max/w),o)}
 function confetti(t,n=70){c.save();for(let i=0;i<n;i++){const v=.55+(i*37%50)/90,y=((t*v*330+i*173)%1080)-90,x=(i*211%1640)-20+30*S(t*2+i);c.save();c.translate(x,y);c.rotate(t*3*v+i);c.fillStyle=['#e88a63','#f1e6d0','#8fc4b7','#e9c46a','#c9573a'][i%5];c.fillRect(-9,-5,18,10);c.restore()}c.restore()}
 function standee(p,x,y,k,t,up){setStyle(p);if(up){c.save();c.translate(x,y);c.scale(k*.95,k*.95);raised(p.i,t);c.restore()}else animal(p.i,x,y,k,t)}
+// 1등 춤: 발을 붙이고 좌우로 흔들흔들, 박자마자 통통
+function dance(p,x,y,k,t,big=1){
+ const w=S(t*7),hop=Math.abs(Math.cos(t*7)),sq=.05*big*(hop-.5)
+ c.save();c.translate(x+w*26*k*big,y-hop*20*k*big);c.rotate(w*.13*big);c.scale(1-sq,1+sq);standee(p,0,0,k,t);c.restore()
+}
 function awardShow(s,age,t){
  const a=awardsOf(s),st=awardStep(s,age),pop=Math.min(1,st.u/.28),q=1-(1-pop)**3
  c.drawImage(pics[4],0,0,1600,900);c.fillStyle='#1b2b30b8';c.fillRect(0,0,1600,900)
  if(st.kind==='intro'){c.save();c.translate(800,430);c.scale(.8+.2*q,.8+.2*q);T('딴짓 시상식',0,0,150,{h:1,fill:PAPER,a:q});T('오늘 누가 제일 잘 놀았을까요?',0,125,46,{fill:'#ffa67e',a:q});c.restore();return}
  if(st.kind==='done'){awardBoard(a,t);return}
  const it=st.item,first=st.kind==='first',glow=c.createRadialGradient(470,520,30,470,520,470);glow.addColorStop(0,first?'#ffe9b0cc':'#f1e6d088');glow.addColorStop(1,'#f1e6d000');c.fillStyle=glow;c.fillRect(0,0,1000,900)
- c.save();c.globalAlpha=q;c.fillStyle='#0c1a1e70';c.beginPath();c.ellipse(470,806,210,34,0,0,7);c.fill();standee(it.p,470,800-(first?16*Math.abs(S(t*6)):0)+60*(1-q),1.28,t,it.kind==='caught');c.restore()
+ c.save();c.globalAlpha=q;c.fillStyle='#0c1a1e70';c.beginPath();c.ellipse(470,806,210,34,0,0,7);c.fill();if(first)dance(it.p,470,800+60*(1-q),1.28,t);else standee(it.p,470,800+60*(1-q),1.28,t,it.kind==='caught');c.restore()
  const x=1110+80*(1-q),o={a:q};panel(770+80*(1-q),200,690,480,26)
  if(st.kind==='award')T('웃긴 상',x,262,36,{fill:SOFT,...o});else T(it.rank+'등',x,272,first?92:74,{h:1,fill:'#e9c46a',...o})
  fitText(it.title,x,first?390:380,82,620,{h:1,fill:'#ffa67e',...o});fitText(it.p.name,x,505,72,600,{h:1,fill:PAPER,...o});fitText(it.why,x,602,38,620,{fill:SOFT,...o})
@@ -65,7 +70,7 @@ function awardBoard(a,t){
  T('오늘의 딴짓 시상식',800,54,52,{h:1,fill:PAPER})
  const top=a.people.slice(0,3),rest=a.people.slice(3).sort((p,q)=>p.name.localeCompare(q.name,'ko')),big=!rest.length,H=big?560:290,w=480,x0=800-(top.length*w+(top.length-1)*30)/2
  top.forEach((p,j)=>{const it=a.got.get(p.id),x=x0+j*(w+30),y=big?170:104,k=big?.72:.5;panel(x,y,w,H,20,j?0:PAPER)
-  const ink=j?PAPER:INK;c.save();c.beginPath();c.roundRect(x,y,w,H,20);c.clip();standee(p,big?x+w/2:x+122,y+(big?395:H-14),k,t+j);c.restore()
+  const ink=j?PAPER:INK;c.save();c.beginPath();c.roundRect(x,y,w,H,20);c.clip();(j?standee:dance)(p,big?x+w/2:x+122,y+(big?395:H-14),k,t+j,j?0:.7);c.restore()
   const X=big?x+w/2:x+340,Y=big?y+410:y;if(!big){T((j+1)+'등',X,Y+60,56,{h:1,fill:j?'#e9c46a':RED});fitText(p.name,X,Y+136,46,220,{h:1,fill:ink});fitText(it.title,X,Y+200,30,232,{fill:j?'#ffa67e':RED});T(it.why,X,Y+244,24,{fill:j?SOFT:'#4a5a5c'})}
   else{T((j+1)+'등  '+p.name,X,Y+26,46,{h:1,fill:ink});fitText(it.title,X,Y+84,36,430,{fill:j?'#ffa67e':RED});T(it.why,X,Y+126,24,{fill:j?SOFT:'#4a5a5c'})}})
  const n=rest.length;if(!n)return

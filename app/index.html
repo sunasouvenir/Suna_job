@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>말문 영어 단어</title>
-<meta name="claude:search" content="말문은 토익 빈출 어휘와 발표·연설·토론(스피치) 표현 1,200개를 단어마다 예문 세 개씩, 업무 예문 빈칸 채우기로 익히는 학습 앱입니다. 토익만, 스피치만 골라 공부할 수 있습니다. 새 단어를 문맥으로 추측하고, 해석 있는 빈칸, 문맥만 보는 빈칸, 듣기, 직접 쓰기 문제를 풀며(쓰기만 하는 방식도 선택 가능) 간격 반복으로 복습하고 오답노트와 단어장으로 진도를 확인합니다. 밝은 바탕에 둥근 흰 카드, 진도 링, 주간 막대그래프, 남색 "오늘의 단어" 카드가 있는 차분한 모바일 앱 같은 화면이며 휴대폰에서는 아래쪽 탭 바로 이동합니다. "실전" 탭에서는 속도가 올라가는 듣기 훈련, 음성 인식 말하기, 초급부터 고급(도치·가정법)까지 단계가 오르는 토익 Part 5 문법 215문제, 초급 공지부터 고급 이중 지문까지 시간을 재는 Part 7 독해 지문 32개, 짝 맞추기와 60초 스피드 퀴즈 단어 게임을 하고 토익 준비도를 막대로 확인합니다. 토익 범위를 넘는 고급 단어는 표시되고 "토익 실전" 주제에서는 빠집니다. 영단어장이나 단어 암기 앱, 플래시카드, 토익 문제집과 비슷합니다.">
+<meta name="claude:search" content="말문은 토익 빈출 어휘와 발표·연설·토론(스피치) 표현 1,200개를 단어마다 예문 세 개씩, 업무 예문 빈칸 채우기로 익히는 학습 앱입니다. 토익만, 스피치만 골라 공부할 수 있습니다. 새 단어를 문맥으로 추측하고, 해석 있는 빈칸, 문맥만 보는 빈칸, 듣기, 직접 쓰기 문제를 풀며(쓰기만 하는 방식도 선택 가능) 간격 반복으로 복습하고 오답노트와 단어장으로 진도를 확인합니다. 밝은 바탕에 둥근 흰 카드, 진도 링, 주간 막대그래프, 남색 "오늘의 단어" 카드가 있는 차분한 모바일 앱 같은 화면이며 휴대폰에서는 아래쪽 탭 바로 이동합니다. "실전" 탭에서는 속도가 올라가는 듣기 훈련, 음성 인식 말하기, 초급부터 고급(도치·가정법)까지 단계가 오르는 토익 Part 5 문법 215문제, 초급 공지부터 고급 이중 지문까지 시간을 재는 Part 7 독해 지문 32개, 짝 맞추기와 60초 스피드 퀴즈 단어 게임을 하고 토익 준비도를 막대로 확인합니다. 토익 범위를 넘는 고급 단어는 표시되고 "토익 실전" 주제에서는 빠집니다. 영단어장이나 단어 암기 앱, 플래시카드, 토익 문제집과 비슷합니다. 단어 252개에는 조각과 어원 이야기가 붙어 있고, 조각을 맞추는 단어 조립 게임이 있습니다. 금색 "마스터" 탭에는 짝꿍 표현, 구동사, 헷갈리는 단어, 관용구, 회화 패턴, 고급 문장, 격식 표현 7단계 프리미엄 마스터 코스가 있고, 단계별 졸업 시험과 마스터 지수, 졸업 인증서가 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -18,10 +18,11 @@
     </div>
     <nav aria-label="메뉴">
       <button data-tab="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</button>
-      <button data-tab="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg>오답노트</button>
+      <button data-tab="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span class="nl">오답노트</span><span class="ns">오답</span></button>
       <button data-tab="drill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13" width="4" height="7" rx="1.5"/><rect x="16.5" y="13" width="4" height="7" rx="1.5"/></svg>실전</button>
+      <button data-tab="master"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.5 3.5L12 5l4 7 4.5-3.5L19 19H5z"/></svg>마스터</button>
       <button data-tab="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20"/></svg>단어장</button>
-      <button data-tab="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>학습 설계</button>
+      <button data-tab="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="nl">학습 설계</span><span class="ns">설계</span></button>
     </nav>
     <div class="sync" id="sync">이 기기에 저장 중</div>
   </div>
@@ -34,6 +35,7 @@
     <section id="v-wrong" class="hide"></section>
     <section id="v-list" class="hide"></section>
     <section id="v-drill" class="hide"></section>
+    <section id="v-master" class="hide"></section>
 
     <section id="v-guide" class="hide doc">
       <h2>단어 하나가 장기 기억이 되기까지</h2>
@@ -171,8 +173,30 @@
         <tbody>
           <tr><td>짝 맞추기</td><td>영어 단어 6개와 뜻 6개를 짝지어 없애기, 3판</td><td>걸린 시간이 최고 기록으로 남아요. 연속으로 맞히면 콤보가 쌓이고, 영어를 누르면 발음이 나와요</td></tr>
           <tr><td>60초 스피드 퀴즈</td><td>60초 동안 영어 보고 뜻 고르기, 세 문제마다 뜻 보고 영어 고르기</td><td>5연속이면 점수 2배, 10연속이면 3배. 최고 점수와 최고 콤보가 남고, 틀린 단어는 끝나고 다시 들어 볼 수 있어요</td></tr>
+          <tr><td>단어 조립</td><td>뜻과 조각의 뜻을 보고 조각을 순서대로 눌러 단어 만들기, 8단어</td><td>다른 단어 조각 2개가 섞여 있어요. 완성하면 어원 이야기가 나오고, 최고 점수가 기록으로 남아요.</td></tr>
         </tbody>
       </table></div>
+
+      <h2>프리미엄 마스터 코스</h2>
+      <p>단어와 토익 문제를 넘어, 원어민처럼 자연스럽게 말하고 쓰는 7단계예요. 단계마다 표현 24개를 레슨 3개로 나눠 배우고, 졸업 시험 12문제에서 80%(10문제) 이상 맞히면 다음 단계가 열려요.</p>
+      <div class="tw"><table class="stack">
+        <thead><tr><th>단계</th><th>배우는 것</th><th>예</th></tr></thead>
+        <tbody>
+          <tr><td>1 · 짝꿍 표현</td><td>단어끼리 붙어 다니는 짝</td><td>make a decision, heavy traffic</td></tr>
+          <tr><td>2 · 구동사</td><td>쉬운 동사 + 작은 말</td><td>figure out, put off, run out of</td></tr>
+          <tr><td>3 · 헷갈리는 단어 구별</td><td>한국어로는 같은 뜻인 단어</td><td>lend · borrow, rise · raise</td></tr>
+          <tr><td>4 · 원어민 관용구</td><td>글자대로 해석하면 안 되는 표현</td><td>break the ice, a piece of cake</td></tr>
+          <tr><td>5 · 회화 패턴</td><td>바꿔 끼워 쓰는 문장 틀</td><td>I was wondering if ~, No wonder ~</td></tr>
+          <tr><td>6 · 고급 문장 감각</td><td>가정법 · 도치 · 강조</td><td>Had I known ~, Not only did ~</td></tr>
+          <tr><td>7 · 격식과 설득의 말맛</td><td>비즈니스 이메일과 스피치</td><td>at your earliest convenience, That being said</td></tr>
+        </tbody>
+      </table></div>
+      <p>레슨은 새 표현 카드 8장을 먼저 보고, 예문 빈칸 문제로 확인해요. 틀린 표현은 레슨 끝에 한 번 더 나와요. 졸업 시험은 볼 때마다 문제가 바뀌고, 일부는 보기 없이 직접 써야 해요. 복습 레슨은 내가 틀렸거나 정답률이 낮은 표현부터 골라 줘요.</p>
+      <p><b>마스터 지수</b>는 단어(30점), 문법과 독해(20점), 듣기와 말하기(15점), 마스터 코스(35점)를 합친 0~100점이에요. 입문 → 기초 → 중급 → 상급 → 고급 → 마스터 순서로 오르고, 최고 등급 "마스터"(95점 이상)는 7단계를 모두 졸업해야 받을 수 있어요. 7단계를 졸업하면 마스터 코스 졸업 인증서가 나와요. 시험 점수를 예측하는 숫자는 아니에요.</p>
+
+      <h2>단어 조합 이야기</h2>
+      <p>단어 252개에는 조각과 어원 이야기가 붙어 있어요. 예를 들어 deadline은 dead(죽은) + line(선)인데, 원래 넘으면 총에 맞는 선을 뜻하던 말이에요. 새 단어 카드, 오답 해설, 오늘의 단어에서 볼 수 있고, 초급 1·2레벨 단어가 절반이 넘어서 처음부터 자주 나와요.</p>
+      <p>실전 탭의 <b>단어 조립</b> 게임에서는 조각을 순서대로 눌러 단어를 만들어요. pre-(미리), re-(다시), -able(~할 수 있는) 같은 조각을 알면 처음 보는 단어도 뜻을 짐작할 수 있어요.</p>
 
       <h2>다른 폰에서 쓰기</h2>
       <p>claude.ai에 로그인해서 쓰면 기록이 계정에 저장돼요. 다른 폰에서도 <b>같은 계정으로 로그인</b>하고 이 앱 링크를 열면 배운 단어, 복습 일정, 오답노트, 실전 연습 기록, 게임 최고 기록이 그대로 이어져요. 오른쪽 위에 "계정에 저장됨 · 다른 폰과 이어져요"가 보이면 연결된 거예요.</p>
@@ -195,6 +219,8 @@
 <script src="words/lv6.js"></script>
 <script src="drills/grammar.js"></script>
 <script src="drills/reading.js"></script>
+<script src="drills/roots.js"></script>
+<script src="drills/master.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

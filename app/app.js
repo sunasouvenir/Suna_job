@@ -3,6 +3,7 @@
 // 말문: 레벨 테스트 · 단계별 퀴즈 · 오답 학습 · 간격 반복 복습
 // ─────────────────────────────────────────────
 const W = window.WORDS, LV = window.LEVELS;
+const MS = window.MASTER || [], ETY = window.ETY || {}; // 마스터 코스 · 단어 조합 이야기
 const byW = Object.fromEntries(W.map(x => [x.w, x]));
 const KEY = 'malmun.v1';
 const $ = s => document.querySelector(s);
@@ -26,6 +27,7 @@ const fixPick = () => {
   if (!S.pick) S.pick = S.answer === 'write' ? 'write' : 'random';
   if (!['all', '토익', '스피치'].includes(S.topic)) S.topic = 'all';
   S.px = Object.assign({ lr: 1, lh: [], sh: [], g: {}, gs: 0, gh: [], r: {}, gl: 0, rl: 0, gm: {} }, S.px || {}); // 실전 연습 기록
+  S.px.ms = Object.assign({ s: {}, it: {} }, S.px.ms || {}); // 마스터 코스: 단계(s)·표현(it) 기록
   for (const k of ['cards', 'wrong']) for (const w of Object.keys(S[k])) if (!byW[w]) delete S[k][w];
 };
 fixPick();
@@ -65,7 +67,16 @@ function mergeState(a, b) {
   X.r = X.r || {}; for (const [k, v] of Object.entries(Y.r || {})) if (!X.r[k] || (v.at || 0) > (X.r[k].at || 0)) X.r[k] = v;
   for (const k of ['lh', 'sh', 'gh']) { const m = new Map(); for (const h of [...(Y[k] || []), ...(X[k] || [])]) m.set(h.at, h); X[k] = [...m.values()].sort((p, q) => p.at - q.at).slice(-30); }
   const ga = X.gm || {}, gb = Y.gm || {};
-  X.gm = { mb: Math.min(ga.mb || 1e9, gb.mb || 1e9) < 1e9 ? Math.min(ga.mb || 1e9, gb.mb || 1e9) : undefined, sb: Math.max(ga.sb || 0, gb.sb || 0), sc: Math.max(ga.sc || 0, gb.sc || 0), n: Math.max(ga.n || 0, gb.n || 0) };
+  X.gm = { mb: Math.min(ga.mb || 1e9, gb.mb || 1e9) < 1e9 ? Math.min(ga.mb || 1e9, gb.mb || 1e9) : undefined, sb: Math.max(ga.sb || 0, gb.sb || 0), sc: Math.max(ga.sc || 0, gb.sc || 0), n: Math.max(ga.n || 0, gb.n || 0), bb: Math.max(ga.bb || 0, gb.bb || 0) };
+  // 마스터 코스: 레슨 수·시험 최고점은 큰 값, 졸업은 한쪽이라도 했으면, 표현 기록은 더 많이 푼 쪽
+  const ma = X.ms || {}, mb = Y.ms || {}, ms = { s: {}, it: Object.assign({}, mb.it || {}) };
+  for (const [k, v] of Object.entries(ma.it || {})) if (!ms.it[k] || (v.n || 0) >= (ms.it[k].n || 0)) ms.it[k] = v;
+  for (const k of new Set([...Object.keys(ma.s || {}), ...Object.keys(mb.s || {})])) {
+    const u = (ma.s || {})[k] || {}, v = (mb.s || {})[k] || {};
+    ms.s[k] = { l: Math.max(u.l || 0, v.l || 0), best: Math.max(u.best || 0, v.best || 0), pass: !!(u.pass || v.pass), at: Math.max(u.at || 0, v.at || 0) };
+  }
+  const dn = [ma.done, mb.done].filter(Boolean); if (dn.length) ms.done = Math.min(...dn);
+  X.ms = ms;
   out.at = Math.max(a.at || 0, b.at || 0);
   return out;
 }
@@ -73,7 +84,7 @@ const busy = () => !!(sess || pt || dr);
 // 어느 폰이 쓴 기록인지 구분하고, 내용이 실제로 달라졌는지 비교해요(서로 계속 저장하는 일을 막아요)
 const devId = Math.random().toString(36).slice(2);
 let ready = false;
-const fp = x => JSON.stringify([Object.keys(x.cards || {}).sort().map(w => [w, x.cards[w].last || x.cards[w].seen || 0, x.cards[w].reps]), Object.keys(x.wrong || {}).sort(), x.xp || 0, x.level || 0, Object.keys((x.px || {}).g || {}).length, Object.keys((x.px || {}).r || {}).length]);
+const fp = x => JSON.stringify([Object.keys(x.cards || {}).sort().map(w => [w, x.cards[w].last || x.cards[w].seen || 0, x.cards[w].reps]), Object.keys(x.wrong || {}).sort(), x.xp || 0, x.level || 0, Object.keys((x.px || {}).g || {}).length, Object.keys((x.px || {}).r || {}).length, Object.values(((x.px || {}).ms || {}).it || {}).reduce((a, r) => a + (r.n || 0), 0), Object.values(((x.px || {}).ms || {}).s || {}).map(r => (r.l || 0) + (r.pass ? 10 : 0) + (r.best || 0)).join()]);
 // 다른 폰에서 저장한 기록이 오면: 공부 중이면 끝난 뒤에, 아니면 바로 합쳐요
 function takeRemote(r) {
   if (!r || (r.by === devId && r.at === lastAt)) return;
@@ -316,19 +327,19 @@ const spkBtn = (text, label = '발음 듣기') => canSpeak() ? `<button class="s
 // ── 화면 전환
 let tab = 'home', sess = null, pt = null;
 function show(v) {
-  for (const s of ['home', 'learn', 'wrong', 'list', 'guide', 'drill']) $('#v-' + s).classList.toggle('hide', s !== v);
+  for (const s of ['home', 'learn', 'wrong', 'list', 'guide', 'drill', 'master']) $('#v-' + s).classList.toggle('hide', s !== v);
   document.body.dataset.v = v;
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.tab === v)));
   scrollTo(0, 0);
 }
 window.malmunBack = () => {
-  const q = document.querySelector('#v-learn:not(.hide) [data-quit], #v-learn:not(.hide) [data-dquit], #v-learn:not(.hide) [data-tquit]');
+  const q = document.querySelector('#v-learn:not(.hide) [data-quit], #v-learn:not(.hide) [data-dquit], #v-learn:not(.hide) [data-tquit], #v-learn:not(.hide) [data-mquit]');
   if (q) { q.click(); return true; }
   if (tab !== 'home') { go('home'); return true; }
   return false;
 };
 function go(t) { tab = t; sess = null; pt = null; dr = null; clearInterval(dtick); show(t); render(); }
-function render() { if (pendingS && !busy()) return flushRemote(); if (tab === 'home') home(); else if (tab === 'wrong') wrongView(); else if (tab === 'list') listView(); else if (tab === 'drill') drillView(); }
+function render() { if (pendingS && !busy()) return flushRemote(); if (tab === 'home') home(); else if (tab === 'wrong') wrongView(); else if (tab === 'list') listView(); else if (tab === 'drill') drillView(); else if (tab === 'master') masterView(); }
 let tt = 0;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(() => el.classList.add('hide'), 3200); }
 
@@ -351,7 +362,15 @@ const IC = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3z"/>',
-  swap: '<path d="M7 7h12l-3.5-3.5M17 17H5l3.5 3.5"/>'
+  swap: '<path d="M7 7h12l-3.5-3.5M17 17H5l3.5 3.5"/>',
+  crown: '<path d="M3.5 8.5l4.5 3.5L12 5l4 7 4.5-3.5L19 19H5z"/>',
+  lock: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
+  puzzle: '<path d="M4 4h6.5v3a1.75 1.75 0 1 0 3.5 0V4H20v16h-6v-3a1.75 1.75 0 1 0-3.5 0v3H4z"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  split: '<path d="M12 21v-8M12 13 6 5M12 13l6-8"/><path d="M4 7.5 6 5l2.5 1.5M15.5 6.5 18 5l2 2.5"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  chat: '<path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'
 };
 const ic = (k, c = 'ic') => `<i class="${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></i>`;
 const ring = p => { const r = 52, C = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" class="tr"/>${p > 0 ? `<circle cx="60" cy="60" r="${r}" class="pr" stroke-dasharray="${(C * Math.min(1, p)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ''}</svg>`; };
@@ -453,7 +472,7 @@ function home() {
   const pool = learned ? Object.keys(S.cards).sort() : W.filter(x => x.lv === (S.level || 1)).map(x => x.w);
   const dn = Math.floor(sod() / 864e5), tw = byW[pool[dn % pool.length]], te = tw.ss[dn % tw.ss.length];
 
-  el.innerHTML = `<div class="grid"><div class="side">${main}
+  el.innerHTML = `<div class="grid"><div class="side">${main}${S.level ? premCard() : ''}
       <div class="card"><div class="hd"><h3>기억 현황</h3><span>${learned}/${W.length}</span></div>
         <div class="fc">${fc.map(f => `<div><em>${f.n}</em><i style="height:${f.n / mx * 80}%"></i>${f.l}</div>`).join('')}</div>
         <p class="note">앞으로 7일 동안의 복습 예보</p>
@@ -467,6 +486,7 @@ function home() {
       <div class="card deep"><div class="hd"><h3>오늘의 단어</h3><span>${tw.lv}레벨 · ${esc(tw.tag)}</span></div>
         <div class="dw"><div><div class="w">${esc(tw.w)}</div><p>${esc(tw.pos)} · ${esc(tw.ko)}</p></div>${canSpeak() ? `<button class="play" data-say="${esc(tw.w)}" aria-label="${esc(tw.w)} 발음 듣기">${IC.play.replace('<path', '<svg viewBox="0 0 24 24" aria-hidden="true"><path') + '</svg>'}</button>` : ''}</div>
         <p class="ex">${marked(te)}</p><p class="exk">${esc(te.ko)}</p>
+        ${ETY[tw.w] ? `<p class="dety"><b>${ETY[tw.w].parts.length > 1 ? esc(ETY[tw.w].parts.join(' + ')) : '단어 이야기'}</b> ${esc(ETY[tw.w].story)}</p>` : ''}
         ${canSpeak() ? `<button class="spk lt" data-say="${esc(plain(te))}">${ICON}예문 듣기</button>` : ''}</div>
       <div class="card"><div class="hd"><h3>실전 연습</h3><span>듣기 · 말하기 · 문법 · 독해</span></div>
         ${readiness().slice(1).map(r => `<button class="srow" data-dgo="${r.k}">${ic(r.ic)}<div><b>${r.t}</b><span>${esc(r.v)}</span></div>${ic('chev', 'ic chev')}</button>`).join('')}
@@ -596,8 +616,16 @@ const wordCard = x => `<div class="word">${esc(x.w)}</div>
   <div class="meta">${esc(x.pos)} · ${x.lv}레벨 · ${esc(x.tag)}${x.adv ? ' · <span class="tag adv">고급 · 토익 범위 밖</span>' : ''}</div>
   <div class="ko">${esc(x.ko)}</div>
   ${x.ss.map(s => `<p class="sent">${marked(s)}</p><p class="meta">${esc(s.ko)}</p>`).join('')}
-  <div class="tip">${esc(x.tip)}</div>
+  <div class="tip">${esc(x.tip)}</div>${etyBox(x.w)}
   <div class="row">${spkBtn(x.w)}${x.ss.map((s, i) => spkBtn(plain(s), `예문 ${i + 1} 듣기`)).join('')}</div>`;
+// 단어 조합: 조각 + 조각 = 단어, 그리고 재밌는 어원 이야기
+function etyBox(w) {
+  const e = ETY[w]; if (!e) return '';
+  const many = e.parts.length > 1;
+  return `<div class="ety"><div class="ehd">${ic('puzzle')}<b>${many ? '단어 조합' : '단어 이야기'}</b></div>
+    ${many ? `<div class="eparts">${e.parts.map((p, i) => `${i ? '<span class="eplus">+</span>' : ''}<span class="ep"><b>${esc(p)}</b><small>${esc(e.means[i])}</small></span>`).join('')}<span class="eplus">=</span><span class="ep ew"><b>${esc(w)}</b></span></div>` : ''}
+    <p>${esc(e.story)}</p></div>`;
+}
 function newCard(x) {
   if (S.cards[x.w]) return;
   S.cards[x.w] = { st: 'learn', step: 0, iv: 0, ease: 2.5, due: Date.now(), reps: 0, lapses: 0, seen: Date.now(), re: false };
@@ -737,7 +765,7 @@ function feedback(ok, g, info, res) {
       <p>${esc(x.pos)} · <b>${esc(x.ko)}</b></p>${cmp}
       <p>${marked(sent)}</p><p class="meta">${esc(sent.ko)}</p>
       ${other ? `<p class="meta" style="margin-top:12px">다른 예문</p><p>${marked(other)}</p><p class="meta">${esc(other.ko)}</p>` : ''}
-      <div class="tip">${c && c.lapses >= 4 ? '<b>집중 단어</b> · ' : ''}${esc(x.tip)}</div>
+      <div class="tip">${c && c.lapses >= 4 ? '<b>집중 단어</b> · ' : ''}${esc(x.tip)}</div>${etyBox(x.w)}
       <div class="row">${spkBtn(x.w)}${spkBtn(plain(sent), '예문 듣기')}</div>
       <p class="next">${esc(res.text)}</p></div>`;
   }
@@ -870,14 +898,14 @@ function sentPool() {
 function drFrame(inner) {
   const pct = Math.round(dr.i / dr.n * 100);
   $('#v-learn').innerHTML = `<div class="learn">
-    <div class="top"><button class="x" data-dquit aria-label="그만하기">✕</button><div class="bar"><i style="width:${pct}%"></i></div><span class="meta">${dr.i}/${dr.n}</span></div>
+    <div class="top"><button class="x" ${dr.back === 'master' ? 'data-mquit' : 'data-dquit'} aria-label="그만하기">✕</button><div class="bar"><i style="width:${pct}%"></i></div><span class="meta">${dr.i}/${dr.n}</span></div>
     ${inner}</div>`;
 }
 function drBegin(d) { clearInterval(dtick); sess = null; pt = null; dr = d; tab = 'learn'; show('learn'); }
 function drCount(ok) { const d = dayRec(); d.t++; dr.done++; if (ok) { d.c++; dr.right++; S.xp += 5; d.xp += 5; } }
 const nextRow = (label = '계속하기') => `<div class="row" style="margin-top:14px"><button class="btn" data-dnext>${label}</button></div>`;
 function drShowFb(h, label) { $('#fb').innerHTML = h + nextRow(label); const n = $('[data-dnext]'); if (n) n.focus({ preventScroll: true }); $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-function drNext() { dr.i++; ({ lis: lisStep, spk: spkStep, gram: gramStep })[dr.kind](); }
+function drNext() { dr.i++; ({ lis: lisStep, spk: spkStep, gram: gramStep, ms: msStep, mx: msStep, build: buildStep })[dr.kind](); }
 function drDone(title, stats, msgs, extra = '') {
   clearInterval(dtick);
   const k = dr.kind; dr = null; save();
@@ -1245,6 +1273,254 @@ function speedEnd() {
      '5연속이면 점수 2배, 10연속이면 3배예요. 빠르게, 그리고 정확하게!'], missChips(dr.missed));
 }
 
+// ── 단어 조립: 조각을 순서대로 눌러 단어를 만들어요. 배운 단어가 있으면 그 단어부터
+function buildPool() {
+  const all = Object.keys(ETY).filter(w => ETY[w].parts.length > 1 && byW[w]);
+  const known = all.filter(w => S.cards[w]);
+  if (known.length >= 8) return known;
+  const near = all.filter(w => byW[w].lv <= Math.max(2, (S.level || 1) + 1));
+  const pool = [...new Set([...known, ...near])];
+  return pool.length >= 8 ? pool : all;
+}
+function startBuild() {
+  const words = shuffle(buildPool()).slice(0, 8);
+  drBegin({ kind: 'build', words, i: 0, n: words.length, right: 0, done: 0, score: 0, bad: [], cur: {} });
+  buildStep();
+}
+function buildStep() {
+  if (dr.i >= dr.n) return buildEnd();
+  const w = dr.words[dr.i], e = ETY[w], x = byW[w];
+  const others = [...new Set(Object.values(ETY).filter(o => o !== e && o.parts.length > 1).flatMap(o => o.parts))].filter(p => p.length > 1 && !e.parts.includes(p));
+  const tiles = shuffle([...e.parts, ...shuffle(others).slice(0, 2)]);
+  dr.cur = { w, e, tiles, got: 0, mistakes: 0, answered: false };
+  drFrame(`<div class="q game"><div class="qhead"><span class="qtype">단어 조립 · ${dr.i + 1}/${dr.n}</span><span class="tm">${dr.score}점</span></div>
+    <p class="gsub">조각을 순서대로 눌러 이 뜻의 단어를 완성해요.</p>
+    <div class="gword kr">${esc(x.ko)}</div>
+    <p class="bhint">조각의 뜻: ${e.means.map(esc).join(' + ')}</p>
+    <div class="bslots" id="bslots" aria-live="polite">${e.parts.map(() => '<span class="bs"></span>').join('')}</div>
+    <div class="btiles">${tiles.map((t, j) => `<button class="tile bt" data-bt="${j}">${esc(t)}</button>`).join('')}</div>
+    <div class="row" style="justify-content:center"><button class="idk" data-bgive>모르겠어요 · 정답 보기</button></div></div><div id="fb"></div>`);
+}
+function buildTap(b) {
+  const c = dr.cur; if (c.answered || b.disabled) return;
+  const t = c.tiles[+b.dataset.bt];
+  if (t === c.e.parts[c.got]) {
+    b.disabled = true; b.classList.add('ok');
+    const sl = document.querySelectorAll('#bslots .bs')[c.got]; sl.textContent = t; sl.classList.add('on');
+    if (++c.got === c.e.parts.length) buildDone(true);
+  } else { c.mistakes++; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 450); }
+}
+function buildDone(made) {
+  const c = dr.cur; c.answered = true;
+  document.querySelectorAll('[data-bt],[data-bgive]').forEach(b => { b.disabled = true; });
+  if (!made) document.querySelectorAll('#bslots .bs').forEach((sl, k) => { if (!sl.textContent) { sl.textContent = c.e.parts[k]; sl.classList.add('miss'); } });
+  const clean = made && c.mistakes <= 1, pts = made ? Math.max(4, 10 - c.mistakes * 3) : 0;
+  drCount(clean); dr.score += pts; if (!clean) dr.bad.push(c.w);
+  save();
+  if (canSpeak()) speak(c.w);
+  drShowFb(`<div class="fb ${made ? 'ok' : 'bad'}"><h3>${made ? (c.mistakes ? `완성! +${pts}점` : `한 번에 완성! +${pts}점`) : `정답은 ${esc(c.w)}`}</h3>
+    <p><b>${esc(c.w)}</b> · ${esc(byW[c.w].pos)} · ${esc(byW[c.w].ko)}</p>${etyBox(c.w)}</div>`, dr.i + 1 < dr.n ? '다음 단어' : '결과 보기');
+}
+function buildEnd() {
+  const g = S.px.gm, prev = g.bb || 0, rec = dr.score > prev;
+  if (rec) g.bb = dr.score; g.n = (g.n || 0) + 1;
+  const parts = new Set(dr.words.flatMap(w => ETY[w].parts)).size;
+  drDone('단어 조립 끝', [[`${dr.score}점`, '점수'], [`${dr.right}/${dr.done}`, '깔끔하게 완성'], [`${parts}개`, '만난 조각']],
+    [rec ? (prev ? `새 기록이에요! 지난 최고 ${prev}점을 넘었어요.` : '첫 기록을 세웠어요. 다음엔 이 점수를 넘어 보세요!') : `최고 기록은 ${prev}점이에요.`,
+     '조각의 뜻을 알면 처음 보는 단어도 뜻을 짐작할 수 있어요. pre-는 "미리", re-는 "다시", -able은 "~할 수 있는"처럼요.'], missChips(dr.bad));
+}
+
+// ── 말문 프리미엄 · 마스터 코스: 7단계 × (레슨 3개 + 졸업 시험). 80% 이상이면 졸업, 다음 단계가 열려요
+const MS_L = 8, MS_EXAM = 12, MS_PASS = .8;
+// 받침이 있으면 앞 조사(이·을·은), 없으면 뒤 조사(가·를·는)
+const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c < 11172 && c % 28 ? a : b; };
+const msGet = id => S.px.ms.s[id] || { l: 0, best: 0, pass: false, at: 0 };
+const msRec = id => S.px.ms.s[id] || (S.px.ms.s[id] = { l: 0, best: 0, pass: false, at: 0 });
+const msOpen = i => i === 0 || msGet(MS[i - 1].id).pass;
+const msLessons = st => Math.ceil(st.items.length / MS_L);
+function msNext() {
+  for (let i = 0; i < MS.length; i++) {
+    const st = MS[i], r = msGet(st.id);
+    if (r.pass) continue;
+    return r.l < msLessons(st) ? { st, kind: 'lesson', l: r.l } : { st, kind: 'exam' };
+  }
+  return { kind: 'done' };
+}
+const msGo = nx => nx.kind === 'done' ? '' : `${nx.st.id}:${nx.kind === 'exam' ? 'x' : nx.l}`;
+const msNextLabel = nx => nx.kind === 'done' ? '7단계를 모두 졸업했어요' : nx.kind === 'exam' ? `${nx.st.n}단계 졸업 시험 보기` : `${nx.st.n}단계 레슨 ${nx.l + 1} 시작`;
+// 마스터 지수: 단어·실전·마스터 코스를 합친 0~100점
+const TIERS = [[0, '입문'], [20, '기초'], [40, '중급'], [60, '상급'], [80, '고급'], [95, '마스터']];
+function masterIndex() {
+  const rd = Object.fromEntries(readiness().map(r => [r.k, Math.max(0, Math.min(1, r.p || 0))]));
+  const known = W.filter(x => stage(S.cards[x.w]) >= 2).length;
+  const passN = MS.filter(st => msGet(st.id).pass).length;
+  const msP = MS.length ? MS.reduce((a, st) => { const r = msGet(st.id); return a + (r.pass ? 1 : Math.min(r.l, msLessons(st)) / msLessons(st) * .6); }, 0) / MS.length : 0;
+  const parts = [
+    { t: '단어', p: known / W.length, w: 30, v: `익숙해진 단어 ${known}/${W.length}` },
+    { t: '문법 · 독해', p: (rd.gram + rd.read) / 2, w: 20, v: `문법 ${LV3N[gLv()]} · 독해 ${LV3N[rLv()]}` },
+    { t: '듣기 · 말하기', p: (rd.lis + rd.spk) / 2, w: 15, v: '실전 탭의 듣기 속도와 말하기 점수' },
+    { t: '마스터 코스', p: msP, w: 35, v: `${passN}/${MS.length}단계 졸업` }
+  ];
+  let score = Math.round(parts.reduce((a, x) => a + x.p * x.w, 0));
+  if (passN < MS.length) score = Math.min(score, 94); // 마스터 등급은 7단계를 모두 졸업해야 받아요
+  const tier = TIERS.filter(t => score >= t[0]).pop()[1], nextT = TIERS.find(t => t[0] > score);
+  return { score, tier, nextT, parts, passN };
+}
+function premCard() {
+  const mi = masterIndex(), nx = msNext();
+  return `<div class="card prem"><div class="hd"><h3>${ic('crown')}말문 프리미엄</h3><span>마스터 코스 7단계</span></div>
+    <div class="pmini"><div class="pscore"><b>${mi.score}</b><small>마스터 지수</small></div>
+      <div class="pinfo"><b>${esc(mi.tier)}${mi.nextT ? ` · ${mi.nextT[0] - mi.score}점 더 모으면 ${mi.nextT[1]}` : ''}</b><span>${nx.kind === 'done' ? '마스터 코스를 졸업했어요' : `다음: ${nx.st.n}단계 ${esc(nx.st.name)}`}</span><div class="rbar gold"><i style="width:${mi.score}%"></i></div></div></div>
+    <div class="row"><button class="btn sm gold" data-tab="master">마스터 코스 열기</button>${nx.kind !== 'done' ? `<button class="btn ghost sm" data-mgo="${msGo(nx)}">${msNextLabel(nx)}</button>` : ''}</div></div>`;
+}
+function masterView() {
+  const el = $('#v-master'), mi = masterIndex(), nx = msNext(), M = S.px.ms;
+  const stCard = (st, i) => {
+    const r = msGet(st.id), open = msOpen(i), L = msLessons(st), done = Math.min(r.l, L);
+    const state = r.pass ? 'pass' : open ? 'open' : 'lock';
+    const btn = !open ? `<span class="note">${i}단계 졸업 시험을 통과하면 열려요</span>`
+      : r.pass ? `<button class="btn ghost sm" data-mgo="${st.id}:r">약한 표현 복습</button><button class="btn ghost sm" data-mgo="${st.id}:x">시험 다시 보기</button>`
+      : done < L ? `<button class="btn sm${nx.st === st ? ' gold' : ''}" data-mgo="${st.id}:${done}">레슨 ${done + 1} 시작</button>${done ? `<button class="btn ghost sm" data-mgo="${st.id}:r">배운 표현 복습</button>` : ''}`
+      : `<button class="btn sm gold" data-mgo="${st.id}:x">졸업 시험 보기</button><button class="btn ghost sm" data-mgo="${st.id}:r">시험 전 복습</button>`;
+    const prog = r.pass ? `졸업 · 시험 최고 ${Math.round(r.best * 100)}%` : !open ? `표현 ${st.items.length}개 · 레슨 ${L}개 · 졸업 시험` : done < L ? `레슨 ${done}/${L} · 표현 ${st.items.length}개` : r.best ? `시험 최고 ${Math.round(r.best * 100)}% · 80%면 졸업` : '레슨을 다 들었어요. 졸업 시험만 남았어요';
+    return `<li class="stage ${state}"><div class="snum" aria-hidden="true">${r.pass ? ic('check') : open ? st.n : ic('lock')}</div>
+      <div class="sbody"><div class="stt">${ic(st.ic)}<b>${st.n}단계 · ${esc(st.name)}</b><span>${esc(st.en)}</span></div>
+        <p>${esc(st.sub)}</p>
+        <div class="sprog" aria-label="${esc(prog)}">${Array.from({ length: L }, (_, k) => `<i class="${k < done ? 'on' : ''}"></i>`).join('')}<i class="ex${r.pass ? ' on' : ''}"></i><span>${esc(prog)}</span></div>
+        <div class="row">${btn}</div></div></li>`;
+  };
+  const certOk = !!M.done;
+  const avgBest = MS.length ? Math.round(MS.reduce((a, st) => a + (msGet(st.id).best || 0), 0) / MS.length * 100) : 0;
+  const cert = certOk ? `<div class="card cert"><div class="seal">${ic('crown')}</div><span class="pbadge">CERTIFICATE</span><h2>${mi.score >= 95 ? '말문 마스터' : '마스터 코스 졸업'}</h2>
+      <p>짝꿍 표현과 구동사부터 격식 있는 설득의 말까지, 마스터 코스 7단계를 모두 졸업했어요.</p>
+      <p class="note">${mi.score >= 95 ? '단어, 실전, 마스터 코스를 모두 채워 최고 등급 "마스터"에 올랐어요.' : `단어와 실전 연습까지 채워 마스터 지수 95점을 넘기면 최고 등급 "말문 마스터"가 돼요. 지금 ${mi.score}점이에요.`}</p>
+      <div class="stats"><div class="stat"><b>${MS.length}/${MS.length}</b><span>졸업한 단계</span></div><div class="stat"><b>${avgBest}%</b><span>시험 평균 최고점</span></div><div class="stat"><b>${mi.score}</b><span>마스터 지수</span></div></div>
+      <p class="note">${new Date(M.done).getFullYear()}년 ${md(M.done)} 인증 · 말문</p></div>`
+    : `<div class="card cert lock"><div class="seal">${ic('crown')}</div><span class="pbadge">CERTIFICATE</span><h2>마스터 코스 졸업 인증서</h2>
+      <p>7단계 졸업 시험을 모두 통과하면 여기에 인증서가 나와요. 지금 ${mi.passN}/${MS.length}단계 졸업했어요.</p>
+      <div class="cdots">${MS.map(st => `<span class="${msGet(st.id).pass ? 'on' : ''}">${msGet(st.id).pass ? ic('check') : st.n}</span>`).join('')}</div></div>`;
+  el.innerHTML = `<div class="dhead"><h2>마스터 코스</h2><p>단어와 시험 영어를 넘어, 원어민처럼 자연스럽게 말하고 쓰는 7단계예요. 단계마다 레슨 3개(표현 24개)를 배우고, 졸업 시험에서 80% 이상 맞히면 다음 단계가 열려요.</p></div>
+    <div class="grid"><div class="side">
+      <div class="card prem hero"><span class="pbadge">${ic('crown')}PREMIUM</span>
+        <div class="gauge"><div class="rg">${ring(mi.score / 100)}<div><b>${mi.score}</b><span>마스터 지수</span></div></div>
+          <div class="gl"><strong>${esc(mi.tier)} 단계</strong><span>${mi.nextT ? `${mi.nextT[0] - mi.score}점 더 모으면 ${mi.nextT[1]}${mi.nextT[1] === '마스터' ? ' (7단계 모두 졸업해야 해요)' : ''}` : '최고 등급이에요. 복습으로 실력을 지켜요'}</span></div></div>
+        <div class="mparts">${mi.parts.map(x => `<div class="mpart"><div class="rt"><b>${x.t}</b><span>${Math.round(x.p * 100)}% · 비중 ${x.w}</span></div><div class="rbar gold"><i style="width:${Math.round(x.p * 100)}%"></i></div><small>${esc(x.v)}</small></div>`).join('')}</div>
+        ${nx.kind !== 'done' ? `<div class="row" style="margin-top:14px"><button class="btn gold" data-mgo="${msGo(nx)}">${msNextLabel(nx)} →</button></div>` : ''}
+        <p class="note">마스터 지수는 단어(30) · 문법과 독해(20) · 듣기와 말하기(15) · 마스터 코스(35)를 합친 점수예요. 시험 점수 예측은 아니에요.</p></div>
+      ${certOk ? cert : ''}
+    </div><div class="side">
+      <ol class="road">${MS.map(stCard).join('')}</ol>
+      ${certOk ? '' : cert}
+    </div></div>`;
+}
+const blankQ = it => esc(it.q).replace('___', '<u class="mb">&nbsp;</u>');
+const fillQ = it => esc(it.q).replace('___', `<mark>${esc(it.a)}</mark>`);
+const fullQ = it => it.q.replace('___', it.a);
+const sayT = it => { const t = it.t.replace(/~/g, '').replace(/\s*·\s*/g, ', ').trim(); return /^[A-Za-z ,'?!.-]+$/.test(t) && !/p\.p/.test(it.t) ? t : ''; };
+const normA = t => String(t).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+function msStart(id, mode) {
+  const st = MS.find(s => s.id === id); if (!st) return;
+  const I = S.px.ms.it;
+  let items, learn = false, title;
+  if (mode === 'x') { items = shuffle(st.items).slice(0, MS_EXAM); title = `${st.n}단계 졸업 시험`; }
+  else if (mode === 'r') {
+    const lvN = Math.min(msGet(st.id).l || 0, msLessons(st)) * MS_L || st.items.length;
+    const w = new Map(st.items.slice(0, msGet(st.id).pass ? st.items.length : lvN).map(it => { const r = I[it.id]; return [it, !r ? .5 : (r.miss ? 1 : 0) + (1 - r.ok / r.n) + Math.random() * .2]; }));
+    items = [...w.keys()].sort((a, b) => w.get(b) - w.get(a)).slice(0, MS_L); title = `${st.n}단계 복습`;
+  } else { const k = +mode; items = st.items.slice(k * MS_L, k * MS_L + MS_L); learn = true; title = `${st.n}단계 · 레슨 ${k + 1}`; }
+  const steps = [...(learn ? items.map(it => ({ t: 'learn', it })) : []), ...shuffle(items).map(it => ({ t: 'quiz', it }))];
+  drBegin({ kind: mode === 'x' ? 'mx' : 'ms', back: 'master', st, mode, title, steps, i: 0, n: steps.length, right: 0, done: 0, miss: [], re: new Set(), cur: {} });
+  msStep();
+}
+function msStep() {
+  if (dr.i >= dr.steps.length) return msDone();
+  const s = dr.steps[dr.i], it = s.it;
+  dr.n = dr.steps.length;
+  if (s.t === 'learn') {
+    dr.cur = { answered: true };
+    const say = sayT(it);
+    drFrame(`<div class="q mcard"><div class="qhead"><span class="qtype pq">${esc(dr.title)} · 새 표현 ${dr.i + 1}/${dr.steps.filter(x => x.t === 'learn').length}</span></div>
+      <div class="mt">${esc(it.t)}</div><div class="ko">${esc(it.ko)}</div>
+      <p class="sent">${fillQ(it)}</p><p class="meta">${esc(it.qko)}</p>
+      <div class="tip">${esc(it.tip)}</div>
+      <div class="row">${say ? spkBtn(say, '표현 듣기') : ''}${spkBtn(fullQ(it), '예문 듣기')}</div></div><div id="fb"></div>`);
+    drShowFb('', '알겠어요, 다음');
+    if (canSpeak()) speak(fullQ(it));
+    return;
+  }
+  if (s.typing == null) s.typing = dr.kind === 'mx' && it.a.length <= 14 && Math.random() < .4;
+  if (!s.opts) s.opts = shuffle([it.a, ...it.wrong]);
+  dr.cur = { answered: false, it, s };
+  const head = `<div class="qhead"><span class="qtype pq">${esc(dr.title)}${s.re ? ' · 한 번 더' : ''}</span>${dr.kind === 'mx' ? `<span class="tm">${dr.right}/${dr.done} 정답</span>` : ''}</div>`;
+  const body = `<p class="sent">${blankQ(it)}</p><p class="meta">${esc(it.qko)}</p>` + (s.typing
+    ? `<form class="type" id="mf"><input id="mi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말"><button class="btn sm">확인</button></form>
+       <div class="hint">직접 써 보세요 · 첫 글자 <b>${esc(it.a[0])}</b> · ${it.a.replace(/ /g, '').length}글자${/ /.test(it.a) ? ` · ${it.a.split(' ').length}단어` : ''}</div>
+       <div class="row"><button class="idk" data-mi="-1">모르겠어요</button></div>`
+    : `<div class="opts">${s.opts.map((o, i) => `<button class="opt" data-mi="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join('')}</div>
+       <button class="idk" data-mi="-1">모르겠어요</button>`);
+  drFrame(`<div class="q">${head}${body}</div><div id="fb"></div>`);
+  const inp = $('#mi'); if (inp) inp.focus();
+}
+function msAnswer(k, typed) {
+  const c = dr.cur; if (!c || c.answered || !c.it) return; c.answered = true;
+  const { it, s } = c;
+  const ok = typed != null ? normA(typed) === normA(it.a) : k >= 0 && s.opts[k] === it.a;
+  document.querySelectorAll('[data-mi]').forEach(b => { b.disabled = true; const j = +b.dataset.mi; if (j >= 0 && s.opts[j] === it.a) b.classList.add('ok'); else if (j >= 0 && j === k) b.classList.add('bad'); });
+  const inp = $('#mi'); if (inp) inp.disabled = true;
+  // 처음 푼 문제만 기록해요. 레슨에서 틀린 표현은 끝에 한 번 더 나와요
+  if (!s.re) {
+    drCount(ok);
+    const r = S.px.ms.it[it.id] || (S.px.ms.it[it.id] = { n: 0, ok: 0, miss: false });
+    r.n++; if (ok) { r.ok++; r.miss = false; } else r.miss = true;
+  }
+  if (!ok) {
+    if (!dr.miss.includes(it)) dr.miss.push(it);
+    if (dr.kind === 'ms' && !dr.re.has(it.id)) { dr.re.add(it.id); dr.steps.push({ t: 'quiz', it, re: true }); dr.n = dr.steps.length; }
+  }
+  save();
+  drShowFb(`<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${ok ? '정답!' : `정답: ${esc(it.a)}`}</h3>
+    ${typed != null && !ok ? `<p class="meta">내 답: ${esc(typed)}</p>` : ''}
+    <p><b>${esc(it.t)}</b> · ${esc(it.ko)}</p>
+    <p class="sent">${fillQ(it)}</p>
+    <div class="tip">${esc(it.tip)}</div>
+    <div class="row">${spkBtn(fullQ(it), '예문 듣기')}</div>
+    ${!ok && dr.kind === 'ms' && !s.re ? '<p class="next">이 표현은 이번 레슨 끝에 한 번 더 나와요.</p>' : ''}</div>`);
+}
+function msDone() {
+  const st = dr.st, mode = dr.mode, kind = dr.kind, acc = dr.done ? dr.right / dr.done : 0, missed = dr.miss, r = msRec(st.id);
+  let head = '', msgs = [], badge = '', cert = false;
+  const pct = Math.round(acc * 100), need = Math.ceil(MS_EXAM * MS_PASS);
+  if (kind === 'mx') {
+    const first = !r.pass; r.best = Math.max(r.best || 0, acc);
+    if (acc >= MS_PASS) {
+      r.pass = true; r.at = r.at || Date.now();
+      if (MS.every(x => msGet(x.id).pass) && !S.px.ms.done) { S.px.ms.done = Date.now(); cert = true; }
+      head = first ? `${st.n}단계 졸업!` : `${st.n}단계 시험 통과`;
+      badge = `<div class="seal big">${ic(cert ? 'crown' : 'check')}</div>`;
+      const nxt = MS[MS.indexOf(st) + 1];
+      msgs = [cert ? '7단계를 모두 졸업했어요. 마스터 코스 졸업 인증서가 나왔어요!' : first && nxt ? `${nxt.n}단계 "${nxt.name}"${josa(nxt.name, '이', '가')} 열렸어요.` : '실력이 그대로예요. 잊지 않게 가끔 복습해요.'];
+    } else {
+      head = '아깝다! 조금만 더';
+      msgs = [`${MS_EXAM}문제 중 ${need}문제(80%)부터 졸업이에요. 이번엔 ${dr.right}문제 맞혔어요.`, '틀린 표현을 복습하고 다시 도전해 보세요. 시험은 볼 때마다 문제가 바뀌어요.'];
+    }
+  } else if (/^\d+$/.test(mode)) {
+    r.l = Math.max(r.l || 0, +mode + 1);
+    head = `${dr.title} 완료`;
+    msgs = [r.l >= msLessons(st) && !r.pass ? `${st.n}단계 레슨을 다 들었어요. 이제 졸업 시험이 열렸어요!` : `${missed.length ? '틀린 표현은 복습 레슨에서 다시 나와요.' : '한 번도 안 틀렸어요. 완벽해요!'}`];
+  } else { head = `${dr.title} 완료`; msgs = [missed.length ? '아직 헷갈리는 표현이 있어요. 다음 복습에서 다시 나와요.' : '복습한 표현을 모두 맞혔어요.']; }
+  dr = null; save();
+  const nx = msNext();
+  const again = kind === 'mx' && acc < MS_PASS ? `<button class="btn gold" data-mgo="${st.id}:r">틀린 표현 복습</button><button class="btn ghost sm" data-mgo="${st.id}:x">다시 도전</button>`
+    : nx.kind !== 'done' ? `<button class="btn gold" data-mgo="${msGo(nx)}">${msNextLabel(nx)}</button>` : '';
+  $('#v-learn').innerHTML = `<div class="learn"><div class="q done${cert ? ' cert' : ''}">${badge}
+    <span class="qtype pq">${esc(st.n + '단계 · ' + st.name)}</span><h2 class="mh">${esc(head)}</h2>
+    <div class="stats"><div class="stat"><b>${pct}%</b><span>${kind === 'mx' ? '시험 점수' : '처음 맞힌 비율'}</span></div><div class="stat"><b>${missed.length}</b><span>헷갈린 표현</span></div><div class="stat"><b>${masterIndex().score}</b><span>마스터 지수</span></div></div>
+    ${msgs.filter(Boolean).map(m => `<p class="note">${esc(m)}</p>`).join('')}
+    ${missed.length ? `<p class="meta" style="margin-top:14px">헷갈린 표현</p><div class="mlist">${missed.map(it => `<div><b>${esc(it.t)}</b><span>${esc(it.ko)}</span></div>`).join('')}</div>` : ''}
+    <div class="row" style="justify-content:center;margin-top:18px">${again}<button class="btn ghost sm" data-mquit>마스터 코스로</button></div>
+  </div></div>`;
+}
+
 function drillView() {
   const el = $('#v-drill'), P = S.px, rows = readiness();
   const pr = rows.filter(r => r.k !== 'word').sort((a, b) => a.p - b.p)[0].k;
@@ -1260,6 +1536,7 @@ function drillView() {
         <button class="btn sm" data-dgo="${c.k}"${c.off ? ' disabled' : ''}>${c.b || '시작'}</button></div>`;
   const games = [
     { k: 'match', ic: 'grid', t: '짝 맞추기', d: '영어 단어와 뜻을 짝지어 하나씩 없애요. 영어를 누르면 소리도 나와요. 빠를수록 좋은 기록!', s: g.mb ? `최고 기록 ${mmss(g.mb)} · 6쌍 × 3판` : '6쌍 × 3판 · 약 2분', b: '놀이 시작' },
+    { k: 'build', ic: 'puzzle', t: '단어 조립', d: 'dead + line = deadline처럼 조각을 순서대로 맞춰 단어를 만들어요. 조각마다 숨은 뜻과 재밌는 단어 이야기가 나와요.', s: g.bb ? `최고 ${g.bb}점 · 8단어` : `${Object.values(ETY).filter(e => e.parts.length > 1).length}개 단어 중 8개 · 약 3분`, b: '놀이 시작' },
     { k: 'speed', ic: 'bolt', t: '60초 스피드 퀴즈', d: '60초 안에 최대한 많이 맞혀요. 5연속이면 점수 2배, 10연속이면 3배!', s: g.sb ? `최고 ${g.sb}점 · 최고 콤보 ${g.sc || 0}연속` : '60초 · 연속 정답 보너스', b: '놀이 시작' }
   ];
   // 초급(1·2레벨)이거나 배운 단어가 적으면 단어 게임을 맨 위에 보여줘요
@@ -1295,10 +1572,15 @@ document.addEventListener('click', e => {
   if (b.id === 'b-xcopy') return xferCopy();
   if (b.id === 'b-xin') return xferIn();
   if (b.hasAttribute('data-dquit')) { clearInterval(dtick); if (dict) dict.stop().catch(() => {}); return go('drill'); }
-  if (b.dataset.dgo) { const k = b.dataset.dgo; return k === 'lis' ? startListen() : k === 'spk' ? startSpeak() : k === 'gram' ? startGram() : k === 'match' ? startMatch() : k === 'speed' ? startSpeed() : startRead(); }
+  if (b.dataset.dgo) { const k = b.dataset.dgo; return k === 'lis' ? startListen() : k === 'spk' ? startSpeak() : k === 'gram' ? startGram() : k === 'match' ? startMatch() : k === 'speed' ? startSpeed() : k === 'build' ? startBuild() : startRead(); }
+  if (b.dataset.mgo) { const [id, m] = b.dataset.mgo.split(':'); return msStart(id, m); }
+  if (b.hasAttribute('data-mquit')) { clearInterval(dtick); return go('master'); }
   if (dr && !dr.over) {
     if (b.dataset.mt && dr.kind === 'match') return matchTap(b);
     if (b.dataset.si != null && dr.kind === 'speed') return speedAnswer(+b.dataset.si);
+    if (b.dataset.mi != null && (dr.kind === 'ms' || dr.kind === 'mx')) return msAnswer(+b.dataset.mi);
+    if (b.dataset.bt != null && dr.kind === 'build') return buildTap(b);
+    if (b.hasAttribute('data-bgive') && dr.kind === 'build' && !dr.cur.answered) return buildDone(false);
     if (b.hasAttribute('data-dnext')) return drNext();
     if (b.dataset.di != null && !dr.cur.answered) { const k = +b.dataset.di; if (dr.kind === 'gram') return gramAnswer(k); dr.cur.pick = k; return lisAnswer(k >= 0 && dr.cur.opts[k] === dr.items[dr.i].s); }
     if (b.hasAttribute('data-lplay')) return lisPlay();
@@ -1356,13 +1638,14 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => {
   if (e.target.id === 'tf') { e.preventDefault(); if (sess && !sess.answered) checkTyped(); }
+  if (e.target.id === 'mf') { e.preventDefault(); const v = $('#mi').value.trim(); if (v && dr && dr.cur && !dr.cur.answered) msAnswer(-1, v); }
   if (e.target.id === 'df') { e.preventDefault(); if (dr && dr.cur && !dr.cur.answered) lisCheck(); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'lq') { lf.q = e.target.value.trim(); listView(); } });
 document.addEventListener('keydown', e => {
   if (tab !== 'learn' || e.target.tagName === 'INPUT') return;
   const n = +e.key;
-  if (n >= 1 && n <= 4) { const b = document.querySelector(`[data-oi="${n - 1}"]:not(:disabled),[data-pi="${n - 1}"]:not(:disabled),[data-di="${n - 1}"]:not(:disabled),[data-si="${n - 1}"]:not(:disabled)`); if (b) { e.preventDefault(); b.click(); } }
+  if (n >= 1 && n <= 4) { const b = document.querySelector(`[data-oi="${n - 1}"]:not(:disabled),[data-pi="${n - 1}"]:not(:disabled),[data-di="${n - 1}"]:not(:disabled),[data-si="${n - 1}"]:not(:disabled),[data-mi="${n - 1}"]:not(:disabled)`); if (b) { e.preventDefault(); b.click(); } }
   else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { const b = $('[data-next],[data-dnext]'); if (b) { e.preventDefault(); b.click(); } }
 });
 MIC.partial = ({ text }) => { const m = sess || dr; if (!m) return; m.partial = text; const h = $('#heard'); if (h) h.textContent = (m.heard + ' ' + text).trim(); };

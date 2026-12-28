@@ -26,7 +26,7 @@ nav svg{width:20px;height:20px}
 nav button[aria-current=true]{background:var(--card);color:var(--ink);box-shadow:0 4px 14px var(--shc)}
 .sync{font-size:13px;color:var(--sub)}
 @media(max-width:700px){
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;gap:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;gap:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px))}
   nav button{flex-direction:column;gap:2px;font-size:13px;padding:6px 2px;border-radius:12px;min-height:52px}
   nav svg{width:22px;height:22px}
   nav button[aria-current=true]{background:none;box-shadow:none;color:var(--red)}
@@ -313,3 +313,97 @@ th{font-size:13px;font-weight:500;color:var(--sub)}
 
 /* ── 기록 옮기기 */
 .xcode{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical;word-break:break-all}
+
+/* ── 말문 프리미엄 · 마스터 코스 */
+:root{--gold:light-dark(#9a6a0c,#f0c870);--goldb:light-dark(#c99528,#e2b252);--goldbg:light-dark(#fff7e3,#2b2440);--goldln:light-dark(#efd9a6,#5c4b2c)}
+.btn.gold{background:linear-gradient(135deg,#d8a634,#b07a12);color:#fff}
+.btn.gold:hover{filter:brightness(1.06)}
+.card.prem{background:linear-gradient(160deg,var(--goldbg),var(--card) 70%);border:1.5px solid var(--goldln)}
+.card.prem .hd h3{display:flex;align-items:center;gap:8px;color:var(--gold)}
+.card.prem .hd h3 .ic svg{width:22px;height:22px}
+.pbadge{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 'Outfit',sans-serif;letter-spacing:.14em;color:var(--gold);background:var(--card);border:1px solid var(--goldln);border-radius:999px;padding:7px 12px}
+.pbadge .ic svg{width:16px;height:16px}
+.prem.hero .gauge{margin-top:14px}
+.prem.hero .ring .pr{stroke:var(--goldb)}
+.rbar.gold i{background:linear-gradient(90deg,#e7b947,#b07a12)}
+.pmini{display:flex;gap:16px;align-items:center;margin:6px 0 14px}
+.pscore{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--card);border:3px solid var(--goldb)}
+.pscore b{font:600 30px/1 'Outfit',sans-serif;color:var(--gold)}
+.pscore small{font-size:11px;color:var(--sub);margin-top:2px}
+.pinfo{flex:1}
+.pinfo b{display:block;font-size:16px}
+.pinfo span{display:block;font-size:14px;color:var(--sub)}
+.road{list-style:none;margin:0;padding:0;display:grid;gap:12px;position:relative}
+.stage{display:flex;gap:14px;background:var(--card);border-radius:22px;padding:18px;box-shadow:0 10px 30px var(--shc);border:1.5px solid transparent}
+.stage.open{border-color:var(--goldln)}
+.stage.lock{opacity:.62}
+.snum{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 19px/1 'Outfit',sans-serif;background:var(--bg);color:var(--sub)}
+.stage.open .snum{background:linear-gradient(135deg,#e7b947,#b07a12);color:#fff}
+.stage.pass .snum{background:var(--okbg);color:var(--ok)}
+.snum .ic svg{width:22px;height:22px}
+.sbody{flex:1}
+.stt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stt b{font-size:17px}
+.stt span{font:500 13px/1 'Outfit',sans-serif;color:var(--sub)}
+.stt .ic svg{width:20px;height:20px;color:var(--gold)}
+.sbody p{margin:6px 0 10px;font-size:15px;color:var(--sub)}
+.sprog{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.sprog i{width:26px;height:8px;border-radius:4px;background:var(--line)}
+.sprog i.on{background:var(--goldb)}
+.sprog i.ex{width:14px;height:14px;border-radius:50%;margin-right:4px}
+.sprog i.ex.on{background:var(--ok)}
+.stage .row{margin-top:12px}
+.cert{text-align:center;background:linear-gradient(160deg,var(--goldbg),var(--card));border:2px solid var(--goldb)}
+.cert.lock{border-style:dashed;border-color:var(--goldln)}
+.cert h2{font-size:clamp(26px,4vw,34px);margin:10px 0 6px;color:var(--gold)}
+.cert p{margin:6px 0}
+.seal{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0c75a,#b07a12);color:#fff;box-shadow:0 6px 18px rgba(176,122,18,.3)}
+.seal .ic svg{width:32px;height:32px;stroke-width:2}
+.seal.big{width:84px;height:84px}.seal.big .ic svg{width:42px;height:42px}
+.cert.lock .seal{background:var(--bg);color:var(--goldb);box-shadow:none}
+.cdots{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cdots span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font:600 15px/1 'Outfit',sans-serif;color:var(--sub)}
+.cdots span.on{background:var(--okbg);color:var(--ok)}
+.cdots .ic svg{width:18px;height:18px}
+.qtype.pq{background:var(--goldbg);color:var(--gold);border:1px solid var(--goldln)}
+.mcard .mt{font:600 clamp(26px,5vw,36px)/1.2 'Outfit',sans-serif;margin:14px 0 6px}
+.q .sent mark{background:light-dark(#fff1c7,#4a3d1c);color:inherit;border-radius:6px;padding:0 4px}
+u.mb{display:inline-block;min-width:4.5em;text-decoration:none;border-bottom:2.5px solid var(--goldb)}
+.mh{font-size:clamp(24px,4vw,30px);margin:8px 0 4px;text-align:center}
+.mlist{display:grid;gap:6px;margin-top:6px;text-align:left}
+.mlist div{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
+.mlist span{color:var(--sub)}
+
+/* ── 단어 조합 · 어원 이야기 */
+.ety{margin:14px 0;padding:14px 16px;border-radius:18px;background:light-dark(#f2f6ff,#1f2547);border:1px solid light-dark(#d8e3fb,#34407a)}
+.ehd{display:flex;align-items:center;gap:6px;font-size:14px;color:light-dark(#2f5fc4,#9db8ff)}
+.ehd .ic svg{width:18px;height:18px}
+.eparts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 6px}
+.ep{display:inline-flex;flex-direction:column;align-items:center;background:var(--card);border-radius:12px;padding:6px 10px;min-width:48px}
+.ep b{font:600 17px/1.2 'Outfit',sans-serif}
+.ep small{font-size:13px;color:var(--sub);line-height:1.3;text-align:center}
+.ep.ew{background:light-dark(#2f5fc4,#4b6fd8);color:#fff}
+.eplus{font:500 18px/1 'Outfit',sans-serif;color:var(--sub)}
+.ety p{margin:6px 0 0;font-size:15px}
+.dety{font-size:14px;margin:10px 0 0;opacity:.88}
+.dety b{font-family:'Outfit',sans-serif;margin-right:4px}
+.bhint{text-align:center;color:var(--sub);font-size:15px;margin:-4px 0 12px}
+.bslots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.bs{min-width:56px;min-height:48px;padding:8px 10px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font:600 19px/1 'Outfit',sans-serif}
+.bs.on{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.bs.miss{border-style:solid;border-color:var(--bad);background:var(--badbg)}
+.btiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tile.bt{min-width:64px;font-family:'Outfit',sans-serif}
+.tile.bt.ok{opacity:.35}
+@media(max-width:700px){
+  nav button{font-size:13px;letter-spacing:-.02em}
+  .stage{padding:16px 14px;gap:12px}
+  .snum{width:40px;height:40px}
+}
+.mparts{display:grid;gap:12px;margin-top:16px}
+.mpart .rt{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.mpart .rt span{color:var(--sub);font-size:13px;white-space:nowrap}
+.mpart small{font-size:13px;color:var(--sub)}
+.road + .cert{margin-top:12px}
+nav .ns{display:none}
+@media(max-width:480px){nav .nl{display:none}nav .ns{display:inline}}

@@ -407,3 +407,30 @@ u.mb{display:inline-block;min-width:4.5em;text-decoration:none;border-bottom:2.5
 .road + .cert{margin-top:12px}
 nav .ns{display:none}
 @media(max-width:480px){nav .nl{display:none}nav .ns{display:inline}}
+
+/* ── 문장 속 단어: 누르면 뜻 */
+.tw{cursor:pointer;border-radius:4px;transition:background .12s}
+.tw.tu{text-decoration:underline dotted;text-decoration-color:light-dark(#9a96b3,#7b77a0);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.tw:hover,.tw.on{background:light-dark(#fff1c7,#4a3d1c)}
+.tw:focus-visible{outline:2px solid var(--sun);outline-offset:1px}
+.card.deep .tw:hover,.card.deep .tw.on{background:rgba(255,255,255,.18)}
+.card.deep .tw.tu{text-decoration-color:rgba(255,255,255,.5)}
+.wpop{position:fixed;z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(20,18,50,.22);padding:14px 16px}
+.wph{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.wph b{font:600 21px/1.2 'Outfit',sans-serif}
+.wph span{font-size:13px;color:var(--sub)}
+.wpop p{margin:6px 0 8px;font-size:16px}
+.wpop p i{font-style:normal;font-size:13px;color:var(--sub);margin-right:2px}
+.wpf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wpf small{font-size:13px;color:var(--sub)}
+.wpf .spk{padding:0;width:44px;justify-content:center}
+.swd{margin-top:10px}
+.swd summary{cursor:pointer;color:var(--sub);font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none}
+.swd summary::-webkit-details-marker{display:none}
+.swd summary::before{content:'▸';font-size:12px;transition:transform .15s}
+.swd[open] summary::before{transform:rotate(90deg)}
+.swl{margin:10px 0 4px}
+.swl .meta{margin:0}
+.chip.swc{font-weight:400;text-align:left;line-height:1.35}
+.chip.swc b{font-weight:600;font-family:'Outfit','Noto Sans KR',sans-serif}
+.chip.swc small{font-size:12px;color:var(--gold);margin-left:2px}

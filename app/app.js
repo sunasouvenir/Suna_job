@@ -4,6 +4,7 @@
 // ─────────────────────────────────────────────
 const W = window.WORDS, LV = window.LEVELS;
 const MS = window.MASTER || [], ETY = window.ETY || {}; // 마스터 코스 · 단어 조합 이야기
+const DI = window.DICT || {}; // 문장 속 단어 사전 (단어장 밖의 단어)
 const byW = Object.fromEntries(W.map(x => [x.w, x]));
 const KEY = 'malmun.v1';
 const $ = s => document.querySelector(s);
@@ -343,6 +344,82 @@ function render() { if (pendingS && !busy()) return flushRemote(); if (tab === '
 let tt = 0;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(() => el.classList.add('hide'), 3200); }
 
+// ── 문장 속 단어: 문제 단어 말고도 문장에 나오는 단어의 뜻을 알려줘요
+// 단어장 단어면 단어장 뜻·레벨을, 아니면 문장 속 단어 사전(drills/dict.js)의 뜻을 보여줘요
+const wHas = x => !!byW[x] || !!DI[x];
+function lookW(tok) {
+  const b = window.lemmaOf ? window.lemmaOf(tok, wHas) : (wHas(tok.toLowerCase()) ? tok.toLowerCase() : null);
+  if (!b) return /^[A-Z]/.test(tok) && tok.length > 1 ? { w: tok, base: tok, ko: '이름이나 고유명사 (사람·회사·장소)', prop: true } : null;
+  const x = byW[b];
+  if (x) return { w: tok, base: b, ko: x.ko, pos: x.pos, lv: x.lv, app: true };
+  return { w: tok, base: b, ko: DI[b].ko, basic: DI[b].basic };
+}
+// 모를 수도 있는 단어: 기초 단어·고유명사가 아니고, 단어장 단어라면 아직 "익숙해짐" 전인 것
+const unknownW = e => e && !e.prop && !e.basic && (!e.app || stage(S.cards[e.base]) < 2);
+const toksOf = t => String(t).replace(/[’]/g, "'").match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || [];
+function sentWords(text, exclude = [], title = '문장 속 단어', fold = false) {
+  const ex = new Set(exclude.flatMap(toksOf).map(w => w.toLowerCase()));
+  const exB = new Set([...ex].map(w => (lookW(w) || {}).base).filter(Boolean));
+  const seen = new Set(), list = [];
+  for (const t of toksOf(text)) {
+    const e = lookW(t); if (!unknownW(e)) continue;
+    if (ex.has(t.toLowerCase()) || exB.has(e.base) || seen.has(e.base)) continue;
+    seen.add(e.base); list.push(e);
+  }
+  if (!list.length) return '';
+  const chips = list.map(e => `<button class="chip swc" data-say="${esc(e.base)}" aria-label="${esc(e.base)} 발음 듣기"><b>${esc(e.w.toLowerCase() === e.base ? e.base : `${e.w.toLowerCase()} → ${e.base}`)}</b> ${esc(e.ko)}${e.app ? `<small>${e.lv}레벨</small>` : ''}</button>`).join('');
+  return fold ? `<details class="swd"><summary>${esc(title)} ${list.length}개 보기</summary><div class="vchips">${chips}</div></details>`
+    : `<div class="swl"><p class="meta">${esc(title)} · 누르면 소리가 나와요</p><div class="vchips">${chips}</div></div>`;
+}
+// 문장 속 영어 단어를 눌러서 뜻을 볼 수 있게 감싸요. 화면이 바뀔 때마다 새 문장만 처리해요
+const TW_SEL = '.sent, .fs, .ex, .psg, .rqq';
+function tapWords(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('u, button, input, .tw, details') ? NodeFilter.FILTER_REJECT : /[A-Za-z]{2}/.test(n.nodeValue) || /\b[aI]\b/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    const v = n.nodeValue, frag = document.createDocumentFragment(); let last = 0, hit = false;
+    v.replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g, (tok, at) => {
+      const e = (tok.length > 1 || /^[aI]$/.test(tok)) && lookW(tok); if (!e) return tok;
+      hit = true;
+      if (at > last) frag.appendChild(document.createTextNode(v.slice(last, at)));
+      const sp = document.createElement('span');
+      sp.className = 'tw' + (unknownW(e) ? ' tu' : ''); sp.textContent = tok; sp.dataset.w = tok; sp.tabIndex = 0; sp.setAttribute('role', 'button');
+      frag.appendChild(sp); last = at + tok.length; return tok;
+    });
+    if (!hit) continue;
+    if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+    n.parentNode.replaceChild(frag, n);
+  }
+}
+function tapScan() { document.querySelectorAll('main ' + TW_SEL.split(', ').join(':not([data-tw]), main ') + ':not([data-tw])').forEach(el => { el.dataset.tw = '1'; tapWords(el); }); }
+new MutationObserver(() => tapScan()).observe(document.querySelector('main'), { childList: true, subtree: true });
+// 뜻 말풍선
+const wpop = document.createElement('div');
+wpop.id = 'wpop'; wpop.className = 'wpop hide'; wpop.setAttribute('role', 'dialog'); wpop.setAttribute('aria-live', 'polite');
+document.body.appendChild(wpop);
+function showPop(sp) {
+  const e = lookW(sp.dataset.w); if (!e) return;
+  const diff = !e.prop && e.w.toLowerCase() !== e.base;
+  wpop.innerHTML = `<div class="wph"><b>${esc(e.prop ? e.w : e.base)}</b>${diff ? `<span>${esc(e.w)}의 원형</span>` : ''}</div>
+    <p>${e.pos ? `<i>${esc(e.pos)}</i> ` : ''}${esc(e.ko)}</p>
+    <div class="wpf"><small>${e.app ? `단어장 ${e.lv}레벨 단어${S.cards[e.base] ? ` · ${STAGES[stage(S.cards[e.base])]}` : ' · 아직 안 배움'}` : e.prop ? '고유명사' : e.basic ? '기초 단어' : '문장 속 단어'}</small>${!e.prop && canSpeak() ? `<button class="spk sm" data-say="${esc(e.base)}" aria-label="${esc(e.base)} 발음 듣기">${ICON}</button>` : ''}</div>`;
+  wpop.classList.remove('hide');
+  const r = sp.getBoundingClientRect(), w = Math.min(280, innerWidth - 24);
+  wpop.style.width = w + 'px';
+  const h = wpop.offsetHeight;
+  let top = r.bottom + 8; if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 8);
+  wpop.style.top = top + 'px'; wpop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
+  document.querySelectorAll('.tw.on').forEach(x => x.classList.remove('on')); sp.classList.add('on');
+}
+const hidePop = () => { wpop.classList.add('hide'); document.querySelectorAll('.tw.on').forEach(x => x.classList.remove('on')); };
+document.addEventListener('click', e => {
+  const sp = e.target.closest('.tw'); if (sp) { e.preventDefault(); return showPop(sp); }
+  if (!e.target.closest('#wpop')) hidePop();
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('tw')) { e.preventDefault(); e.stopPropagation(); showPop(e.target); } }, true);
+addEventListener('scroll', hidePop, { passive: true });
+addEventListener('resize', hidePop);
+
 // ── 홈
 const IC = {
   flame: '<path d="M12 3c.8 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-1.9.9-3.2 1.9-4.2.3 1.6 1 2.5 2 2.8-.6-2.8-.1-5.6.6-8.1z"/>',
@@ -616,6 +693,7 @@ const wordCard = x => `<div class="word">${esc(x.w)}</div>
   <div class="meta">${esc(x.pos)} · ${x.lv}레벨 · ${esc(x.tag)}${x.adv ? ' · <span class="tag adv">고급 · 토익 범위 밖</span>' : ''}</div>
   <div class="ko">${esc(x.ko)}</div>
   ${x.ss.map(s => `<p class="sent">${marked(s)}</p><p class="meta">${esc(s.ko)}</p>`).join('')}
+  ${sentWords(x.ss.map(plain).join(' '), [x.w], '예문 속 단어')}
   <div class="tip">${esc(x.tip)}</div>${etyBox(x.w)}
   <div class="row">${spkBtn(x.w)}${x.ss.map((s, i) => spkBtn(plain(s), `예문 ${i + 1} 듣기`)).join('')}</div>`;
 // 단어 조합: 조각 + 조각 = 단어, 그리고 재밌는 어원 이야기
@@ -694,7 +772,8 @@ function step() {
       <p class="meta" id="heard" style="text-align:center">마이크를 누르고 예문을 소리 내 읽으세요</p>
       <div class="row" style="justify-content:center"><button class="btn sm" id="b-check">확인</button><button class="idk" data-skip>말하기 어려워요 · 빈칸 쓰기로</button></div>`;
   }
-  frame(`<div class="q">${label}${body}</div><div id="fb"></div>`);
+  const peek = ['guess', 'cloze', 'clozeBare', 'clozeType', 'clozeTypeBare', 'speak'].includes(t) ? sentWords(plain(sent), [x.w, form(sent)], '문장 속 모르는 단어', true) : '';
+  frame(`<div class="q">${label}${body}${peek}</div><div id="fb"></div>`);
   if (t === 'listen') speak(x.w);
   if (t === 'listenSent' || t === 'listenType') speak(plain(sent));
   const ti = $('#ti'); if (ti) ti.focus();
@@ -754,7 +833,7 @@ function feedback(ok, g, info, res) {
     h = `<div class="fb ok"><h3>${why}</h3>
       <p><b>${esc(x.w)}</b> · ${esc(x.pos)} · ${esc(x.ko)}</p>
       ${info.near ? `<p class="diff">${diffHtml(diff(info.typed, info.target).ops)}</p>` : ''}
-      ${inSent ? `<p>${marked(sent)}</p>${BARE.includes(s.type) ? `<p class="meta">${esc(sent.ko)}</p>` : ''}` : ''}
+      ${inSent ? `<p class="fs">${marked(sent)}</p>${BARE.includes(s.type) ? `<p class="meta">${esc(sent.ko)}</p>` : ''}${sentWords(plain(sent), [x.w])}` : ''}
       <p class="next">${esc(res.text)}${g ? ` · +${g === 3 ? 15 : 10} XP` : ''}</p></div>`;
   } else {
     let cmp = '';
@@ -763,8 +842,8 @@ function feedback(ok, g, info, res) {
     if (info.heard != null) cmp = `<p class="meta">들린 말: ${esc(info.heard || '(인식된 말 없음)')}</p>`;
     h = `<div class="fb bad"><h3>정답: ${esc(x.w)}</h3>
       <p>${esc(x.pos)} · <b>${esc(x.ko)}</b></p>${cmp}
-      <p>${marked(sent)}</p><p class="meta">${esc(sent.ko)}</p>
-      ${other ? `<p class="meta" style="margin-top:12px">다른 예문</p><p>${marked(other)}</p><p class="meta">${esc(other.ko)}</p>` : ''}
+      <p class="fs">${marked(sent)}</p><p class="meta">${esc(sent.ko)}</p>${sentWords(plain(sent), [x.w])}
+      ${other ? `<p class="meta" style="margin-top:12px">다른 예문</p><p class="fs">${marked(other)}</p><p class="meta">${esc(other.ko)}</p>` : ''}
       <div class="tip">${c && c.lapses >= 4 ? '<b>집중 단어</b> · ' : ''}${esc(x.tip)}</div>${etyBox(x.w)}
       <div class="row">${spkBtn(x.w)}${spkBtn(plain(sent), '예문 듣기')}</div>
       <p class="next">${esc(res.text)}</p></div>`;
@@ -1067,7 +1146,7 @@ function gramStep() {
   drFrame(`<div class="q"><div class="qhead"><span class="qtype">문법 ${LV3N[q.lv]} · ${esc(q.type)}${again ? ' · 지난번에 틀린 문제' : ''}</span><span class="tm" id="tm">0:00 · 목표 0:20</span></div>
     <p class="sent">${esc(q.q).replace('___', '<u>&nbsp;</u>')}</p>
     <div class="opts">${it.order.map((k, i) => `<button class="opt" data-di="${i}"><kbd>${i + 1}</kbd>${esc(q.opts[k])}</button>`).join('')}</div>
-    <button class="idk" data-di="-1">모르겠어요</button></div><div id="fb"></div>`);
+    <button class="idk" data-di="-1">모르겠어요</button>${sentWords(q.q.replace('___', ' '), q.opts, '문장 속 모르는 단어', true)}</div><div id="fb"></div>`);
   tickStart();
 }
 function gramAnswer(k) {
@@ -1083,7 +1162,7 @@ function gramAnswer(k) {
   save();
   const full = esc(q.q).replace('___', `<mark>${esc(q.opts[q.a])}</mark>`);
   drShowFb(`<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${ok ? `정답 · ${Math.round(sec)}초` : `정답: ${esc(q.opts[q.a])}`}</h3>
-    <p class="sent">${full}</p><div class="tip">${esc(q.ex)}</div>
+    <p class="sent">${full}</p>${sentWords(q.q.replace('___', ' '), [q.opts[q.a]])}<div class="tip">${esc(q.ex)}</div>
     ${sec > 20 ? `<p class="next">${Math.round(sec)}초 걸렸어요. Part 5는 한 문제 20초 안팎으로 풀어야 독해 시간이 남아요.</p>` : ''}
     ${ok ? '' : '<p class="next">이 문제는 다음 문법 연습에서 다시 나와요.</p>'}</div>`);
 }
@@ -1441,7 +1520,7 @@ function msStep() {
     const say = sayT(it);
     drFrame(`<div class="q mcard"><div class="qhead"><span class="qtype pq">${esc(dr.title)} · 새 표현 ${dr.i + 1}/${dr.steps.filter(x => x.t === 'learn').length}</span></div>
       <div class="mt">${esc(it.t)}</div><div class="ko">${esc(it.ko)}</div>
-      <p class="sent">${fillQ(it)}</p><p class="meta">${esc(it.qko)}</p>
+      <p class="sent">${fillQ(it)}</p><p class="meta">${esc(it.qko)}</p>${sentWords(it.q.replace('___', ' '), [it.a])}
       <div class="tip">${esc(it.tip)}</div>
       <div class="row">${say ? spkBtn(say, '표현 듣기') : ''}${spkBtn(fullQ(it), '예문 듣기')}</div></div><div id="fb"></div>`);
     drShowFb('', '알겠어요, 다음');
@@ -1458,7 +1537,7 @@ function msStep() {
        <div class="row"><button class="idk" data-mi="-1">모르겠어요</button></div>`
     : `<div class="opts">${s.opts.map((o, i) => `<button class="opt" data-mi="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join('')}</div>
        <button class="idk" data-mi="-1">모르겠어요</button>`);
-  drFrame(`<div class="q">${head}${body}</div><div id="fb"></div>`);
+  drFrame(`<div class="q">${head}${body}${sentWords(it.q.replace('___', ' '), [it.a, ...it.wrong], '문장 속 모르는 단어', true)}</div><div id="fb"></div>`);
   const inp = $('#mi'); if (inp) inp.focus();
 }
 function msAnswer(k, typed) {
@@ -1481,7 +1560,7 @@ function msAnswer(k, typed) {
   drShowFb(`<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${ok ? '정답!' : `정답: ${esc(it.a)}`}</h3>
     ${typed != null && !ok ? `<p class="meta">내 답: ${esc(typed)}</p>` : ''}
     <p><b>${esc(it.t)}</b> · ${esc(it.ko)}</p>
-    <p class="sent">${fillQ(it)}</p>
+    <p class="sent">${fillQ(it)}</p>${sentWords(it.q.replace('___', ' '), [it.a])}
     <div class="tip">${esc(it.tip)}</div>
     <div class="row">${spkBtn(fullQ(it), '예문 듣기')}</div>
     ${!ok && dr.kind === 'ms' && !s.re ? '<p class="next">이 표현은 이번 레슨 끝에 한 번 더 나와요.</p>' : ''}</div>`);
